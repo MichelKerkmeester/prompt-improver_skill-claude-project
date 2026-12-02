@@ -1,6 +1,6 @@
 <div align="center">
 
-# Prompt Improver - Multi-Framework & Format
+# Prompt Improver - Skill & Claude Project
 
 [![GitHub Stars](https://img.shields.io/github/stars/MichelKerkmeester/prompt-improver_multi-framework-and-format?style=for-the-badge&logo=github&color=fce566&labelColor=222222)](https://github.com/MichelKerkmeester/prompt-improver_multi-framework-and-format/stargazers)
 [![License](https://img.shields.io/github/license/MichelKerkmeester/prompt-improver_multi-framework-and-format?style=for-the-badge&color=7bd88f&labelColor=222222)](LICENSE)
