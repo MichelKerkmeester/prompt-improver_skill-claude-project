@@ -45,6 +45,7 @@ Usage:
 """
 import os
 import sys
+from typing import List, Optional, Tuple
 
 # ───────────────────────────────────────────────────────────────
 # 1. CONFIGURATION
@@ -64,7 +65,7 @@ GATE_ROOT = os.environ.get("PARITY_GATE_ROOT") or os.path.join(os.path.dirname(C
 DECLARATION = os.path.join(GATE_ROOT, "systems.py")
 
 
-def declared_pairs():
+def declared_pairs() -> Optional[List[Tuple[str, str]]]:
     """The (skill source, Project mirror) pairs `systems.py` declares for this system.
 
     Read as source text with bytecode disabled, never imported, the same way the
@@ -182,7 +183,7 @@ RULES = {
 # ───────────────────────────────────────────────────────────────
 
 
-def body(path, drop_frontmatter=False):
+def body(path: str, drop_frontmatter: bool = False) -> Optional[str]:
     """The document's text, or None when it cannot be read.
 
     Skill sources carry YAML frontmatter (`title`, `version`, `trigger_phrases`
@@ -204,7 +205,7 @@ def body(path, drop_frontmatter=False):
     return text
 
 
-def inside(root, path):
+def inside(root: str, path: str) -> bool:
     """Whether a resolved path stays under root, checked lexically.
 
     `systems.py` names the source side of a pair as a path relative to

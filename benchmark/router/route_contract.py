@@ -141,11 +141,21 @@ RESOURCE_BASES = ("references", "assets")
 ALWAYS = ["references/depth-framework.md", "references/interactive-mode.md"]
 RESOURCE_MAP: Dict[str, List[str]] = {
     "RAW": [],
-    "TEXT": ["references/patterns-evaluation.md", "assets/framework-pattern-library.md", "assets/format-guide-markdown.md"],
-    "IMPROVE": ["references/patterns-evaluation.md", "assets/framework-pattern-library.md", "assets/format-guide-markdown.md"],
-    "REFINE": ["references/patterns-evaluation.md", "assets/framework-pattern-library.md", "assets/format-guide-markdown.md"],
-    "SHORT": ["references/patterns-evaluation.md", "assets/framework-pattern-library.md", "assets/format-guide-markdown.md"],
-    "DEEP": ["references/patterns-evaluation.md", "assets/framework-pattern-library.md", "assets/format-guide-markdown.md"],
+    "TEXT": [
+        "references/patterns-evaluation.md", "assets/framework-pattern-library.md", "assets/format-guide-markdown.md"
+    ],
+    "IMPROVE": [
+        "references/patterns-evaluation.md", "assets/framework-pattern-library.md", "assets/format-guide-markdown.md"
+    ],
+    "REFINE": [
+        "references/patterns-evaluation.md", "assets/framework-pattern-library.md", "assets/format-guide-markdown.md"
+    ],
+    "SHORT": [
+        "references/patterns-evaluation.md", "assets/framework-pattern-library.md", "assets/format-guide-markdown.md"
+    ],
+    "DEEP": [
+        "references/patterns-evaluation.md", "assets/framework-pattern-library.md", "assets/format-guide-markdown.md"
+    ],
     "VISUAL": ["references/visual-mode.md", "assets/visual-mode-library.md", "references/patterns-evaluation.md"],
     "MAGICPATH": ["references/visual-mode.md", "assets/visual-mode-library.md", "references/patterns-evaluation.md"],
     "IMAGE": ["references/image-mode.md", "assets/image-mode-library.md", "references/patterns-evaluation.md"],
@@ -216,6 +226,7 @@ def strip_source_prompt(text: str) -> Tuple[str, bool]:
     own = _FENCE_RE.sub(" ", original)
 
     def drop_quote(match: "re.Match[str]") -> str:
+        """Blank a quoted source passage long enough to count as quoted, keep a short one."""
         quoted = match.group(1) if match.group(1) is not None else match.group(2)
         return " " if len(quoted.split()) >= SOURCE_QUOTE_MIN_WORDS else match.group(0)
 
@@ -364,8 +375,9 @@ def _check_duplicate_json_keys(path: str) -> List[str]:
     json.load silently keeps the last duplicate, which would let a typo'd
     override pass; scan per object so the manifest cannot drift silently.
     """
-    def _pairs(pairs):
-        seen = {}
+    def _pairs(pairs: List[Tuple[str, Any]]) -> Dict[str, Any]:
+        """Build one JSON object, refusing a key that appears twice."""
+        seen: Dict[str, Any] = {}
         for k, v in pairs:
             if k in seen:
                 raise ValueError(f"duplicate key {k!r} in object")

@@ -31,11 +31,21 @@ Usage:
 import csv
 import sys
 from pathlib import Path
+from typing import List
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from deliverable_lint import lint_reply  # noqa: E402  path set above
 
+# ───────────────────────────────────────────────────────────────
+# 1. CONFIGURATION
+# ───────────────────────────────────────────────────────────────
+
 TEXT_SUFFIXES = {".txt", ".md"}
+
+
+# ───────────────────────────────────────────────────────────────
+# 2. HELPERS
+# ───────────────────────────────────────────────────────────────
 
 
 def replies_dir(target: Path) -> Path:
@@ -59,7 +69,12 @@ def lint_file(path: Path) -> dict:
     }
 
 
-def main(argv) -> int:
+# ───────────────────────────────────────────────────────────────
+# 3. ENTRY POINT
+# ───────────────────────────────────────────────────────────────
+
+
+def main(argv: List[str]) -> int:
     """Lint every reply under the target, printing one line per file.
 
     Returns 0 when every reply is clean, 1 on any hard violation, 2 when

@@ -34,6 +34,7 @@ emoji checks read the whole reply either way.
 import json
 import re
 import sys
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 # ───────────────────────────────────────────────────────────────
 # 1. CONFIGURATION
@@ -98,7 +99,9 @@ EMOJI_BULLET = re.compile(
 # ───────────────────────────────────────────────────────────────
 
 
-def samples(pattern_or_literal, text, n=2, literal=False):
+def samples(
+    pattern_or_literal: Union[str, "re.Pattern[str]"], text: str, n: int = 2, literal: bool = False
+) -> List[str]:
     """Up to n short excerpts of text around each match.
 
     Args:
@@ -129,7 +132,7 @@ def samples(pattern_or_literal, text, n=2, literal=False):
     return out
 
 
-def extract_fence(clean: str):
+def extract_fence(clean: str) -> Tuple[Optional[str], Optional[str], str, str]:
     """Return (opener_line, body, after, confidence) for the reply's opening fence.
 
     The fence counts only when it is the first non-blank line. It closes at the first
@@ -152,7 +155,7 @@ def extract_fence(clean: str):
     return lines[first], "\n".join(lines[first + 1:]), "", "high"
 
 
-def open_items_errors(text: str):
+def open_items_errors(text: str) -> Optional[List[str]]:
     """Problems in a reply's Open items, or an empty list when the shape holds."""
     lines = text.split("\n")
     start = next((i for i, line in enumerate(lines) if OPEN_HEADING.match(line)), None)
@@ -170,9 +173,15 @@ def open_items_errors(text: str):
         return ["Open items holds no numbered item and no `None identified` line"]
     after = next((line for line in rest if line.strip()), "")
     if OPEN_ITEM.match(after) or after.startswith("   - **"):
-        return ["a blank line sits inside or between open items, which claude.ai renders as a label joined to the line above"]
+        return [
+            "a blank line sits inside or between open items, "
+            "which claude.ai renders as a label joined to the line above"
+        ]
     if len(body) % 3:
-        return [f"Open items holds {len(body)} line(s), where each item takes a topic, a Situation bullet and an Open bullet"]
+        return [
+            f"Open items holds {len(body)} line(s), "
+            "where each item takes a topic, a Situation bullet and an Open bullet"
+        ]
     problems = []
     for number, at in enumerate(range(0, len(body), 3), start=1):
         topic, situation, question = body[at:at + 3]
@@ -180,7 +189,9 @@ def open_items_errors(text: str):
         if not found or int(found.group(1)) != number:
             problems.append(f"open item {number} does not open on `{number}. **Topic**`")
         if not OPEN_SITUATION.match(situation):
-            problems.append(f"open item {number} has no indented `- **Situation:**` bullet with its text on the same line")
+            problems.append(
+                f"open item {number} has no indented `- **Situation:**` bullet with its text on the same line"
+            )
         if not OPEN_QUESTION.match(question):
             problems.append(f"open item {number} has no indented `- **Open:**` bullet with its text on the same line")
     return problems
@@ -191,7 +202,7 @@ def open_items_errors(text: str):
 # ───────────────────────────────────────────────────────────────
 
 
-def lint_reply(raw: str):
+def lint_reply(raw: str) -> Tuple[List[Dict[str, Any]], str]:
     """Return (violations, confidence) for one reply's full text.
 
     The fence checks run only when the reply opens with a fence, because that fence is
@@ -202,7 +213,8 @@ def lint_reply(raw: str):
     opener, body, after, confidence = extract_fence(clean)
     violations = []
 
-    def add(kind, count, sample_list, severity="hard"):
+    def add(kind: str, count: int, sample_list: List[str], severity: str = "hard") -> None:
+        """Record one violation type when it occurred at least once."""
         if count:
             violations.append({"type": kind, "severity": severity, "count": count, "samples": sample_list})
 
@@ -259,7 +271,7 @@ def lint_reply(raw: str):
 # ───────────────────────────────────────────────────────────────
 
 
-def main(argv) -> int:
+def main(argv: List[str]) -> int:
     """Lint one reply file and print the result as JSON.
 
     Returns 0 when the reply carries no hard violation, 1 on any hard

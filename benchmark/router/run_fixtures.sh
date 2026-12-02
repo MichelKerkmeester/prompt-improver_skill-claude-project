@@ -20,6 +20,9 @@
 #   0 - Every fixture routed as the manifest expects and kernel parity held
 #   1 - At least one fixture mismatched or the parity gate failed
 #   2 - The run was refused before any fixture was checked
+
+# -e stays off: each check's exit status is collected and combined below,
+# so a failing check must not end the run.
 set -uo pipefail
 cd "$(dirname "$0")" || exit 2
 

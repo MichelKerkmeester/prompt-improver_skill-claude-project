@@ -9,7 +9,7 @@
 # Exit Codes:
 #   2 - the script directory could not be entered, so nothing ran
 #   Any other status is the shared check's own, passed through by exec
-set -uo pipefail
+set -euo pipefail
 cd "$(dirname "$0")" || exit 2
 
 exec bash "../../../z — Claude Project Sync Loop/run_residency.sh" prompt-improver

@@ -46,6 +46,11 @@ import csv
 import re
 import sys
 from pathlib import Path
+from typing import Dict, List
+
+# ───────────────────────────────────────────────────────────────
+# 1. CONFIGURATION
+# ───────────────────────────────────────────────────────────────
 
 # Matches the playbook's own id shape: runtime letter, two-letter category, dash,
 # digits. A trailing suffix (`SID-001b`, `PID-001-retry`) does not match and falls
@@ -55,13 +60,23 @@ SCENARIO_ID = re.compile(r"^([SP])([A-Z]{2})-(\d+)$")
 PARTIAL = "PARTIAL"
 
 
-def rows(path: Path):
+# ───────────────────────────────────────────────────────────────
+# 2. HELPERS
+# ───────────────────────────────────────────────────────────────
+
+
+def rows(path: Path) -> List[Dict[str, str]]:
     """Every row of a results CSV, as dictionaries keyed by column."""
     with path.open(encoding="utf-8", newline="") as handle:
         return list(csv.DictReader(handle))
 
 
-def main(argv) -> int:
+# ───────────────────────────────────────────────────────────────
+# 3. ENTRY POINT
+# ───────────────────────────────────────────────────────────────
+
+
+def main(argv: List[str]) -> int:
     """Report each twin pair that disagreed, and any pair left unsettled.
 
     Returns 0 when every paired twin agreed, 1 on any disagreement and 2

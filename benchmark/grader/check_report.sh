@@ -26,7 +26,7 @@
 #   2 - both checks reported findings or could not run
 #   64 - missing the run report dir argument
 #   66 - the run report dir does not exist
-set -uo pipefail
+set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 # Not ${1:?...}, which exits 1, and 1 already means one check reported findings here.
 # A caller reading only the code could not tell a usage error from a real finding.
