@@ -1,3 +1,5 @@
+<div align="center">
+
 # Prompt Improver - Multi-Framework & Format
 
 [![GitHub Stars](https://img.shields.io/github/stars/MichelKerkmeester/prompt-improver_multi-framework-and-format?style=for-the-badge&logo=github&color=fce566&labelColor=222222)](https://github.com/MichelKerkmeester/prompt-improver_multi-framework-and-format/stargazers)
@@ -6,11 +8,13 @@
 
 <a href="https://www.buymeacoffee.com/michelkerkmeester"><img src="https://raw.githubusercontent.com/MichelKerkmeester/skilled-agent-harness_spec-driven-loops/main/.github/buy-me-a-coffee.png" alt="Buy me a coffee" width="184" /></a>
 
+**[Quick start](#3--quick-start)** · **[Modes and routing](#4--modes-and-routing)** · **[Output formats](#7--output-formats)** · **[FAQ](#12--faq)**
+
+</div>
+
 &nbsp;
 
 ## 1. 📝 OVERVIEW
-
-**[Quick start](#3--quick-start)** · **[Modes and routing](#4--modes-and-routing)** · **[Output formats](#7--output-formats)** · **[FAQ](#12--faq)**
 
 A prompt engineer in a folder: it rewrites a vague or underpowered request into a structured, scored prompt for another AI to run.
 
