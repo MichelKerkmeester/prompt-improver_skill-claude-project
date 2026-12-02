@@ -4,11 +4,13 @@
 [![License](https://img.shields.io/github/license/MichelKerkmeester/prompt-improver_multi-framework-and-format?style=for-the-badge&color=7bd88f&labelColor=222222)](LICENSE)
 [![Last Commit](https://img.shields.io/github/last-commit/MichelKerkmeester/prompt-improver_multi-framework-and-format?style=for-the-badge&color=5ad4e6&labelColor=222222)](https://github.com/MichelKerkmeester/prompt-improver_multi-framework-and-format/commits/main)
 
-> Like it? https://buymeacoffee.com/michelkerkmeester
+> Like it? [Buy me a coffee](https://buymeacoffee.com/michelkerkmeester)
 
 &nbsp;
 
-## 1. 📝 SUMMARY
+## 1. 📝 OVERVIEW
+
+**[Quick start](#3--quick-start)** · **[Modes and routing](#4--modes-and-routing)** · **[Output formats](#7--output-formats)** · **[FAQ](#12--faq)**
 
 A prompt engineer in a folder: it rewrites a vague or underpowered request into a structured, scored prompt for another AI to run.
 
@@ -28,7 +30,7 @@ Runs in any agent CLI that reads `AGENTS.md` and in a claude.ai Project through 
 
 &nbsp;
 
-## 2. 🗺️ OVERVIEW
+## 2. 🗺️ HOW IT WORKS
 
 ### THE FOUNDATION
 
@@ -184,8 +186,8 @@ bash benchmark/router/run_fixtures.sh
 Expected output:
 
 ```text
-PASSED 25/25 fixtures
-PASSED kernel router parity: Custom Instructions.md's one python fence under '## 8. ROUTER CODE' equals SKILL.md's Smart Router Pseudocode with its comments removed
+PASSED 32/32 fixtures
+PASSED kernel router parity: Custom Instructions.md's one python fence under '## 8. ROUTER CODE' equals ROUTER.md's Smart Router Pseudocode with its comments removed
 ```
 
 ### First Use
@@ -197,6 +199,8 @@ Start a request with a mode command:
 - `$image Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.` delivers a FRAME prompt in Midjourney syntax
 
 The reply names the saved file in `export/` first, then the score and a short summary. The prompt itself stays in the file.
+
+The [User Guide](USER-GUIDE.md) covers setup, everyday requests, checks, updating and troubleshooting step by step.
 
 ### Use It in a claude.ai Project
 
@@ -625,7 +629,7 @@ Two checks run from a fresh clone with nothing but Bash and Python 3. The rest n
 
 #### Router Fixtures
 
-The router check from Quick Start runs 25 fixtures covering the 9 mode commands, 4 format-command cases, 8 natural-language keyword routes and 4 edge cases, among them a command beating Deep keywords, "ask" inside "basket" and the `$short $deep` conflict. The runner exits 0 only when every fixture matches field for field, and it rejects route objects with unknown or duplicate fields. The same run also checks the kernel's Router Code against `SKILL.md`'s pseudocode (`kernel_parity.py`), and it exits 0 only when both pass.
+The router check from Quick Start runs 32 fixtures covering the mode commands, format commands, natural-language keyword routes and edge cases, among them a command beating Deep keywords, "ask" inside "basket" and the `$short $deep` conflict. The runner exits 0 only when every fixture matches field for field, and it rejects route objects with unknown or duplicate fields. The same run also checks the kernel's Router Code against `ROUTER.md`'s pseudocode (`kernel_parity.py`), and it exits 0 only when both pass.
 
 #### Report Checks
 
@@ -701,6 +705,7 @@ The repository separates the skill source, the Project package, the checks and t
 ├── LICENSE                          MIT license
 ├── README.md                        this front page
 ├── SYNC.md                          manual parity method and dated review notes
+├── USER-GUIDE.md                    setup, everyday requests, checks and updating
 ├── benchmark/
 │   ├── gates/                       rule_parity.py, monorepo only
 │   ├── grader/                      reply lint, twin comparison, check_report.sh
@@ -732,39 +737,39 @@ The skill's 6 references and 7 assets each have a hand-written counterpart in `c
 
 ## 12. ❓ FAQ
 
-**Q: Does Prompt Improver do the task in my prompt?**
+### Does Prompt Improver do the task in my prompt?
 
 No. It writes instructions for another AI or tool to do that work. Ask it for an email and it reframes the job once as a prompt for that email, then refuses if you still want the email itself. Code, designs, strategy and content are all out of scope by design.
 
-**Q: Which framework will it choose?**
+### Which framework will it choose?
 
 RCAF for ordinary requests. Another framework wins when the task's traits score it higher, such as COSTAR for audience-specific content or TIDD-EC for precision-critical work. To steer it, name the framework alongside a mode command, as in `$improve use COSTAR for this launch email`. Without a mode command, a request built around framework words, such as "explain the RCAF framework structure", routes to the Framework topic, which explains rather than delivers a scored prompt.
 
-**Q: Can a format command change the selected mode?**
+### Can a format command change the selected mode?
 
 No. Mode and format are separate axes. `$improve $json` keeps Improve and locks the prompt body to JSON.
 
-**Q: I asked for YAML in plain words and got Markdown. Why?**
+### I asked for YAML in plain words and got Markdown. Why?
 
 Only a `$yaml` or `$y` token locks YAML. The word "yaml" in a sentence scores nothing, so `give me this as yaml` routes to Interactive with Markdown as the default format.
 
-**Q: Why did my Visual brief score zero?**
+### Why did my Visual brief score zero?
 
 A grounding check failed. Name the concrete subject, the audience in a specific moment and one falsifiable job, then say how the direction departs from its category default.
 
-**Q: Can Quick skip scoring or export?**
+### Can Quick skip scoring or export?
 
 No. Quick runs a shorter DEPTH flow with 1 or 2 perspectives, then applies the same CLEAR gate and saves the prompt.
 
-**Q: What happens when a prompt cannot pass after three repair cycles?**
+### What happens when a prompt cannot pass after three repair cycles?
 
 The best version ships with a transparent quality note showing the score before and after, and the gate status reads `best-effort` rather than `passed`.
 
-**Q: What does the claude.ai Project return?**
+### What does the claude.ai Project return?
 
 A Deliverable Block: one bare code fence that opens the reply and holds only the improved prompt, so its copy button copies exactly the prompt. The `Mode:` header, the export-equivalent path, the score and the open items follow in chat, and no save is claimed.
 
-**Q: How does the Project package stay in step with the skill?**
+### How does the Project package stay in step with the skill?
 
 By hand. `SYNC.md` sets a four-step method: list each skill file against its Project counterpart, decide which paragraphs apply inside a Project, check which skill files changed more recently than their counterparts and record each review as a dated note. No manifest, lock file or checksum ledger is kept.
 
@@ -772,47 +777,47 @@ By hand. `SYNC.md` sets a four-step method: list each skill file against its Pro
 
 ## 13. 🔧 TROUBLESHOOTING
 
-**A plain-language request gets a question instead of a mode**
+### A plain-language request gets a question instead of a mode
 
 No router keyword matched: the Visual keyword is "ui design", so "design a fintech dashboard concept" has none. Add the command, such as `$vibe`, or a router keyword such as "ui design".
 
-**The mode does not match your request**
+### The mode does not match your request
 
 Another intent's keywords scored higher. Use an exact mode command, which always wins.
 
-**`$short $deep` gets a question back**
+### `$short $deep` gets a question back
 
 Two different mode commands conflict. Send one mode command.
 
-**`route_contract.py` ignores the `$short` at the start of a request**
+### `route_contract.py` ignores the `$short` at the start of a request
 
 The shell expanded `$short` to nothing inside double quotes. Wrap the request in single quotes.
 
-**A JSON or YAML file contains Markdown syntax**
+### A JSON or YAML file contains Markdown syntax
 
 The wrong format guide ran. Repeat the request with an explicit `$json` or `$yaml`.
 
-**A Video prompt fails its gate**
+### A Video prompt fails its gate
 
 Camera and subject motion are both missing. Add a camera move and an action verb.
 
-**A Flux or Imagen prompt has no negative prompt**
+### A Flux or Imagen prompt has no negative prompt
 
 Both platforms ignore negatives, so this is expected. State what to avoid as a positive description.
 
-**No path or score appears in CLI mode**
+### No path or score appears in CLI mode
 
 The export did not verify. Treat the prompt as undelivered, check that `export/` is writable and rerun.
 
-**The model writes the content instead of a prompt**
+### The model writes the content instead of a prompt
 
 The request read as a task. Ask for "a prompt that asks an AI to do X".
 
-**`deliverable-lint.csv` shows a diff after a grader run**
+### `deliverable-lint.csv` shows a diff after a grader run
 
 `check_report.sh` rewrites it in place. Restore it from git and run the grader on a copy.
 
-**`run_parity.sh` says `can't open file`, or `rule_parity.py` says `no declared pairs`**
+### `run_parity.sh` says `can't open file`, or `rule_parity.py` says `no declared pairs`
 
 Both need the shared toolkit in the parent monorepo. Use the router fixtures and report checks, which run standalone.
 
@@ -822,6 +827,7 @@ Both need the shared toolkit in the parent monorepo. Use the router fixtures and
 
 **System guides**
 
+- **[→ User Guide](USER-GUIDE.md)** - setup, everyday requests, checks, updating and troubleshooting
 - **[→ Agent Bootstrap](AGENTS.md)** - CLI entry point, export protocol and command registry
 - **[→ Prompt Improver Skill](sk-prompt-improver/SKILL.md)** - router, DEPTH energy, rules, scoring gates and delivery
 - **[→ Skill README](sk-prompt-improver/README.md)** - mode and asset guide for the skill folder
@@ -845,7 +851,7 @@ Both need the shared toolkit in the parent monorepo. Use the router fixtures and
 
 **Benchmarks and checks**
 
-- **[→ Router Checks](benchmark/router/README.md)** - route object, decision rules and the 25 fixtures
+- **[→ Router Checks](benchmark/router/README.md)** - route object, decision rules and the 32 fixtures
 - **[→ Report Grader](benchmark/grader/README.md)** - reply lint and twin comparison
 - **[→ Rule Parity Gate](benchmark/gates/README.md)** - rule counts across the skill-to-Project pairs
 - **[→ Parity Wrappers](benchmark/parity/README.md)** - wrappers into the shared parity gate
