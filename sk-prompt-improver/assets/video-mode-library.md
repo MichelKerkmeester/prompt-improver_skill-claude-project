@@ -4,7 +4,7 @@ description: "Reusable video platform syntax, mental models, temporal banks, exa
 contextType: general
 importance_tier: normal
 trigger_phrases:
-  - "$video assets"
+  - "video prompt assets"
   - "video platform syntax"
   - "MOTION examples"
   - "temporal consistency"
@@ -26,7 +26,7 @@ Provides copyable video-generation syntax, platform mental models, duration/audi
 
 ### Usage
 
-Load this with `references/video-mode.md` for `$video` or `$vid` work. Copy, adapt or consult the relevant section after the reference workflow identifies the target platform, duration and MOTION needs.
+Load this with `references/video-mode.md` for video prompt work. Copy, adapt or consult the relevant section after the reference workflow identifies the target platform, duration and MOTION needs.
 
 ---
 

@@ -4,7 +4,7 @@ description: "JSON output structure, schema guidance and syntax rules for prompt
 contextType: general
 importance_tier: important
 trigger_phrases:
-  - "$json format"
+  - "JSON format"
   - "JSON prompt output"
   - "API-ready prompt"
   - "valid JSON delivery"
@@ -26,7 +26,7 @@ Reusable JSON format rules for exported Prompt Improver deliverables. Defines JS
 ### Usage
 
 - **Loading Condition:** ON-DEMAND.
-- Load for the routed `$json` command or when the final prompt must be valid JSON.
+- Load when the user asks for the output as JSON or when the final prompt must be valid JSON.
 
 ---
 
@@ -124,7 +124,7 @@ JSON provides structured, machine-parseable prompt engineering with consistent f
 
 **Single-line header at TOP of every JSON file, then a divider before the prompt:**
 ```
-Mode: $json | Complexity: [level] | Framework: [RCAF/CRAFT]
+Mode: [Mode] | Complexity: [level] | Framework: [RCAF/CRAFT]
 
 ---
 
@@ -139,7 +139,7 @@ Mode: $json | Complexity: [level] | Framework: [RCAF/CRAFT]
 
 | Allowed                            | Forbidden                               |
 | ---------------------------------- | --------------------------------------- |
-| Single-line header (with $ prefix) | Format Options section                  |
+| Single-line header with the mode name in plain words | Format Options section                  |
 | `---` divider below the header     | CLEAR Evaluation breakdown              |
 | JSON prompt content                | Processing Applied section              |
 |                                    | Explanations (go in CHAT)               |
@@ -150,7 +150,7 @@ Mode: $json | Complexity: [level] | Framework: [RCAF/CRAFT]
 ### Format Lock Protocol
 
 ```
-DETECTION: $json command identified
+DETECTION: JSON format wish identified
     ↓
 LOCK: JSON-only output mode, .json file type
     ↓
@@ -203,7 +203,7 @@ The kernel points here for the JSON syntax rule:
 ### Example: Analysis Task
 
 ```
-Mode: $json | Complexity: Medium | Framework: RCAF
+Mode: Improve | Complexity: Medium | Framework: RCAF
 
 ---
 
@@ -276,7 +276,7 @@ Mode: $json | Complexity: Medium | Framework: RCAF
 ### Example: Complex Analysis
 
 ```
-Mode: $json | Complexity: High | Framework: CRAFT
+Mode: Improve | Complexity: High | Framework: CRAFT
 
 ---
 
@@ -436,7 +436,7 @@ Mode: $json | Complexity: High | Framework: CRAFT
 - **All RCAF/CRAFT fields present**
   - Required: Yes
   - Action if Failed: Add missing fields
-- **Header has `$json` mode, then the `---` divider**
+- **Header has the mode name in plain words, then the `---` divider**
   - Required: Yes
   - Action if Failed: Add header and divider
 - **Delivered as file**
@@ -512,7 +512,7 @@ Mode: $json | Complexity: High | Framework: CRAFT
   - Do ✅: Create downloadable file
   - Don't ❌: Deliver in chat
 - **Header**
-  - Do ✅: Include `$json` mode
+  - Do ✅: Name the mode in plain words
   - Don't ❌: Add verbose sections
 - **Content**
   - Do ✅: Only header, divider and JSON
@@ -602,7 +602,7 @@ Mode: $json | Complexity: High | Framework: CRAFT
 - ✅ Shallow nesting (< 4 levels)
 - ✅ No syntax errors
 - ✅ Delivered as downloadable file
-- ✅ Single-line header with $json, then the `---` divider
+- ✅ Single-line header with the mode name in plain words, then the `---` divider
 - ✅ Clean structure (no markdown)
 - ✅ Proper escaping
 - ✅ API-ready format

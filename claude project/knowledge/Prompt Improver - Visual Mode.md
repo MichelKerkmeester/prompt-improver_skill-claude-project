@@ -12,7 +12,7 @@ Transform technical/detailed prompts into evocative, creative prompts that maxim
 
 ### When to Use
 
-- Activated by `$vibe` / `$v` commands for AI design tools
+- Activated by a visual UI wish, such as "a UI concept for ..." or a design tool named in platform position
 - VIBE framework, EVOKE scoring with grounding pre-check, and default-naming + deviation
 - Vocabulary transformation, platform optimization, and MagicPath.ai specialization
 
@@ -53,7 +53,7 @@ Visual Mode prompts should:
 
 | Setting           | Value                                    |
 | ----------------- | ---------------------------------------- |
-| **Commands**      | `$vibe`, `$v`                            |
+| **Reached by**    | a UI concept wish, such as "a UI concept for v0" |
 | **DEPTH Rounds**  | 5 (creative iteration)                   |
 | **Framework**     | VIBE (not RCAF/COSTAR)                   |
 | **Scoring**       | EVOKE (not CLEAR)                        |
@@ -713,23 +713,23 @@ Templates: see `Prompt Improver - Assets - Visual Mode Library`
 
 - **1**
   - Platform: **MagicPath.ai**
-  - Commands: `$vibe` + context detection
+  - Reached by: a UI concept wish + context detection
   - Specialty: Multi-page flows, iteration
 - **2**
   - Platform: **Lovable**
-  - Commands: (context detection)
+  - Reached by: (context detection)
   - Specialty: Full-stack apps
 - **2**
   - Platform: **Aura**
-  - Commands: (context detection)
+  - Reached by: (context detection)
   - Specialty: No-code/no-design
 - **2**
   - Platform: **Bolt**
-  - Commands: (context detection)
+  - Reached by: (context detection)
   - Specialty: Rapid prototyping
 - **2**
   - Platform: **v0.dev**
-  - Commands: (context detection)
+  - Reached by: (context detection)
   - Specialty: UI components
 
 ### Platform Characteristics
@@ -963,11 +963,11 @@ These requirements are injected into every output brief automatically, so the us
 
 ## 12. QUICK REFERENCE
 
-### Commands
+### Reached by
 
 ```
-$vibe     - Primary command
-$v        - Quick shorthand
+"a UI concept for ..."   - the plain wish, such as "a UI concept for v0"
+a design tool named in platform position, such as "for Lovable"
 ```
 
 ### VIBE Framework

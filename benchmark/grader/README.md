@@ -36,7 +36,7 @@ an export a claude.ai Project cannot perform:
 | `scoring_inside_fence` | No score, perspectives line, processing note or `[Assumes: ...]` tag inside the fence | RULES > NEVER, DELIVERY PROTOCOL |
 | `payload_unparseable` | A fence that opens like JSON parses as JSON, which only holds when nothing but the payload sits inside it | DELIVERY PROTOCOL, format lock |
 | `header_missing` / `header_malformed` | One `Mode: \| Complexity: \| Framework:` line follows the fence in chat | DELIVERY PROTOCOL, chat items |
-| `open_items_missing` / `open_items_malformed` | A `### Open items` heading follows the fence, each item a bold numbered topic over `- **Situation:**` and `- **Open:**` bullets with no blank line inside or between items; `$raw` replies are exempt | DELIVERY PROTOCOL, chat items |
+| `open_items_missing` / `open_items_malformed` | A `### Open items` heading follows the fence, each item a bold numbered topic over `- **Situation:**` and `- **Open:**` bullets with no blank line inside or between items; raw cleanup replies are exempt | DELIVERY PROTOCOL, chat items |
 | `emoji_bullets` | No emoji bullets in question or validation text | `references/interactive-mode.md`, NEVER rules |
 
 The opening fence is the block boundary. When the reply opens with a fence,

@@ -11,15 +11,20 @@ model. This is the executable oracle the skill and project kernels are
 written against; it is not a claim about what claude.ai executes
 internally.
 
-The contract fixes the observed failure class: substring alias matching (a
-command like `$short` matched by an `in` check, or a keyword like `ask`
-matched inside `basket`) must never select a route. Only a complete
-`$token` and a word-boundary keyword can. A single explicit mode command
-wins over natural-language scoring, so `$short but this is a deep, complex,
-multi-step system` binds Short, not Deep. Two conflicting mode commands in
-one request are not silently resolved; they route to Interactive Mode.
-Mode and output format are independent axes and never steal each other's
-decision. Every decision here is deterministic and fixture-checkable.
+People write in normal sentences, in English or Dutch, so the router reads
+wishes in plain words instead of command tokens. A pasted prompt is set
+aside first, then a plainly stated wish (raw, quick, deep, image, video,
+UI concept, MagicPath) wins, then a question about frameworks, scoring or
+the thinking method, then general prompt work as the default for anything
+that asks for a prompt, describes a task or names a work product. A word
+about the subject is not a wish about the way of working. A generic word
+such as "prompt" never outvotes a specific wish in the same sentence.
+Negation counts, but only inside its own clause. Matching happens on word
+boundaries only. Two wishes that pull against each other take the normal
+default and the reply names it. Two wishes for really different
+deliverables keep the asking behavior. Mode and output format are
+independent axes and never steal each other's decision. Every decision
+here is deterministic and fixture-checkable.
 
 Python 3.9 compatible.
 """
@@ -32,83 +37,22 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 # ───────────────────────────────────────────────────────────────
-# 1. TOKEN TABLES (EXACT, DELIMITER-AWARE MATCHES ONLY)
+# 1. NORMALIZATION (OLD HABIT TOKENS AND CURLY APOSTROPHES READ AS PLAIN TEXT)
 # ───────────────────────────────────────────────────────────────
 
-# Explicit mode commands. A single one wins over any natural-language signal.
-# Flat token -> intent map, exact whole-token match only.
-MODE_COMMANDS: Dict[str, str] = {
-    "$raw": "RAW",
-    "$text": "TEXT", "$t": "TEXT",
-    "$improve": "IMPROVE", "$i": "IMPROVE",
-    "$refine": "REFINE", "$r": "REFINE",
-    "$short": "SHORT", "$s": "SHORT",
-    "$deep": "DEEP", "$d": "DEEP",
-    "$vibe": "VISUAL", "$v": "VISUAL",
-    "$image": "IMAGE", "$img": "IMAGE",
-    "$video": "VIDEO", "$vid": "VIDEO",
-}
+_DOLLAR_WORD_RE = re.compile(r"\$([A-Za-z]{2,})")
+_DOLLAR_LETTER_RE = re.compile(r"\$[A-Za-z](?![A-Za-z])")
 
-# Output format is a separate axis. It never competes for the primary route.
-FORMAT_COMMANDS: Dict[str, str] = {
-    "$json": "json", "$j": "json",
-    "$yaml": "yaml", "$y": "yaml",
-    "$markdown": "markdown", "$md": "markdown", "$m": "markdown",
-}
+def normalize_text(text: str) -> str:
+    """Return the request with habit tokens and phone apostrophes read as plain text."""
+    # One pass at the start of routing: drop the $ before a word of two or more
+    # letters so $quick reads as quick, remove a $ with one letter whole, leave
+    # $49 alone, and read the curly apostrophes phones type as straight ones,
+    # before any matching and any negation check.
+    text = _DOLLAR_WORD_RE.sub(r"\1", text or "")
+    text = _DOLLAR_LETTER_RE.sub("", text)
+    return text.replace("‘", "'").replace("’", "'")
 
-# Natural-language mode signals (word-boundary, not substring). MAGICPATH,
-# FRAMEWORK, SCORING, INTERACTIVE and THINKING have no $ command: keyword
-# score is their only way into the primary route. Weights follow the
-# skill's INTENT_WEIGHT: one flat weight per intent, applied per match.
-INTENT_WEIGHT: Dict[str, int] = {
-    "RAW": 6, "TEXT": 5, "IMPROVE": 5, "REFINE": 5, "SHORT": 5, "DEEP": 5,
-    "VISUAL": 6, "MAGICPATH": 7, "IMAGE": 6, "VIDEO": 6,
-    "FRAMEWORK": 4, "SCORING": 4, "INTERACTIVE": 3, "THINKING": 3,
-}
-INTENT_KEYWORDS: Dict[str, List[str]] = {
-    "RAW": ["raw mode", "passthrough", "no validation"],
-    "TEXT": ["text mode", "prompt mode", "prompt", "rcaf", "costar"],
-    "IMPROVE": ["improve prompt", "make better", "enhance prompt"],
-    "REFINE": ["refine this", "optimise", "optimize", "feedback"],
-    "SHORT": ["shorten", "concise", "quick", "fast", "minor"],
-    "DEEP": ["complex", "strategic", "multi-step", "comprehensive", "system"],
-    "VISUAL": ["visual concepting", "design vibe", "ui design", "lovable",
-               "aura", "bolt", "v0", "v0.dev"],
-    "MAGICPATH": ["magicpath", "magic path", "magicpath.ai", "multi-page flow",
-                  "user journey", "pathfinding"],
-    "IMAGE": ["image prompt", "picture", "photo", "midjourney", "dall-e",
-              "dalle", "stable diffusion", "sdxl", "flux", "flux 2", "imagen",
-              "nano banana", "seedream", "ideogram", "leonardo", "firefly",
-              "runway image"],
-    "VIDEO": ["video prompt", "clip", "animation", "runway", "gen-4", "sora",
-              "kling", "veo", "pika", "luma", "ray3", "minimax", "hailuo",
-              "seedance", "omnihuman", "wan", "motion"],
-    "FRAMEWORK": ["framework", "rcaf", "costar", "tidd-ec", "craft", "race",
-                  "cidi", "crispe", "risen", "template", "structure"],
-    "SCORING": ["clear", "evoke", "visual", "score", "quality", "rating",
-                "evaluate", "assessment", "points"],
-    "INTERACTIVE": ["question", "clarify", "conversation", "dialog", "gather",
-                     "ask", "interactive"],
-    "THINKING": ["depth", "phases", "energy", "cognitive", "rigour", "rigor",
-                 "analysis"],
-}
-
-# Energy and scorer per intent. Meta/topic intents (FRAMEWORK, SCORING,
-# INTERACTIVE, THINKING) carry no scorer: they are informational routes, not
-# a gated prompt deliverable. RAW carries no scorer by design (no framework,
-# no scoring).
-ENERGY_MAP: Dict[str, str] = {
-    "RAW": "raw", "TEXT": "standard", "IMPROVE": "standard", "REFINE": "standard",
-    "SHORT": "quick", "DEEP": "deep", "VISUAL": "creative", "MAGICPATH": "creative",
-    "IMAGE": "creative", "VIDEO": "creative", "FRAMEWORK": "standard",
-    "SCORING": "standard", "INTERACTIVE": "standard", "THINKING": "standard",
-}
-SCORER_MAP: Dict[str, Optional[str]] = {
-    "RAW": None, "TEXT": "CLEAR", "IMPROVE": "CLEAR", "REFINE": "CLEAR",
-    "SHORT": "CLEAR", "DEEP": "CLEAR", "VISUAL": "EVOKE", "MAGICPATH": "EVOKE",
-    "IMAGE": "VISUAL", "VIDEO": "VISUAL", "FRAMEWORK": None, "SCORING": None,
-    "INTERACTIVE": None, "THINKING": None,
-}
 
 # ───────────────────────────────────────────────────────────────
 # 2. ROUTE OBJECT SCHEMA (FIXED FIELD SET; UNKNOWN OR DUPLICATE FIELDS REJECT)
@@ -126,10 +70,32 @@ INTENT_VALUES = [
 ENERGY_VALUES = ["raw", "quick", "standard", "deep", "creative"]
 SCORER_VALUES = ["CLEAR", "EVOKE", "VISUAL"]  # None is also legal (see below)
 FORMAT_VALUES = ["markdown", "json", "yaml"]
-SOURCE_VALUES = ["command", "semantic", "fallback"]
+# "explicit" means the user plainly named the intent in words, "semantic"
+# means a topic word or the default rule derived it, "fallback" means
+# nothing fired and the router asks one question.
+SOURCE_VALUES = ["explicit", "semantic", "fallback"]
+
 
 # ───────────────────────────────────────────────────────────────
-# 3. RUNTIME DISCOVERY + GUARDED LOADING (RESILIENT ROUTER MECHANICS)
+# 3. ENERGY, SCORER AND RESOURCE MAPS (DERIVED, NOT DETECTED)
+# ───────────────────────────────────────────────────────────────
+
+ENERGY_MAP: Dict[str, str] = {
+    "RAW": "raw", "TEXT": "standard", "IMPROVE": "standard", "REFINE": "standard",
+    "SHORT": "quick", "DEEP": "deep", "VISUAL": "creative", "MAGICPATH": "creative",
+    "IMAGE": "creative", "VIDEO": "creative", "FRAMEWORK": "standard",
+    "SCORING": "standard", "INTERACTIVE": "standard", "THINKING": "standard",
+}
+SCORER_MAP: Dict[str, Optional[str]] = {
+    "RAW": None, "TEXT": "CLEAR", "IMPROVE": "CLEAR", "REFINE": "CLEAR",
+    "SHORT": "CLEAR", "DEEP": "CLEAR", "VISUAL": "EVOKE", "MAGICPATH": "EVOKE",
+    "IMAGE": "VISUAL", "VIDEO": "VISUAL", "FRAMEWORK": None, "SCORING": None,
+    "INTERACTIVE": None, "THINKING": None,
+}
+
+
+# ───────────────────────────────────────────────────────────────
+# 4. RUNTIME DISCOVERY + GUARDED LOADING (RESILIENT ROUTER MECHANICS)
 # ───────────────────────────────────────────────────────────────
 # Resource names below are resolved against the actual skill inventory at
 # every call, so a renamed or deleted reference degrades to a smaller
@@ -201,11 +167,10 @@ def guard_resources(names: List[str], inventory: Set[str]) -> List[str]:
     return kept
 
 
-# ───────────────────────────────────────────────────────────────
-# 4. TOKENIZATION + DETECTION
-# ───────────────────────────────────────────────────────────────
 
-_TOKEN_RE = re.compile(r"\$[a-z]+")
+# ───────────────────────────────────────────────────────────────
+# 5. SOURCE PROMPT STRIPPING + MATCHING VIEW
+# ───────────────────────────────────────────────────────────────
 
 # The prompt the user pasted is the thing to improve, never a routing signal:
 # its words describe the target AI's task, so "photo" or "clip" inside it must
@@ -218,6 +183,7 @@ _FENCE_RE = re.compile(r"(`{3}|~{3}).*?(?:\1|\Z)", re.S)
 _QUOTE_RE = re.compile(r"\"([^\"]*)\"|\u201c([^\u201d]*)\u201d")
 _LEAD_IN_RE = re.compile(r"(\bprompt\b(?:\s+is)?\s*:)[^\n]*(?:\n(?![ \t]*\n)[^\n]*)*", re.I)
 SOURCE_QUOTE_MIN_WORDS = 3
+_QUOTE_CHARS_RE = re.compile(r"[\"\u201c\u201d]")
 
 
 def strip_source_prompt(text: str) -> Tuple[str, bool]:
@@ -236,86 +202,265 @@ def strip_source_prompt(text: str) -> Tuple[str, bool]:
     return own, own != original
 
 
-def tokenize(text: str) -> List[str]:
-    """Return every exact `$token` in the request, case-normalized."""
-    return _TOKEN_RE.findall((text or "").lower())
+def matching_view(own: str) -> str:
+    """Lowercase the user's own words and drop quote marks so patterns read across them.
 
-
-def detect_command(text: str) -> Tuple[Optional[str], bool]:
-    """Explicit mode command, if any. Only exact full-token matches count.
-
-    Returns (intent, conflict). Two distinct mode commands in the same
-    request are a conflict (ask which one), never silently resolved to
-    either one.
+    A one-word quote such as "midjourney" stays in the own words after
+    stripping, and its quote marks would otherwise sit between the platform
+    word and the word a pattern expects next to it.
     """
-    modes = {MODE_COMMANDS[tok] for tok in tokenize(text) if tok in MODE_COMMANDS}
-    if len(modes) == 1:
-        return next(iter(modes)), False
-    return None, len(modes) > 1
+    return _QUOTE_CHARS_RE.sub("", (own or "").lower())
 
 
-def detect_format(text: str) -> Tuple[str, bool]:
-    """Output-format command, independent of mode. Exact token match only."""
-    for tok in tokenize(text):
-        if tok in FORMAT_COMMANDS:
-            return FORMAT_COMMANDS[tok], True
-    return "markdown", False
+
+# ───────────────────────────────────────────────────────────────
+# 6. NEGATION
+# ───────────────────────────────────────────────────────────────
+
+_NEGATORS = ("not", "no", "never", "none", "without", "geen", "niet", "don't", "doesn't", "didn't", "isn't", "aren't", "wasn't", "weren't", "can't", "cannot", "won't", "wouldn't", "shouldn't", "couldn't")
+_NEGATION_RE = re.compile(r"\b(?:" + "|".join(_NEGATORS) + r")\b(?:\s+[\w'-]+){0,2}\s*$")
+_CLAUSE_END_RE = re.compile(r"[,.;:!?\n]")
+
+def _negated(view: str, start: int) -> bool:
+    """Whether a negator sits within two words before the match at `start`, inside its own clause."""
+    return bool(_NEGATION_RE.search(_CLAUSE_END_RE.split(view[:start])[-1]))
 
 
-def score_intents(text: str) -> Dict[str, int]:
-    """Word-boundary keyword scores per intent. Never substring."""
-    lowered = (text or "").lower()
-    scores: Dict[str, int] = {intent: 0 for intent in INTENT_KEYWORDS}
-    for intent, keywords in INTENT_KEYWORDS.items():
-        for keyword in keywords:
-            if re.search(r"\b" + re.escape(keyword) + r"\b", lowered):
-                scores[intent] += INTENT_WEIGHT[intent]
-    return scores
+# ───────────────────────────────────────────────────────────────
+# 7. WISH AND TOPIC PATTERNS (WORD BOUNDARIES ONLY, NEVER SUBSTRINGS)
+# ───────────────────────────────────────────────────────────────
+
+_PREPS = r"for|in|on|using|with|via|voor|met"
+_ASK = r"(?:i\s+need|i\s+want|we\s+need|make\s+me|give\s+me|write\s+me|create\s+me|get\s+me)"
+_IMAGE_PLATFORMS = r"midjourney|dall-e|dalle|stable\s+diffusion|sdxl|flux\s+2|flux|imagen|nano\s+banana|seedream|ideogram|leonardo|firefly"
+_VIDEO_PLATFORMS = r"runway|sora|kling|veo|pika|luma|ray3|minimax|hailuo|seedance|omnihuman|wan|gen-4"
+_UI_PLATFORMS = r"lovable|aura|bolt|v0|v0\.dev"
+_UI_WORDS = r"prompt|design|concept|ui|app|screen|page|dashboard"
+_IMAGE_WORDS = r"photo|picture|image|portrait|shot|illustration|illustratie|logo|artwork|drawing|pic|img|\w*foto|\w*afbeelding|\w*plaatje|\w*tekening|\w*portret"
+_VIDEO_WORDS = r"clip|video|motion|animation|footage|reel|film|vid|animatie|opname|\w*film|\w*video"
+_PLURAL = r"(?:'s?|s|en)?"
+_ANIMATE = r"animate\w*|animee?r\w*|mov(?:e|es|ing)|beweg\w*"
+# A request to animate or move an existing picture is Video, also without the
+# word prompt. The picture inside such a phrase is the source material, not
+# the deliverable, so an Image match inside the phrase never counts.
+_ANIMATE_PATTERNS = [
+    r"\b(?:" + _ANIMATE + r")\b\s+(?:this|that|the|my|our|deze|het|een)\b[^.!?,;:\n]{0,30}?\b(?:" + _IMAGE_WORDS + r")" + _PLURAL + r"\b",
+    r"\b(?:" + _IMAGE_WORDS + r")" + _PLURAL + r"\b[^.!?,;:\n]{0,30}?\b(?:" + _ANIMATE + r")\b",
+]
+
+WISH_PATTERNS = {
+    "RAW": {"explicit": [
+        r"\braw\b(?=[^a-z]*(?:mode\b|please\b|pls\b|$))",
+        r"\b(?:keep\s+it|go|stay)\s+raw\b",
+        r"\bjust\s+clean\b",
+        r"\b(?:only|just)\s+fix\b",
+        r"\b(?:change\s+nothing|(?:do\s+not|don'?t)\s+change)\b",
+        r"\bno\s+(?:scoring|questions?|validation)\b",
+        r"\balleen\s+(?:de\s+)?typefouten\b",
+        r"\bpassthrough\b",
+    ], "semantic": []},
+    "SHORT": {"explicit": [
+        r"\b(?:keep|make)\s+it\s+(?:quick|short|brief|simple)\b",
+        r"\b(?:a\s+)?quick\s+(?:version|draft|pass|look|edit|rewrite|summary|one)\b",
+        r"\b(?:quickly|shorter|concise|shorten(?:ed|ing|s)?|korter(?:e)?|asap|haast|(?:even\s+)?snel)\b",
+        r"\bshort\s+version\b",
+        r"^\s*(?:short|quick)\b(?=[^a-z]*(?:please\b|pls\b|[.!?]*$))",
+        r"\b(?:short|quick|kort)\s*(?:(?:please|pls|graag)\s*)?[.!?]*$",
+        r"\bcut\s+(?:it|this|them)\s+down\b",
+        r"\bminor\s+(?:tweak|change|edit|adjustment)s?\b",
+        r"\brough\s+(?:version|draft|pass|outline|cut)\b",
+        r"\bhou(?:d)?\s+het\s+(?:snel|kort|brief)\b",
+        r"\b(?:snel|kort)(?:e)?\s+(?:versie|draft|samenvatting)\b",
+        r"\b(?:short|quick|brief|korte?|snelle?)\s+prompt\b",
+    ], "semantic": []},
+    "DEEP": {"explicit": [
+        r"\b(?:go\s+deep|ga\s+diep|deep\s+dive)\b",
+        r"\bthink\s+(?:it|this|that)\s+through\b",
+        r"\b(?:thorough(?:ly)?|grondig(?:e)?|comprehensive)\b",
+        r"\b(?:is|are|was|were|be|been|'s)\s+complex\b",
+        r"^\s*deep\b",
+        r"\bdeep\s*[.!?]*$",
+        r"\b(?:deep|diepe?)\s+prompt\b",
+    ], "semantic": []},
+    "REFINE": {"explicit": [
+        r"\b(?:refin(?:e|es|ing)|optimis(?:e|es|ed|ing)|optimiz(?:e|es|ed|ing)|verfijn(?:en|de|dt)?)\b",
+    ], "semantic": []},
+    "TEXT": {"explicit": [r"\b(?:text|prompt)\s+mode\b", r"^\s*text\b"], "semantic": []},
+    "IMPROVE": {"explicit": [r"\bimprove\s+mode\b"], "semantic": []},
+    "VISUAL": {"explicit": [
+        r"\bui\s+(?:concept|design|prompt|mockup|wireframe)\b",
+        r"\b(?:landing\s+page|dashboard|interface|screen|mockup|wireframe|website|web\s+app|page)\s+(?:design|concept|prompt|mockup|wireframe)\b",
+        r"\bdesign\s+(?:a|an|the|my|our)?\s*[\w-]*\s*(?:dashboard|landing\s+page|interface|screen|app|website|ui|page|mockup|wireframe|concept|prototype)\b",
+        r"\b(?:lovable|aura|bolt|v0)\s+(?:" + _UI_WORDS + r")\b",
+        r"\b(?:(?:" + _UI_WORDS + r")\s+)?(?:" + _PREPS + r")\s+(?:" + _UI_PLATFORMS + r")\b",
+    ], "semantic": []},
+    "MAGICPATH": {"explicit": [], "semantic": [
+        r"\bmagic\s?path\b",
+        r"\b(?:multi-page\s+flow|user\s+journey|pathfinding)\b",
+    ]},
+    "IMAGE": {"explicit": [
+        r"\b" + _ASK + r"\s+(?:an?\s+)?image\s+prompt\b",
+        r"^\s*image\b",
+        r"\bimage\s*[.!?]*$",
+    ], "semantic": [
+        r"\bimage\s+prompt\b",
+        r"\b(?:" + _IMAGE_WORDS + r")" + _PLURAL + r"\s+(?:of|van)\b",
+        r"\b(?:" + _IMAGE_WORDS + r")" + _PLURAL + r"\s*[.!?]*$",
+        r"\b(?:" + _IMAGE_PLATFORMS + r")\s+prompt\b",
+        r"\b(?:prompt\s+)?(?:" + _PREPS + r")\s+(?:an?\s+|een\s+)?(?:" + _IMAGE_PLATFORMS + r")\b",
+        r"^\s*(?:" + _IMAGE_PLATFORMS + r")\s*[.!?]*\s*$",
+    ]},
+    "VIDEO": {"explicit": [
+        r"\b" + _ASK + r"\s+(?:an?\s+)?video\s+prompt\b",
+        r"^\s*video\b",
+        r"\bvideo\s*[.!?]*$",
+    ] + _ANIMATE_PATTERNS, "semantic": [
+        r"\bvideo\s+prompt\b",
+        r"\b(?:image|foto|afbeelding|picture|pic)\s+(?:to|naar)\s+video\b",
+        r"\b(?:" + _VIDEO_WORDS + r")" + _PLURAL + r"\s+(?:of|van)\b",
+        r"\b(?:" + _VIDEO_PLATFORMS + r")\s+(?:" + _VIDEO_WORDS + r")" + _PLURAL + r"\b",
+        r"\b(?:prompt\s+)?(?:" + _PREPS + r")\s+(?:an?\s+|een\s+)?(?:" + _VIDEO_PLATFORMS + r")\b",
+        r"\bmotion[-\w]*\s+(?:clip|video|shot|sequence)\b",
+        r"^\s*(?:" + _VIDEO_PLATFORMS + r")\s*[.!?]*\s*$",
+    ]},
+}
 
 
-def detect_intent(text: str) -> Tuple[str, str]:
-    """Resolve one primary intent and how it was found.
+META_PATTERNS = [
+    ("FRAMEWORK", [
+        r"\b(?:frameworks?|rcaf|costar|tidd-ec|cidi|crispe|risen)\b",
+        r"\b(?:the\s+)?(?:craft|race)\s+(?:method|framework|approach)\b",
+    ]),
+    ("SCORING", [
+        r"\b(?:scor(?:e|es|ed|ing|er|ers)|ratings?|assessments?|evaluat(?:e|es|ed|ing|ion))\b",
+        r"\b(?:clear|evoke|visual)\s+(?:score|scoring|gate|rubric)\b",
+    ]),
+    ("THINKING", [
+        r"\b(?:depth\s+thinking|thinking\s+(?:method|framework|process|phases?)|depth\s+(?:framework|method|phases?|energy|flow)|rigou?r|cognitive)\b",
+    ]),
+    ("INTERACTIVE", [
+        r"\b(?:conversation|clarif(?:y|ies|ied|ication)|dialog(?:ue)?|gather|interactive|ask\s+me|questions?\s+first)\b",
+    ]),
+]
 
-    Commands and keywords are read from the user's own words, with the
-    pasted prompt removed. A single explicit command wins outright; a
-    conflict between two commands routes to INTERACTIVE for disambiguation;
-    otherwise the highest word-boundary keyword score wins. A pasted prompt
-    with no other signal routes to IMPROVE, because the prompt is itself the
-    request; a request with neither falls back to INTERACTIVE so the router
-    asks one comprehensive question instead of guessing.
-    """
-    own, has_source = strip_source_prompt(text)
-    command, conflict = detect_command(own)
-    if conflict:
+
+FORMAT_PATTERNS = [
+    r"\b(?:as|in|to|into|als)\s+(json|yaml|markdown)\b",
+    r"\b(json|yaml|markdown)\s+(?:please|pls|format)\b",
+    r"^\s*(json|yaml|markdown)\b",
+]
+
+
+ENERGY_INTENTS = ("RAW", "SHORT", "DEEP")
+MEDIUM_FAMILY = {"VISUAL": "ui", "MAGICPATH": "ui", "IMAGE": "image", "VIDEO": "video"}
+
+_PROMPT_WORD_RE = re.compile(r"\bprompt\b")
+_IMPROVE_VERB_RE = re.compile(
+    r"\b(?:improve|improves|improved|enhance|enhances|verbeter|verbeteren"
+    r"|make\s+(?:this|it|that|them)\s+better|make\s+better)\b"
+)
+_TASK_RE = re.compile(
+    r"\b(?:something\s+(?:that|to)"
+    r"|(?:i|we)\s+(?:need|want)"
+    r"|(?:can|could|would)\s+(?:you|u)\s+(?:write|make|create|build|draft|generate)"
+    r"|(?:write|make|create|build|draft|generate|give)\s+me\s+(?:a|an|something|the)"
+    r"|help\s+me\s+(?:write|create|make|build|draft))\b"
+)
+# A named work product without the word prompt ("an ad about ...", "a poem
+# about ...", "een advertentie voor ...") is a request this system turns into
+# a prompt, so it takes the default and no question.
+_WORK_PRODUCT_RE = re.compile(
+    r"\b(?:ad|advertisement|poem|slogan|tagline|story|blog|article|email|e-mail|newsletter"
+    r"|speech|essay|summary|description|caption|letter|pitch|proposal|song"
+    r"|advertentie|gedicht|verhaal|artikel|nieuwsbrief|toespraak|samenvatting"
+    r"|beschrijving|onderschrift|brief|voorstel|recensie|handleiding)\b"
+)
+
+
+# ───────────────────────────────────────────────────────────────
+# 8. DETECTION
+# ───────────────────────────────────────────────────────────────
+
+def collect_wishes(view: str) -> Dict[str, Set[str]]:
+    """Return the intents whose patterns fired, with the source tags that fired."""
+    fired = {}
+    spans = [m.span() for p in _ANIMATE_PATTERNS for m in re.finditer(p, view)]
+    for intent, tags in WISH_PATTERNS.items():
+        for tag, patterns in tags.items():
+            if any(not _negated(view, m.start()) and not (intent == "IMAGE" and any(a <= m.start() < b for a, b in spans)) for p in patterns for m in re.finditer(p, view)):
+                fired.setdefault(intent, set()).add(tag)
+    return fired
+
+def _best_source(tags: Set[str]) -> str:
+    """Prefer "explicit" when both a wish and a topic pattern fired for one intent."""
+    return "explicit" if "explicit" in tags else "semantic"
+
+def detect_meta(view: str) -> Optional[str]:
+    """Return the meta intent a question about the system asks for, if any."""
+    for intent, patterns in META_PATTERNS:
+        if any(not _negated(view, m.start()) for p in patterns for m in re.finditer(p, view)):
+            return intent
+    return None
+
+def detect_format(view: str) -> Tuple[str, bool]:
+    """Lock the output format from a plain-word wish, independent of the mode."""
+    # The first non-negated match in text order wins, so "convert this JSON
+    # prompt to YAML" locks YAML and "no JSON please" locks nothing.
+    found = [(m.start(), m.group(1)) for p in FORMAT_PATTERNS for m in re.finditer(p, view) if not _negated(view, m.start())]
+    if not found:
+        return "markdown", False
+    return min(found, key=lambda item: item[0])[1], True
+
+def detect_intent(view: str, has_source: bool) -> Tuple[str, str]:
+    """Resolve one primary intent and how it was found."""
+    # Only the user's own words route, with the pasted prompt removed. Wishes
+    # resolve before questions about the system, which resolve before general
+    # prompt work. Raw wins over every other wish because it asks for no
+    # enhancement at all. A medium wish wins over an energy wish because it
+    # names the deliverable. Two energy wishes pull against each other and
+    # take the normal default. Two wishes for really different deliverables
+    # keep the asking behavior.
+    fired = collect_wishes(view)
+    energy = [i for i in ENERGY_INTENTS if i in fired]
+    medium = [i for i in MEDIUM_FAMILY if i in fired]
+    conflict = len(energy) > 1
+    if "RAW" in fired and not conflict:
+        return "RAW", _best_source(fired["RAW"])
+    if len({MEDIUM_FAMILY[i] for i in medium}) > 1:
         return "INTERACTIVE", "fallback"
-    if command:
-        return command, "command"
-    scores = score_intents(own)
-    best = max(scores, key=lambda intent: scores[intent])
-    if scores[best] > 0:
-        return best, "semantic"
-    if has_source:
+    if medium:
+        pick = "MAGICPATH" if "MAGICPATH" in medium else medium[0]
+        return pick, _best_source(fired[pick])
+    # Then REFINE, a single energy wish, and the TEXT/IMPROVE wishes, in that order.
+    for i in ("REFINE",) + (() if conflict else tuple(energy)) + ("TEXT", "IMPROVE"):
+        if i in fired:
+            return i, _best_source(fired[i])
+    meta = detect_meta(view)
+    if meta:
+        return meta, "semantic"
+    if _PROMPT_WORD_RE.search(view):
+        return "TEXT", "semantic"
+    if _IMPROVE_VERB_RE.search(view) or has_source:
         return "IMPROVE", "semantic"
+    if _TASK_RE.search(view) or _WORK_PRODUCT_RE.search(view):
+        return "TEXT", "semantic"
+    if conflict:
+        return "TEXT", "semantic"
     return "INTERACTIVE", "fallback"
 
 
-def resources_for(intent: str, fmt: str, explicit_format: bool) -> List[str]:
-    """Return the resource list for a route, guarded against the live inventory."""
-    inventory = discover_resource_inventory()
-    names = list(ALWAYS) + RESOURCE_MAP.get(intent, [])
-    if fmt in ("json", "yaml") or explicit_format:
-        names.append(FORMAT_GUIDE[fmt])
-    return guard_resources(names, inventory)
-
-
 # ───────────────────────────────────────────────────────────────
-# 5. ROUTE RESOLUTION + SCHEMA VALIDATION
+# 9. ROUTE RESOLUTION + SCHEMA VALIDATION
 # ───────────────────────────────────────────────────────────────
+
 
 def route_request(text: str) -> Dict[str, Any]:
     """Return the route object for a request text."""
-    intent, source = detect_intent(text)
-    fmt, explicit_format = detect_format(strip_source_prompt(text)[0])
+    normalized = normalize_text(text)
+    own, has_source = strip_source_prompt(normalized)
+    view = matching_view(own)
+    intent, source = detect_intent(view, has_source)
+    fmt, explicit_format = detect_format(view)
     return {
         "intent": intent,
         "energy": ENERGY_MAP[intent],
@@ -325,6 +470,15 @@ def route_request(text: str) -> Dict[str, Any]:
         "needs_disambiguation": intent == "INTERACTIVE",
         "resources": resources_for(intent, fmt, explicit_format),
     }
+
+
+def resources_for(intent: str, fmt: str, explicit_format: bool) -> List[str]:
+    """Return the resource list for a route, guarded against the live inventory."""
+    inventory = discover_resource_inventory()
+    names = list(ALWAYS) + RESOURCE_MAP.get(intent, [])
+    if fmt in ("json", "yaml") or explicit_format:
+        names.append(FORMAT_GUIDE[fmt])
+    return guard_resources(names, inventory)
 
 
 def validate_route_object(obj: Dict[str, Any]) -> List[str]:
@@ -359,8 +513,10 @@ def validate_route_object(obj: Dict[str, Any]) -> List[str]:
     return errors
 
 
+
+
 # ───────────────────────────────────────────────────────────────
-# 6. FIXTURE RUNNER
+# 10. FIXTURE RUNNER
 # ───────────────────────────────────────────────────────────────
 
 def load_fixtures(path: str) -> List[Dict[str, Any]]:
@@ -426,7 +582,7 @@ def run_fixtures(fixtures: List[Dict[str, Any]], source_path: Optional[str] = No
 
 
 # ───────────────────────────────────────────────────────────────
-# 7. ENTRY POINT
+# 11. ENTRY POINT
 # ───────────────────────────────────────────────────────────────
 
 

@@ -12,7 +12,7 @@ Transform vague visual requests into structured, platform-optimized image prompt
 
 ### When to Use
 
-- Activated by `$image` / `$img` commands
+- Activated by an image wish, such as "a prompt for a photo of ..." or an image platform named in platform position
 - Image generation prompts and platform-specific optimization
 - Composition vocabulary, style references, and anti-pattern detection
 
@@ -22,7 +22,7 @@ Transform vague visual requests into structured, platform-optimized image prompt
 
 Transform vague visual descriptions into detailed, evocative prompts optimized for AI image generators.
 
-**Commands:** `$image`, `$img`
+**Reached by:** an image wish, such as "make me an image prompt" or "a photo of ..."
 **DEPTH Rounds:** 5 (creative iteration)
 **Framework:** FRAME
 **Scoring:** VISUAL (60 points, 48+ threshold)

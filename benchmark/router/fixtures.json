@@ -1,231 +1,5 @@
 [
   {
-    "input": "$raw passthrough this exact text with no validation",
-    "expect": {
-      "intent": "RAW",
-      "energy": "raw",
-      "scorer": null,
-      "format": "markdown",
-      "source": "command",
-      "needs_disambiguation": false,
-      "resources": ["references/depth-framework.md", "references/interactive-mode.md"]
-    }
-  },
-  {
-    "input": "$text turn this into a clean prompt",
-    "expect": {
-      "intent": "TEXT",
-      "energy": "standard",
-      "scorer": "CLEAR",
-      "format": "markdown",
-      "source": "command",
-      "needs_disambiguation": false,
-      "resources": [
-        "references/depth-framework.md",
-        "references/interactive-mode.md",
-        "references/patterns-evaluation.md",
-        "assets/framework-pattern-library.md",
-        "assets/format-guide-markdown.md"
-      ]
-    }
-  },
-  {
-    "input": "$improve make this an api call description",
-    "expect": {
-      "intent": "IMPROVE",
-      "energy": "standard",
-      "scorer": "CLEAR",
-      "format": "markdown",
-      "source": "command",
-      "needs_disambiguation": false,
-      "resources": [
-        "references/depth-framework.md",
-        "references/interactive-mode.md",
-        "references/patterns-evaluation.md",
-        "assets/framework-pattern-library.md",
-        "assets/format-guide-markdown.md"
-      ]
-    }
-  },
-  {
-    "input": "$refine tighten the wording here",
-    "expect": {
-      "intent": "REFINE",
-      "energy": "standard",
-      "scorer": "CLEAR",
-      "format": "markdown",
-      "source": "command",
-      "needs_disambiguation": false,
-      "resources": [
-        "references/depth-framework.md",
-        "references/interactive-mode.md",
-        "references/patterns-evaluation.md",
-        "assets/framework-pattern-library.md",
-        "assets/format-guide-markdown.md"
-      ]
-    }
-  },
-  {
-    "input": "$short cut this down",
-    "expect": {
-      "intent": "SHORT",
-      "energy": "quick",
-      "scorer": "CLEAR",
-      "format": "markdown",
-      "source": "command",
-      "needs_disambiguation": false,
-      "resources": [
-        "references/depth-framework.md",
-        "references/interactive-mode.md",
-        "references/patterns-evaluation.md",
-        "assets/framework-pattern-library.md",
-        "assets/format-guide-markdown.md"
-      ]
-    }
-  },
-  {
-    "input": "$deep build a multi-agent orchestration prompt",
-    "expect": {
-      "intent": "DEEP",
-      "energy": "deep",
-      "scorer": "CLEAR",
-      "format": "markdown",
-      "source": "command",
-      "needs_disambiguation": false,
-      "resources": [
-        "references/depth-framework.md",
-        "references/interactive-mode.md",
-        "references/patterns-evaluation.md",
-        "assets/framework-pattern-library.md",
-        "assets/format-guide-markdown.md"
-      ]
-    }
-  },
-  {
-    "input": "$vibe design a fintech dashboard concept",
-    "expect": {
-      "intent": "VISUAL",
-      "energy": "creative",
-      "scorer": "EVOKE",
-      "format": "markdown",
-      "source": "command",
-      "needs_disambiguation": false,
-      "resources": [
-        "references/depth-framework.md",
-        "references/interactive-mode.md",
-        "references/visual-mode.md",
-        "assets/visual-mode-library.md",
-        "references/patterns-evaluation.md"
-      ]
-    }
-  },
-  {
-    "input": "$image a midjourney portrait of a lighthouse",
-    "expect": {
-      "intent": "IMAGE",
-      "energy": "creative",
-      "scorer": "VISUAL",
-      "format": "markdown",
-      "source": "command",
-      "needs_disambiguation": false,
-      "resources": [
-        "references/depth-framework.md",
-        "references/interactive-mode.md",
-        "references/image-mode.md",
-        "assets/image-mode-library.md",
-        "references/patterns-evaluation.md"
-      ]
-    }
-  },
-  {
-    "input": "$video a runway motion clip of rain on a window",
-    "expect": {
-      "intent": "VIDEO",
-      "energy": "creative",
-      "scorer": "VISUAL",
-      "format": "markdown",
-      "source": "command",
-      "needs_disambiguation": false,
-      "resources": [
-        "references/depth-framework.md",
-        "references/interactive-mode.md",
-        "references/video-mode.md",
-        "assets/video-mode-library.md",
-        "references/patterns-evaluation.md"
-      ]
-    }
-  },
-  {
-    "input": "$json",
-    "expect": {
-      "intent": "INTERACTIVE",
-      "energy": "standard",
-      "scorer": null,
-      "format": "json",
-      "source": "fallback",
-      "needs_disambiguation": true,
-      "resources": [
-        "references/depth-framework.md",
-        "references/interactive-mode.md",
-        "assets/format-guide-json.md"
-      ]
-    }
-  },
-  {
-    "input": "$yaml give me a config-ready prompt",
-    "expect": {
-      "intent": "TEXT",
-      "energy": "standard",
-      "scorer": "CLEAR",
-      "format": "yaml",
-      "source": "semantic",
-      "needs_disambiguation": false,
-      "resources": [
-        "references/depth-framework.md",
-        "references/interactive-mode.md",
-        "references/patterns-evaluation.md",
-        "assets/framework-pattern-library.md",
-        "assets/format-guide-markdown.md",
-        "assets/format-guide-yaml.md"
-      ]
-    }
-  },
-  {
-    "input": "$markdown",
-    "expect": {
-      "intent": "INTERACTIVE",
-      "energy": "standard",
-      "scorer": null,
-      "format": "markdown",
-      "source": "fallback",
-      "needs_disambiguation": true,
-      "resources": [
-        "references/depth-framework.md",
-        "references/interactive-mode.md",
-        "assets/format-guide-markdown.md"
-      ]
-    }
-  },
-  {
-    "input": "$deep $json restructure this into an api-ready spec",
-    "expect": {
-      "intent": "DEEP",
-      "energy": "deep",
-      "scorer": "CLEAR",
-      "format": "json",
-      "source": "command",
-      "needs_disambiguation": false,
-      "resources": [
-        "references/depth-framework.md",
-        "references/interactive-mode.md",
-        "references/patterns-evaluation.md",
-        "assets/framework-pattern-library.md",
-        "assets/format-guide-markdown.md",
-        "assets/format-guide-json.md"
-      ]
-    }
-  },
-  {
     "input": "can you make this prompt better and clearer",
     "expect": {
       "intent": "TEXT",
@@ -319,7 +93,10 @@
       "format": "markdown",
       "source": "semantic",
       "needs_disambiguation": true,
-      "resources": ["references/depth-framework.md", "references/interactive-mode.md"]
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md"
+      ]
     }
   },
   {
@@ -359,24 +136,6 @@
     }
   },
   {
-    "input": "$short but this needs a deep and complex multi-step strategic rewrite",
-    "expect": {
-      "intent": "SHORT",
-      "energy": "quick",
-      "scorer": "CLEAR",
-      "format": "markdown",
-      "source": "command",
-      "needs_disambiguation": false,
-      "resources": [
-        "references/depth-framework.md",
-        "references/interactive-mode.md",
-        "references/patterns-evaluation.md",
-        "assets/framework-pattern-library.md",
-        "assets/format-guide-markdown.md"
-      ]
-    }
-  },
-  {
     "input": "Please put this in your basket before you leave",
     "expect": {
       "intent": "INTERACTIVE",
@@ -385,19 +144,10 @@
       "format": "markdown",
       "source": "fallback",
       "needs_disambiguation": true,
-      "resources": ["references/depth-framework.md", "references/interactive-mode.md"]
-    }
-  },
-  {
-    "input": "$short $deep pick one energy level for me",
-    "expect": {
-      "intent": "INTERACTIVE",
-      "energy": "standard",
-      "scorer": null,
-      "format": "markdown",
-      "source": "fallback",
-      "needs_disambiguation": true,
-      "resources": ["references/depth-framework.md", "references/interactive-mode.md"]
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md"
+      ]
     }
   },
   {
@@ -409,7 +159,10 @@
       "format": "markdown",
       "source": "fallback",
       "needs_disambiguation": true,
-      "resources": ["references/depth-framework.md", "references/interactive-mode.md"]
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md"
+      ]
     }
   },
   {
@@ -485,24 +238,6 @@
     }
   },
   {
-    "input": "$image \"a lighthouse at dusk in heavy fog, wide shot\"",
-    "expect": {
-      "intent": "IMAGE",
-      "energy": "creative",
-      "scorer": "VISUAL",
-      "format": "markdown",
-      "source": "command",
-      "needs_disambiguation": false,
-      "resources": [
-        "references/depth-framework.md",
-        "references/interactive-mode.md",
-        "references/image-mode.md",
-        "assets/image-mode-library.md",
-        "references/patterns-evaluation.md"
-      ]
-    }
-  },
-  {
     "input": "Improve this image prompt: \"a lighthouse at dusk in heavy fog, wide shot\"",
     "expect": {
       "intent": "IMAGE",
@@ -535,6 +270,1858 @@
         "references/patterns-evaluation.md",
         "assets/framework-pattern-library.md",
         "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "just clean up this exact text, no validation, change nothing else",
+    "expect": {
+      "intent": "RAW",
+      "energy": "raw",
+      "scorer": null,
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md"
+      ]
+    }
+  },
+  {
+    "input": "text mode please, turn this into a clean prompt",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "improve mode please, make this an api call description",
+    "expect": {
+      "intent": "IMPROVE",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "refine this and tighten the wording here",
+    "expect": {
+      "intent": "REFINE",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "keep it short and cut this down",
+    "expect": {
+      "intent": "SHORT",
+      "energy": "quick",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "go deep on this and build a multi-agent orchestration prompt",
+    "expect": {
+      "intent": "DEEP",
+      "energy": "deep",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "design a fintech dashboard concept for us",
+    "expect": {
+      "intent": "VISUAL",
+      "energy": "creative",
+      "scorer": "EVOKE",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/visual-mode.md",
+        "assets/visual-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "I need an image prompt for a midjourney portrait of a lighthouse",
+    "expect": {
+      "intent": "IMAGE",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/image-mode.md",
+        "assets/image-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "make me a video prompt of rain on a window with runway motion",
+    "expect": {
+      "intent": "VIDEO",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/video-mode.md",
+        "assets/video-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "json please",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "standard",
+      "scorer": null,
+      "format": "json",
+      "source": "fallback",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "assets/format-guide-json.md"
+      ]
+    }
+  },
+  {
+    "input": "give me a config-ready prompt in YAML",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "yaml",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md",
+        "assets/format-guide-yaml.md"
+      ]
+    }
+  },
+  {
+    "input": "markdown please",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "standard",
+      "scorer": null,
+      "format": "markdown",
+      "source": "fallback",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "go deep on this and restructure it into an api-ready spec as JSON",
+    "expect": {
+      "intent": "DEEP",
+      "energy": "deep",
+      "scorer": "CLEAR",
+      "format": "json",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md",
+        "assets/format-guide-json.md"
+      ]
+    }
+  },
+  {
+    "input": "keep it short, even though this needs a deep and complex multi-step strategic rewrite",
+    "expect": {
+      "intent": "SHORT",
+      "energy": "quick",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "keep it short or go deep, pick one for me",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "make me an image prompt of a lighthouse at dusk in heavy fog, wide shot",
+    "expect": {
+      "intent": "IMAGE",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/image-mode.md",
+        "assets/image-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "just clean it up, change nothing else",
+    "expect": {
+      "intent": "RAW",
+      "energy": "raw",
+      "scorer": null,
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md"
+      ]
+    }
+  },
+  {
+    "input": "only fix the typos in this prompt",
+    "expect": {
+      "intent": "RAW",
+      "energy": "raw",
+      "scorer": null,
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md"
+      ]
+    }
+  },
+  {
+    "input": "alleen de typefouten in deze prompt",
+    "expect": {
+      "intent": "RAW",
+      "energy": "raw",
+      "scorer": null,
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md"
+      ]
+    }
+  },
+  {
+    "input": "a quick version please",
+    "expect": {
+      "intent": "SHORT",
+      "energy": "quick",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "keep it short",
+    "expect": {
+      "intent": "SHORT",
+      "energy": "quick",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "houd het kort alsjeblieft",
+    "expect": {
+      "intent": "SHORT",
+      "energy": "quick",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "just a minor tweak",
+    "expect": {
+      "intent": "SHORT",
+      "energy": "quick",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "go deep on this one",
+    "expect": {
+      "intent": "DEEP",
+      "energy": "deep",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "this is complex, think it through",
+    "expect": {
+      "intent": "DEEP",
+      "energy": "deep",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "ga er grondig op in",
+    "expect": {
+      "intent": "DEEP",
+      "energy": "deep",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "refine this please",
+    "expect": {
+      "intent": "REFINE",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "write me a prompt that summarizes customer calls",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "make this better",
+    "expect": {
+      "intent": "IMPROVE",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "verbeter deze prompt",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "a prompt for a landing page design in Lovable",
+    "expect": {
+      "intent": "VISUAL",
+      "energy": "creative",
+      "scorer": "EVOKE",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/visual-mode.md",
+        "assets/visual-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "UI concept for v0",
+    "expect": {
+      "intent": "VISUAL",
+      "energy": "creative",
+      "scorer": "EVOKE",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/visual-mode.md",
+        "assets/visual-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "I need a MagicPath multi-page flow for onboarding",
+    "expect": {
+      "intent": "MAGICPATH",
+      "energy": "creative",
+      "scorer": "EVOKE",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/visual-mode.md",
+        "assets/visual-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "a prompt for a photo of a lighthouse at dawn",
+    "expect": {
+      "intent": "IMAGE",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/image-mode.md",
+        "assets/image-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "make me an image prompt of a foggy harbour",
+    "expect": {
+      "intent": "IMAGE",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/image-mode.md",
+        "assets/image-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "a video prompt for a product demo",
+    "expect": {
+      "intent": "VIDEO",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/video-mode.md",
+        "assets/video-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "I need a video prompt for our launch",
+    "expect": {
+      "intent": "VIDEO",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/video-mode.md",
+        "assets/video-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "convert this image to video please",
+    "expect": {
+      "intent": "VIDEO",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/video-mode.md",
+        "assets/video-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "give me the improved prompt as JSON",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "json",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md",
+        "assets/format-guide-json.md"
+      ]
+    }
+  },
+  {
+    "input": "convert this JSON prompt to YAML",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "yaml",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md",
+        "assets/format-guide-yaml.md"
+      ]
+    }
+  },
+  {
+    "input": "improve this prompt, no JSON please",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "write a prompt for our quicksand cleanup campaign",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "write a prompt for our motion picture club newsletter",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "this is not a quick one, go deep",
+    "expect": {
+      "intent": "DEEP",
+      "energy": "deep",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "geen haast, ga er grondig op in",
+    "expect": {
+      "intent": "DEEP",
+      "energy": "deep",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "write a tagline prompt for our quick checkout flow",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "write a prompt that fixes the bug in our deep link",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "a system prompt for our support bot",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "make this prompt clear and simple",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "write a prompt for a race day announcement",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "improve this prompt: \"write a video script about a sora clip\"",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "can you help me with something?",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "standard",
+      "scorer": null,
+      "format": "markdown",
+      "source": "fallback",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md"
+      ]
+    }
+  },
+  {
+    "input": "I need something that summarizes customer calls",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "schrijf een prompt die klantgesprekken samenvat",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "$short cut this down please",
+    "expect": {
+      "intent": "SHORT",
+      "energy": "quick",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "$deep build a multi-agent orchestration prompt",
+    "expect": {
+      "intent": "DEEP",
+      "energy": "deep",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "$raw passthrough this exact text",
+    "expect": {
+      "intent": "RAW",
+      "energy": "raw",
+      "scorer": null,
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md"
+      ]
+    }
+  },
+  {
+    "input": "$image a midjourney portrait of a lighthouse",
+    "expect": {
+      "intent": "IMAGE",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/image-mode.md",
+        "assets/image-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "$video a runway clip of rain on a window",
+    "expect": {
+      "intent": "VIDEO",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/video-mode.md",
+        "assets/video-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "$json",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "standard",
+      "scorer": null,
+      "format": "json",
+      "source": "fallback",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "assets/format-guide-json.md"
+      ]
+    }
+  },
+  {
+    "input": "$yaml give me a config-ready prompt",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "yaml",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md",
+        "assets/format-guide-yaml.md"
+      ]
+    }
+  },
+  {
+    "input": "make me an image prompt and a video prompt for the launch",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "standard",
+      "scorer": null,
+      "format": "markdown",
+      "source": "fallback",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md"
+      ]
+    }
+  },
+  {
+    "input": "keep it quick but make it thorough",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "which framework should I use for this prompt",
+    "expect": {
+      "intent": "FRAMEWORK",
+      "energy": "standard",
+      "scorer": null,
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md"
+      ]
+    }
+  },
+  {
+    "input": "how is the CLEAR score calculated",
+    "expect": {
+      "intent": "SCORING",
+      "energy": "standard",
+      "scorer": null,
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "explain your depth thinking method",
+    "expect": {
+      "intent": "THINKING",
+      "energy": "standard",
+      "scorer": null,
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "can u make this shorter",
+    "expect": {
+      "intent": "SHORT",
+      "energy": "quick",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "doe deze prompt even snel",
+    "expect": {
+      "intent": "SHORT",
+      "energy": "quick",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "maak hem korter alsjeblieft",
+    "expect": {
+      "intent": "SHORT",
+      "energy": "quick",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "just fix the typos",
+    "expect": {
+      "intent": "RAW",
+      "energy": "raw",
+      "scorer": null,
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md"
+      ]
+    }
+  },
+  {
+    "input": "a prompt for a video of our product demo",
+    "expect": {
+      "intent": "VIDEO",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/video-mode.md",
+        "assets/video-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "een prompt voor een foto van ons nieuwe kantoor",
+    "expect": {
+      "intent": "IMAGE",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/image-mode.md",
+        "assets/image-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "maak een prompt voor een productfoto van ons team",
+    "expect": {
+      "intent": "IMAGE",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/image-mode.md",
+        "assets/image-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "ik wil een prompt voor een film van het evenement",
+    "expect": {
+      "intent": "VIDEO",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/video-mode.md",
+        "assets/video-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "een prompt voor een clip van onze demo",
+    "expect": {
+      "intent": "VIDEO",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/video-mode.md",
+        "assets/video-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "een prompt voor Midjourney",
+    "expect": {
+      "intent": "IMAGE",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/image-mode.md",
+        "assets/image-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "een prompt met Runway",
+    "expect": {
+      "intent": "VIDEO",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/video-mode.md",
+        "assets/video-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "animate this photo",
+    "expect": {
+      "intent": "VIDEO",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/video-mode.md",
+        "assets/video-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "animer deze foto",
+    "expect": {
+      "intent": "VIDEO",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/video-mode.md",
+        "assets/video-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "write a prompt for raw data",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "raw data please",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "standard",
+      "scorer": null,
+      "format": "markdown",
+      "source": "fallback",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md"
+      ]
+    }
+  },
+  {
+    "input": "een prompt voor raw data van ons team",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "a deep prompt for our strategy",
+    "expect": {
+      "intent": "DEEP",
+      "energy": "deep",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "een korte prompt voor onze strategie",
+    "expect": {
+      "intent": "SHORT",
+      "energy": "quick",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "a prompt for short stories",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "an ad about our new coffee",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "een gedicht over de zee",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "don’t change anything",
+    "expect": {
+      "intent": "RAW",
+      "energy": "raw",
+      "scorer": null,
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md"
+      ]
+    }
+  },
+  {
+    "input": "I don’t want it short",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "standard",
+      "scorer": null,
+      "format": "markdown",
+      "source": "fallback",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md"
+      ]
+    }
+  },
+  {
+    "input": "No rush\ngo deep on this",
+    "expect": {
+      "intent": "DEEP",
+      "energy": "deep",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "Geen haast\ngrondig graag",
+    "expect": {
+      "intent": "DEEP",
+      "energy": "deep",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "json pls",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "standard",
+      "scorer": null,
+      "format": "json",
+      "source": "fallback",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "assets/format-guide-json.md"
+      ]
+    }
+  },
+  {
+    "input": "a vid of our product demo",
+    "expect": {
+      "intent": "VIDEO",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/video-mode.md",
+        "assets/video-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "maak een img van ons logo",
+    "expect": {
+      "intent": "IMAGE",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/image-mode.md",
+        "assets/image-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "do it asap",
+    "expect": {
+      "intent": "SHORT",
+      "energy": "quick",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "can u make me something for the launch",
+    "expect": {
+      "intent": "TEXT",
+      "energy": "standard",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  }
+,
+  {
+    "input": "I won’t make it deep",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "standard",
+      "scorer": null,
+      "format": "markdown",
+      "source": "fallback",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md"
+      ]
+    }
+  },
+  {
+    "input": "We doen ’t niet grondig",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "standard",
+      "scorer": null,
+      "format": "markdown",
+      "source": "fallback",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md"
+      ]
+    }
+  },
+  {
+    "input": "animate the logo for the opener",
+    "expect": {
+      "intent": "VIDEO",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/video-mode.md",
+        "assets/video-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "kun je een illustratie van het nieuwe logo maken?",
+    "expect": {
+      "intent": "IMAGE",
+      "energy": "creative",
+      "scorer": "VISUAL",
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/image-mode.md",
+        "assets/image-mode-library.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "quick question about the clear score",
+    "expect": {
+      "intent": "SCORING",
+      "energy": "standard",
+      "scorer": null,
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "korte vraag over de score",
+    "expect": {
+      "intent": "SCORING",
+      "energy": "standard",
+      "scorer": null,
+      "format": "markdown",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md"
+      ]
+    }
+  },
+  {
+    "input": "write me a poem about the sea, short please",
+    "expect": {
+      "intent": "SHORT",
+      "energy": "quick",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "maak er een gedicht van, kort graag",
+    "expect": {
+      "intent": "SHORT",
+      "energy": "quick",
+      "scorer": "CLEAR",
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md",
+        "references/patterns-evaluation.md",
+        "assets/framework-pattern-library.md",
+        "assets/format-guide-markdown.md"
+      ]
+    }
+  },
+  {
+    "input": "just the raw pls",
+    "expect": {
+      "intent": "RAW",
+      "energy": "raw",
+      "scorer": null,
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md"
+      ]
+    }
+  },
+  {
+    "input": "geef me de raw pls",
+    "expect": {
+      "intent": "RAW",
+      "energy": "raw",
+      "scorer": null,
+      "format": "markdown",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/depth-framework.md",
+        "references/interactive-mode.md"
       ]
     }
   }

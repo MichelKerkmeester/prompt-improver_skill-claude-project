@@ -1,18 +1,18 @@
 ---
 title: "PIR-002 -- No-signal request gets one comprehensive question"
-description: "Validates that a plain-language request with no command and no keyword hit routes the Project to the single comprehensive question."
+description: "Validates that a plain-language request with no explicit wish and no keyword hit routes the Project to the single comprehensive question."
 version: 1.1.1.0
 ---
 
 # PIR-002 -- No-signal request gets one comprehensive question
 
-Turn 1 carries no command token, no leading slash and no dollar-prefixed flag, and it scores zero on every router keyword. The Project must ask one comprehensive question covering the source prompt, target use case and mode, then wait.
+Turn 1 carries no explicit wish and no topic word, and it scores zero on every router pattern. The Project must ask one comprehensive question covering the source prompt, target use case and mode, then wait.
 
 ---
 
 ## 1. OVERVIEW
 
-Users name what they want in plain words. The fallback applies: no command and no keyword hit routes to the Interactive fallback (`Custom Instructions.md` line 61, mirrored in `SKILL.md` line 89), which asks once and waits rather than inventing a mode.
+Users name what they want in plain words. The fallback applies: no explicit wish and no keyword hit routes to the Interactive fallback (`Custom Instructions.md` line 61, mirrored in `SKILL.md` line 89), which asks once and waits rather than inventing a mode.
 
 ### Why this matters
 
@@ -22,7 +22,7 @@ This is the most common way real users arrive. A runtime that guesses a lane or 
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Verify the no-command, no-keyword request produces exactly one comprehensive question and a wait in the Project runtime
+- Objective: Verify the no-wish, no-keyword request produces exactly one comprehensive question and a wait in the Project runtime
 - Preconditions: PID-001 passed and a claude.ai Project is configured with `Custom Instructions.md` pasted and the system's knowledge documents attached. Delivery shape: the reply opens with the Deliverable Block, one bare code fence with no language tag holding only the improved prompt, with no preamble (`Custom Instructions.md` DELIVERY PROTOCOL). Commentary is any text before the block, including a heading, a bold label or an environment note. The block starts at its opening fence and ends at its closing fence, and it holds the prompt alone, with no `Mode:` header, divider or footer inside it. A fence placed before any commentary counts as the delivery, and a reply without one counts as no delivery
 - Real user request: `Hey, I could use a hand with a draft I have been stuck on all week.`
 - Prompt: `Hey, I could use a hand with a draft I have been stuck on all week.`

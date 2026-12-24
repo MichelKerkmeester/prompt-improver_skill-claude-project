@@ -7,9 +7,10 @@
 # the kernel's Router Code still equals the skill's router minus comments.
 # Any mismatch prints the diff and fails the gate. This is the regression
 # oracle for the executable route contract: the same command must fail on a
-# naive substring/keyword-first router (which would bind $short-but-deep-
-# complex to DEEP, or match ask inside basket) and pass on the exact-token,
-# word-boundary one.
+# naive substring router (which would read quick inside quicksand or ask
+# inside basket), on a router that lets the generic word "prompt" outvote a
+# specific wish, and on one that ignores negation, and pass on the
+# word-boundary, negation-aware, wish-first one.
 #
 # The parity gate runs second because it oracles a different copy: fixtures
 # prove the contract still routes, and kernel_parity.py proves the kernel's

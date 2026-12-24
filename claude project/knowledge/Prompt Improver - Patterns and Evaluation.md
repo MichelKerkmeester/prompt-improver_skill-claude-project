@@ -204,7 +204,7 @@ The kernel points here for the scoring-gate escalation:
 
 ## 7. ✅ CLEAR EVALUATION MASTERY
 
-> **Note:** For Visual UI Concepting (`$vibe`, `$v`), use **EVOKE scoring**. For Image/Video (`$image`, `$video`), use **VISUAL scoring**.
+> **Note:** For visual UI concept work, use **EVOKE scoring**. For image and video prompt work, use **VISUAL scoring**.
 
 ### CLEAR Dimensions (50 points)
 
@@ -277,10 +277,10 @@ contextual_clear_scoring:
   - EVOKE-MP: MagicPath.ai UI
   - VISUAL: Image/video generation
 - **Modes**
-  - CLEAR: $improve, $refine
-  - EVOKE: $vibe, $v
-  - EVOKE-MP: $vibe + magicpath context
-  - VISUAL: $image, $video
+  - CLEAR: text, improve, refine, short and deep work
+  - EVOKE: visual UI concept work
+  - EVOKE-MP: MagicPath context
+  - VISUAL: image and video prompt work
 - **Philosophy**
   - CLEAR: Completeness & logic
   - EVOKE: Evocativeness

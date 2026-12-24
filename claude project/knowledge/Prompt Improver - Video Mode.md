@@ -12,7 +12,7 @@ Transform static descriptions into motion-focused prompts using the MOTION frame
 
 ### When to Use
 
-- Activated by `$video` / `$vid` commands
+- Activated by a video wish, such as "a video prompt" or "image to video", or a video platform named in platform position
 - Video generation prompts and platform-specific optimization
 - Temporal vocabulary, audio integration, and anti-pattern detection
 
@@ -22,7 +22,7 @@ Transform static descriptions into motion-focused prompts using the MOTION frame
 
 Transform static scene descriptions into dynamic, motion-focused prompts optimized for AI video generators.
 
-**Commands:** `$video`, `$vid`
+**Reached by:** a video wish, such as "make me a video prompt" or "image to video"
 **DEPTH Rounds:** 5 (creative iteration)
 **Framework:** MOTION
 **Scoring:** VISUAL (70 points, 56+ threshold)

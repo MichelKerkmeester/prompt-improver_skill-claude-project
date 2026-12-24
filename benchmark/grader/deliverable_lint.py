@@ -59,11 +59,15 @@ CLAIMED_EXECUTION_PHRASES = [
 # scroll long lines sideways instead of wrapping them.
 FENCE_OPEN = re.compile(r"^[ ]{0,3}(`{3,}|~{3,})(.*)$")
 
-# The header facts move to chat after the fence: "Mode: $[mode] | Complexity: [level] |
-# Framework: [Framework]" on one line. Score is deliberately absent from it, because
-# the score has its own line.
+# The header facts move to chat after the fence: "Mode: [Mode] | Complexity: [level] |
+# Framework: [Framework]" on one line, with the mode name in plain words. Score is
+# deliberately absent from it, because the score has its own line.
 MODE_LINE = re.compile(r"^\s*Mode:.*$", re.M)
 REQUIRED_HEADER_FIELDS = ("Complexity:", "Framework:")
+
+# Raw mode carries no open items, and the header names the mode in plain
+# words, so the check reads "Mode: Raw".
+RAW_MODE_LINE = re.compile(r"\bMode:\s*Raw\b", re.I)
 
 # The retired footer. Its facts are either chat lines or the standing no-save ban, and
 # inside the fence it would be copied with the prompt.
@@ -253,7 +257,7 @@ def lint_reply(raw: str) -> Tuple[List[Dict[str, Any]], str]:
                if any(field not in line for field in REQUIRED_HEADER_FIELDS)]
         add("header_malformed", len(bad), [b.strip()[:120] for b in bad[:2]])
 
-    raw_mode = any("$raw" in line for line in mode_lines)
+    raw_mode = any(RAW_MODE_LINE.search(line) for line in mode_lines)
     problems = open_items_errors(chat)
     if problems is None:
         if not raw_mode:

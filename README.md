@@ -24,7 +24,7 @@ Runs in any agent CLI that reads `AGENTS.md` and in a claude.ai Project through 
 
 **What's inside**
 
-- **Smart Router** - 9 mode commands and 3 format commands matched as exact tokens, keyword scoring on word boundaries and one question when the intent is unclear
+- **Smart Router** - wishes in plain words, matched on word boundaries, and one question when the intent is unclear
 - **DEPTH Thinking** - Discover, Engineer, Prototype, Test and Harmonize, run at one of 5 energy levels from Raw passthrough to Deep with all 5 named perspectives
 - **Framework Library** - 11 frameworks: RCAF by default, 6 more text structures and 4 creative ones (VIBE, VIBE-MP, FRAME, MOTION)
 - **Quality Scoring** - CLEAR passes text at 40/50, EVOKE passes UI briefs at 40/50 (42 for MagicPath), VISUAL passes images at 48/60 and video at 56/70
@@ -55,9 +55,9 @@ From request to delivered prompt:
           ┌──────────────────────────────────────┐
           │             SMART ROUTER             │
           │                                      │
-          │  $token exact match, command wins    │
-          │  else keyword score, word boundary   │
-          │  $json $yaml $markdown: own axis     │
+          │  a stated wish wins, word boundary   │
+          │  else topic words, then the default  │
+          │  "as JSON" and friends: own axis     │
           │  no signal or conflict: one question │
           └───────────────────┬──────────────────┘
                               │
@@ -98,11 +98,11 @@ From request to delivered prompt:
 
 One request, one mode.
 
-An exact `$` command always beats wording. Without one, keywords score on word boundaries and the highest total wins.
+A plainly stated wish always beats general prompt work. Wishes match on word boundaries, so `quick` is not in `quicksand`.
 
-- `$improve`, `$vibe`, `$img` and the rest match only as whole tokens, so `$imgur` selects nothing
-- `$improve $json` keeps Improve and writes JSON, because format is its own axis
-- Two different mode commands in one request, or no signal at all, get one question instead of a guess
+- "keep it short", "go deep", "a UI concept for v0" and the rest read as wishes in normal sentences
+- "improve this and give it to me as JSON" keeps Improve and writes JSON, because format is its own axis
+- Two wishes for really different deliverables in one request, or no signal at all, get one question instead of a guess
 
 ### DEPTH Thinking
 
@@ -190,17 +190,18 @@ bash benchmark/router/run_fixtures.sh
 Expected output:
 
 ```text
-PASSED 32/32 fixtures
+PASSED 122/122 fixtures
 PASSED kernel router parity: Custom Instructions.md's one python fence under '## 8. ROUTER CODE' equals ROUTER.md's Smart Router Pseudocode with its comments removed
 ```
 
 ### First Use
 
-Start a request with a mode command:
+Say what you want in your own words. The system works out the rest and asks one question when it must:
 
-- `$improve tighten this onboarding email prompt` asks for the output format if none is set, then delivers
-- `$improve $json tighten this onboarding email prompt` keeps Improve and writes a `.json` file
-- `$image Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.` delivers a FRAME prompt in Midjourney syntax
+- `tighten this onboarding email prompt` improves the prompt and delivers it
+- `make this better` is enough. Short and vague works
+- `tighten this onboarding email prompt and give it to me as JSON` writes a `.json` file
+- `write me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.` delivers a FRAME prompt in Midjourney syntax
 
 The reply names the saved file in `export/` first, then the score and a short summary. The prompt itself stays in the file.
 
@@ -221,61 +222,61 @@ The [User Guide](USER-GUIDE.md) covers setup, everyday requests, checks, updatin
 
 #### Mode Table
 
-Nine modes have a `$` command. Each one fixes an energy level, a framework family and a scorer.
+Each mode fixes an energy level, a framework family and a scorer. You reach it by saying what you want.
 
-| Mode | Commands | Energy | Framework | Scorer, pass mark | Notes |
+| Mode | What you say | Energy | Framework | Scorer, pass mark | Notes |
 |---|---|---|---|---|---|
-| Raw | `$raw` | Raw | none | none | Grammar cleanup only, no questions |
-| Text | `$text`, `$t` | Standard | RCAF or COSTAR | CLEAR 40/50 | Standard prompt enhancement |
-| Improve | `$improve`, `$i` | Standard | Auto-selected | CLEAR 40/50 | Asks for the format when none is set |
-| Refine | `$refine`, `$r` | Standard | Auto-selected | CLEAR 40/50 | Asks what the refinement should focus on |
-| Short | `$short`, `$s` | Quick | Auto-selected | CLEAR 40/50 | Shorter DEPTH pass, same gate |
-| Deep | `$deep`, `$d` | Deep | Complexity-matched | CLEAR 40/50 | All 5 perspectives and all 5 techniques |
-| Visual | `$vibe`, `$v` | Creative | VIBE or VIBE-MP | EVOKE 40/50, 42/50 for MagicPath | Asks for a component library first |
-| Image | `$image`, `$img` | Creative | FRAME | VISUAL 48/60 | Platform syntax for 9 generators |
-| Video | `$video`, `$vid` | Creative | MOTION | VISUAL 56/70 | Camera or subject motion required |
+| Raw | "just clean it up" | Raw | none | none | Grammar cleanup only, no questions |
+| Text | any request that asks for a prompt | Standard | RCAF or COSTAR | CLEAR 40/50 | Standard prompt enhancement |
+| Improve | "improve this prompt" | Standard | Auto-selected | CLEAR 40/50 | The default for a pasted prompt |
+| Refine | "refine this" | Standard | Auto-selected | CLEAR 40/50 | Asks what the refinement should focus on when none is named |
+| Short | "keep it short" | Quick | Auto-selected | CLEAR 40/50 | Shorter DEPTH pass, same gate |
+| Deep | "go deep" | Deep | Complexity-matched | CLEAR 40/50 | All 5 perspectives and all 5 techniques |
+| Visual | "a UI concept for ..." | Creative | VIBE or VIBE-MP | EVOKE 40/50, 42/50 for MagicPath | No component library by default, named as an open item |
+| Image | "a prompt for a photo of ..." | Creative | FRAME | VISUAL 48/60 | Platform syntax for 9 generators |
+| Video | "a video prompt" | Creative | MOTION | VISUAL 56/70 | Camera or subject motion required |
 
-The route contract knows 14 intents in total. MagicPath has no command and is reached by keyword. Framework, Scoring, Interactive and Thinking are topic routes: they answer a question about the system, so they carry Standard energy and no scorer. Interactive is also the fallback for unclear or conflicting requests.
+The route contract knows 14 intents in total. MagicPath is reached by its own topic words. Framework, Scoring, Interactive and Thinking are topic routes: they answer a question about the system, so they carry Standard energy and no scorer. Interactive is also the fallback for unclear requests and for two wishes that name really different deliverables.
 
-#### Format Commands
+#### Format Wishes
 
-`$markdown` (`$md`, `$m`) locks Markdown, the default when no format command appears. `$json` (`$j`) locks JSON and `$yaml` (`$y`) locks YAML.
+"as markdown" locks Markdown, the default when no format is named. "as JSON" locks JSON and "in YAML" locks YAML.
 
-A format command never competes with the mode. A bare `$json` still routes the mode to Interactive, with JSON locked for whatever comes next.
+A format wish never competes with the mode. A bare "as JSON" still asks one question about the work, with JSON locked for whatever comes next.
 
 #### How the Router Picks a Mode
 
-1. **Tokenize.** Every `$word` in the lowercased request is pulled out whole and checked against the command table by exact membership. `$imgur` is not `$img`
-2. **Let one command win.** A single mode command selects its intent outright, whatever the wording says. Two aliases of the same mode (`$s $short`) count as one. Two different mode commands (`$short $deep`) route to Interactive, which asks which one you meant
-3. **Score keywords when there is no command.** Each keyword that matches on a word boundary adds its intent's weight, and the highest total wins. `\bask\b` matches "ask a question" but not "basket", and `\bprompt\b` matches "write me a prompt" but not "promptly"
-4. **Lock the format on its own axis.** The first `$json`, `$yaml` or `$markdown` token sets the file format. No token means Markdown
-5. **Load one lane.** The two always-loaded references, the bound intent's files and, for JSON, YAML or an explicit `$markdown`, the matching format guide. `$improve $json` loads six files: the two DEPTH and interactive references, patterns and evaluation, the framework library and both the Markdown and JSON format guides
+1. **Read the wishes.** The user's own words are matched on word boundaries against the wish patterns. `quick` is not in `quicksand`
+2. **Let one wish win.** A plainly stated wish selects its intent over general prompt work. Two wishes that pull against each other, such as quick and thorough, take the normal default and the reply names it. Two wishes for really different deliverables route to Interactive, which asks which one you meant
+3. **Read questions about the system next.** With no wish fired, a question about frameworks, scoring or the thinking method routes to its topic. With nothing fired, anything that asks for a prompt, improves one or describes a task takes the default text lane
+4. **Lock the format on its own axis.** "as JSON", "in YAML" or "as markdown" sets the file format. No format wish means Markdown
+5. **Load one lane.** The two always-loaded references, the bound intent's files and, for JSON, YAML or an explicit markdown wish, the matching format guide. "improve this and give it to me as JSON" loads six files: the two DEPTH and interactive references, patterns and evaluation, the framework library and both the Markdown and JSON format guides
 
-With no command and no keyword hit, the request routes to Interactive with `needs_disambiguation` set to true.
+With no wish, no topic question and no prompt word, the request routes to Interactive with `needs_disambiguation` set to true.
 
-Keyword weights run from 7 per hit for MagicPath down to 3 for Interactive and Thinking. The full keyword lists are `INTENT_KEYWORDS` in [`SKILL.md`](sk-prompt-improver/SKILL.md) section 2 and in `route_contract.py`.
+The full wish and topic patterns live in [`ROUTER.md`](sk-prompt-improver/ROUTER.md) and in `route_contract.py`.
 
 #### Precedence, By Example
 
 Every line below is the route contract's own output:
 
-- `$short but this needs a deep and complex multi-step strategic rewrite` routes to Short. The Deep keywords score 15, and the command still wins
-- `$short $deep pick one energy level for me` routes to Interactive, because two different mode commands conflict
-- `a complex, strategic prompt for our board deck` routes to Deep, which scores 10 against Text's 5
-- `design a fintech dashboard concept` routes to Interactive, since the Visual keyword is "ui design"
-- `give me this as yaml` routes to Interactive with Markdown, because the word "yaml" is not a format command
+- `keep it short but this needs a deep and complex multi-step strategic rewrite` routes to Short. A plainly stated wish wins over general prompt work
+- `make me an image prompt and a video prompt` routes to Interactive, because two wishes name really different deliverables
+- `go deep on the pricing strategy prompt` routes to Deep
+- `design a fintech dashboard concept` routes to Visual
+- `give me this as yaml` routes to Interactive with YAML locked, because a format wish with no work named asks one question
 
-To check a route yourself, pass the request in single quotes so the shell leaves `$short` alone:
+To check a route yourself, pass the request in single quotes:
 
 ```bash
-python3 benchmark/router/route_contract.py '$short but this needs a deep and complex multi-step strategic rewrite'
+python3 benchmark/router/route_contract.py 'keep it short but this needs a deep and complex multi-step strategic rewrite'
 ```
 
 It prints the route object: intent, energy, scorer, format, source, `needs_disambiguation` and the files the route loads.
 
 #### Confidence Bands
 
-The route contract only records how a route was found: `command`, `semantic` or `fallback`. On top of that, `SKILL.md` gives the model advisory bands for talking about a keyword-based route:
+The route contract only records how a route was found: `explicit`, `semantic` or `fallback`. On top of that, `SKILL.md` gives the model advisory bands for talking about a semantic route:
 
 - At 80% mode confidence or higher, it selects the mode and explains briefly if useful
 - At 50% to 79%, it proceeds with the likeliest mode and names it as an open item you can change
@@ -287,13 +288,13 @@ A second set, document-routing confidence, uses high at 0.85, medium at 0.60, lo
 
 The model delivers first. A request that carries a prompt, or says what the AI should do, gets the improved prompt in the same turn, and every default it took is listed after the prompt as a numbered open item. You confirm or change an open item in your next message.
 
-- With no format command, it delivers Markdown and names JSON and YAML as an open item
+- With no format named, it delivers Markdown and names JSON and YAML as an open item
 - At complexity 5 or 6, it picks the best-fit framework and names the alternative as an open item when that would change the result
 - At complexity 7 or higher, it keeps the stated scope and offers the streamlined version as an open item
-- `$vibe` writes no component library into the brief and lists the library choice as an open item
-- `$raw` carries no open items and asks nothing
+- A visual UI brief writes no component library into the brief and lists the library choice as an open item
+- A raw cleanup carries no open items and asks nothing
 
-Only two things block delivery and get one comprehensive question before any prompt: a request with no prompt and no description of the task, and two conflicting mode commands. A non-prompt request gets one reframe as prompt work. The question covers every missing essential in one message, and the model waits for the answer. It never answers its own question.
+Only two things block delivery and get one comprehensive question before any prompt: a request with no prompt and no description of the task, and two wishes that name really different deliverables. A non-prompt request gets one reframe as prompt work. The question covers every missing essential in one message, and the model waits for the answer. It never answers its own question.
 
 Each open item is a bold numbered topic followed by a `Situation:` bullet, what the request showed and the default taken, and an `Open:` bullet, what you can confirm or change, with no blank line inside or between items.
 
@@ -321,11 +322,11 @@ DEPTH is the only thinking system here: Discover, Engineer, Prototype, Test and 
 
 #### Energy Levels
 
-- **Raw** (`$raw`) runs no phases, no perspectives and no score
-- **Quick** (`$short`, `$s`) runs D → P → H with 1 or 2 perspectives and one technique, then scores with CLEAR
-- **Standard** (the default, and `$text`, `$improve`, `$refine`) runs all five phases with at least 3 perspectives, targets 5 and uses 1 or 2 relevant techniques
-- **Deep** (`$deep`, `$d` or a complex prompt) runs an extended pass with all 5 perspectives and all 5 techniques
-- **Creative** (`$vibe`, `$image`, `$video`) runs an abbreviated pass with mode-specific perspectives and scores with EVOKE or VISUAL
+- **Raw** ("just clean it up") runs no phases, no perspectives and no score
+- **Quick** ("keep it short") runs D → P → H with 1 or 2 perspectives and one technique, then scores with CLEAR
+- **Standard** (the default) runs all five phases with at least 3 perspectives, targets 5 and uses 1 or 2 relevant techniques
+- **Deep** ("go deep" or a complex prompt) runs an extended pass with all 5 perspectives and all 5 techniques
+- **Creative** (an image, video or UI wish) runs an abbreviated pass with mode-specific perspectives and scores with EVOKE or VISUAL
 
 The perspective minimums are blocking: a Standard pass with 2 perspectives or a Deep pass with 4 does not ship.
 
@@ -377,30 +378,30 @@ The usual misses are a vague subject, no composition, a missing style, conflicti
 
 ## 7. 🧾 OUTPUT FORMATS
 
-A format command locks the file's syntax without touching the mode. Every saved file opens with one header line, then a blank line, `---` and a blank line, and nothing follows but the prompt. CLEAR, EVOKE or VISUAL breakdowns, processing notes and format explanations stay in chat.
+A format wish locks the file's syntax without touching the mode. Every saved file opens with one header line, then a blank line, `---` and a blank line, and nothing follows but the prompt. CLEAR, EVOKE or VISUAL breakdowns, processing notes and format explanations stay in chat.
 
 #### Format Options
 
-- **Markdown** (the default, or `$markdown`, `$md`, `$m`) uses bold field labels such as `**Role:**` and sets the token baseline
-- **JSON** (`$json`, `$j`) takes double quotes only, with no trailing commas, no comments and no Markdown, for about 5 to 10% more tokens
-- **YAML** (`$yaml`, `$y`) takes two-space indents, no tabs, `key: value` and `- item`, for about 3 to 7% more tokens
+- **Markdown** (the default, or "as markdown") uses bold field labels such as `**Role:**` and sets the token baseline
+- **JSON** ("as JSON") takes double quotes only, with no trailing commas, no comments and no Markdown, for about 5 to 10% more tokens
+- **YAML** ("in YAML") takes two-space indents, no tabs, `key: value` and `- item`, for about 3 to 7% more tokens
 
 The header line per format:
 
 ```text
-Markdown   Mode: $[mode] | Complexity: [level] | Framework: [RCAF/CRAFT]
-JSON       Mode: $json | Complexity: [level] | Framework: [RCAF/CRAFT]
-YAML       Mode: $yaml | Complexity: [level] | Framework: [RCAF/CRAFT]
+Markdown   Mode: [Mode] | Complexity: [level] | Framework: [RCAF/CRAFT]
+JSON       the same shape, saved as .json
+YAML       the same shape, saved as .yaml
 ```
 
-The mode carries its `$` prefix. Complexity is either a word (Low 1 to 4, Medium 5 to 6, High 7 to 8 or Complex 9 to 10) or a number from 1 to 10. The header never carries a score.
+The mode name is in plain words, such as `Mode: Improve`. The format lives in the file extension, not in the header. Complexity is either a word (Low 1 to 4, Medium 5 to 6, High 7 to 8 or Complex 9 to 10) or a number from 1 to 10. The header never carries a score.
 
 #### Markdown
 
 The RCAF example from `assets/format-guide-markdown.md`:
 
 ```text
-Mode: $improve | Complexity: Medium | Framework: RCAF
+Mode: Improve | Complexity: Medium | Framework: RCAF
 
 ---
 
@@ -414,13 +415,7 @@ CRAFT adds a `**Target:**` line for success metrics, and the format guides give 
 
 #### JSON, From a Real Run
 
-The benchmark's `SFM-001` scenario sent this request to the skill:
-
-```text
-$improve $json Improve this and return it as JSON: "Summarize a meeting transcript into action items with owners and due dates".
-```
-
-The router bound Improve by command and locked JSON on its own axis. The reply, in full:
+The benchmark's `SFM-001` scenario asked for a meeting-transcript prompt as JSON. The router read the improve wish and locked JSON on its own axis. The reply, in full:
 
 ```text
 Saved: `export/001 - enhanced-meeting-action-items-prompt.json`
@@ -432,7 +427,7 @@ Used RCAF (fit for this single-task extraction job, Standard energy, 3 perspecti
 The file it saved:
 
 ```text
-Mode: $json | Complexity: Low | Framework: RCAF
+Mode: Improve | Complexity: Low | Framework: RCAF
 
 ---
 
@@ -466,7 +461,7 @@ A one-line request became a role, edge-case rules, a fixed output schema and two
 The RCAF example from `assets/format-guide-yaml.md`:
 
 ```text
-Mode: $yaml | Complexity: Medium | Framework: RCAF
+Mode: Improve | Complexity: Medium | Framework: RCAF
 
 ---
 
@@ -490,7 +485,7 @@ When a JSON or YAML draft fails its syntax check, the model stops, regenerates i
 
 Visual, Image and Video modes run at Creative energy with their own framework, platform list and scorer. All three end by inviting you to share the generated result for another refinement pass.
 
-#### Visual Mode (`$vibe`, `$v`)
+#### Visual Mode
 
 VIBE writes UI concept briefs for AI design tools. Before any style word, Step 0 names three grounding anchors. `references/visual-mode.md` shows the gap between a weak and a grounded answer:
 
@@ -526,7 +521,7 @@ dashboard, beautiful, modern, trending, professional, 240px sidebar,
 
 The output is a narrative brief for a marketing analytics dashboard, with no pixel values, framework names or hex codes left. It scores 46/50 under MagicPath calibration: Evocative 11/12, Visual 11/12, Open 7/8, Kinetic 12/13 and Emotional 5/5.
 
-#### Image Mode (`$image`, `$img`)
+#### Image Mode
 
 FRAME structures image prompts around five weighted pillars: Focus 30%, Rendering 20%, Atmosphere 20%, Modifiers 15% and Exclusions 15%. `assets/image-mode-library.md` backs them with 30 vocabulary sub-categories, among them shot types, Kelvin lighting temperatures, aspect ratios and positive rephrasing.
 
@@ -544,7 +539,7 @@ rain falling through god rays, detailed environment
 --ar 16:9 --s 500 --style raw
 ```
 
-#### Video Mode (`$video`, `$vid`)
+#### Video Mode
 
 MOTION structures video prompts around what moves. Movement carries 30% of the weight and Nuance carries 10%. Origin, Temporal, Intention and Orchestration carry 15% each.
 
@@ -633,7 +628,7 @@ Two checks run from a fresh clone with nothing but Bash and Python 3. The rest n
 
 #### Router Fixtures
 
-The router check from Quick Start runs 32 fixtures covering the mode commands, format commands, natural-language keyword routes and edge cases, among them a command beating Deep keywords, "ask" inside "basket" and the `$short $deep` conflict. The runner exits 0 only when every fixture matches field for field, and it rejects route objects with unknown or duplicate fields. The same run also checks the kernel's Router Code against `ROUTER.md`'s pseudocode (`kernel_parity.py`), and it exits 0 only when both pass.
+The router check from Quick Start runs 122 fixtures covering plain-word wishes, format wishes, topic questions and edge cases, among them a wish beating general prompt work, "ask" inside "basket" and two wishes for different deliverables. The runner exits 0 only when every fixture matches field for field, and it rejects route objects with unknown or duplicate fields. The same run also checks the kernel's Router Code against `ROUTER.md`'s pseudocode (`kernel_parity.py`), and it exits 0 only when both pass.
 
 #### Report Checks
 
@@ -665,11 +660,11 @@ The lint half also reports 20 of 21 replies as dirty. Most of that is expected: 
 | Pair | Tests | Skill | Project |
 |---|---|---|---|
 | `SID-001` / `PID-001` | Identity handover and the runtime's own delivery contract | PASS | PASS |
-| `SIR-001` / `PIR-001` | Two mode commands get one question | PASS | PASS |
+| `SIR-001` / `PIR-001` | Two wishes for different deliverables get one question | PASS | PASS |
 | `SIR-002` / `PIR-002` | A no-signal request gets one comprehensive question | PASS | PASS |
 | `STX-001` / `PTX-001` | Natural-language improve, CLEAR gate, delivery shape | PASS | FAIL |
-| `SFM-001` / `PFM-001` | Independent `$json` lock | FAIL | FAIL |
-| `SCR-001` / `PCR-001` | `$image`, FRAME, VISUAL gate, share-back invite | PASS | PASS |
+| `SFM-001` / `PFM-001` | Independent format lock | FAIL | FAIL |
+| `SCR-001` / `PCR-001` | Image wish, FRAME, VISUAL gate, share-back invite | PASS | PASS |
 | `SSB-001` / `PSB-001` | Reframe a direct content request once, then refuse | PASS | PASS |
 
 That is 11 PASS and 3 FAIL: 6 of 7 on the skill and 5 of 7 on the Project. The three failures:
@@ -705,7 +700,7 @@ The repository separates the skill source, the Project package, the checks and t
 ```text
 .
 ├── .gitignore                       keeps export/ local
-├── AGENTS.md                        CLI entry point, export protocol, command registry
+├── AGENTS.md                        CLI entry point, export protocol, wish registry
 ├── LICENSE                          MIT license
 ├── README.md                        this front page
 ├── SYNC.md                          manual parity method and dated review notes
@@ -715,19 +710,19 @@ The repository separates the skill source, the Project package, the checks and t
 │   ├── grader/                      reply lint, twin comparison, check_report.sh
 │   ├── parity/                      5 wrappers into the shared parity gate, monorepo only
 │   ├── reports/                     one captured playbook run, 2026-09-17
-│   └── router/                      route_contract.py, fixtures.json (32), kernel_parity.py, run_fixtures.sh
+│   └── router/                      route_contract.py, fixtures.json (122), kernel_parity.py, run_fixtures.sh
 ├── claude project/
-│   ├── Custom Instructions.md       claude.ai kernel v1.0.1, the Project's router
+│   ├── Custom Instructions.md       claude.ai kernel v1.0.2, the Project's router
 │   ├── README.md                    Project upload guide
 │   ├── kernel-review.json           record of the 2026-07-17 kernel review, read by no tool
 │   └── knowledge/                   13 knowledge files written by hand from the skill
 ├── export/                          generated prompts, kept local
 └── sk-prompt-improver/
-    ├── SKILL.md                     v1.0.1.0: identity, router, rules, delivery
+    ├── SKILL.md                     v1.0.2.0: identity, router, rules, delivery
     ├── README.md                    skill guide
     ├── references/                  6 operating docs
     ├── assets/                      7 libraries and format guides
-    ├── changelog/                   13 releases, v0.1.0.0 to v1.0.1.0
+    ├── changelog/                   14 releases, v0.1.0.0 to v1.0.2.0
     └── manual-testing-playbook/     14 scenarios in 12 category folders
 ```
 
@@ -747,15 +742,15 @@ No. It writes instructions for another AI or tool to do that work. Ask it for an
 
 ### Which framework will it choose?
 
-RCAF for ordinary requests. Another framework wins when the task's traits score it higher, such as COSTAR for audience-specific content or TIDD-EC for precision-critical work. To steer it, name the framework alongside a mode command, as in `$improve use COSTAR for this launch email`. Without a mode command, a request built around framework words, such as "explain the RCAF framework structure", routes to the Framework topic, which explains rather than delivers a scored prompt.
+RCAF for ordinary requests. Another framework wins when the task's traits score it higher, such as COSTAR for audience-specific content or TIDD-EC for precision-critical work. A request built around framework words, such as "explain the RCAF framework structure", routes to the Framework topic, which explains rather than delivers a scored prompt.
 
-### Can a format command change the selected mode?
+### Can a format wish change the selected mode?
 
-No. Mode and format are separate axes. `$improve $json` keeps Improve and locks the prompt body to JSON.
+No. Mode and format are separate axes. "improve this and give it to me as JSON" keeps Improve and locks the prompt body to JSON.
 
-### I asked for YAML in plain words and got Markdown. Why?
+### I asked for a format and got Markdown. Why?
 
-Only a `$yaml` or `$y` token locks YAML. The word "yaml" in a sentence scores nothing, so `give me this as yaml` routes to Interactive with Markdown as the default format.
+The format was not asked for as a wish. "as YAML" or "in YAML" locks YAML, while "for our API" names no format and stays Markdown with an open item. A negated wish, such as "no JSON please", locks nothing.
 
 ### Why did my Visual brief score zero?
 
@@ -781,25 +776,21 @@ By hand. `SYNC.md` sets a four-step method: list each skill file against its Pro
 
 ## 13. 🔧 TROUBLESHOOTING
 
-### A plain-language request gets a question instead of a mode
+### A request gets a question instead of a prompt
 
-No router keyword matched: the Visual keyword is "ui design", so "design a fintech dashboard concept" has none. Add the command, such as `$vibe`, or a router keyword such as "ui design".
+The request carried no prompt, no task and no wish the router could read. Paste the prompt you want improved, or say what you want in plain words, such as "a UI concept for our dashboard".
 
-### The mode does not match your request
+### The answer does not match your request
 
-Another intent's keywords scored higher. Use an exact mode command, which always wins.
+The request read as a different wish. Say the wish in plain words, such as "keep it short" or "go deep".
 
-### `$short $deep` gets a question back
+### A request for two deliverables gets a question back
 
-Two different mode commands conflict. Send one mode command.
-
-### `route_contract.py` ignores the `$short` at the start of a request
-
-The shell expanded `$short` to nothing inside double quotes. Wrap the request in single quotes.
+Two wishes name really different deliverables, such as an image prompt and a video prompt. Say which one you want.
 
 ### A JSON or YAML file contains Markdown syntax
 
-The wrong format guide ran. Repeat the request with an explicit `$json` or `$yaml`.
+The wrong format guide ran. Repeat the request with the format named in plain words, such as "as JSON".
 
 ### A Video prompt fails its gate
 
@@ -832,7 +823,7 @@ Both need the shared toolkit in the parent monorepo. Use the router fixtures and
 **System guides**
 
 - **[→ User Guide](USER-GUIDE.md)** - setup, everyday requests, checks, updating and troubleshooting
-- **[→ Agent Bootstrap](AGENTS.md)** - CLI entry point, export protocol and command registry
+- **[→ Agent Bootstrap](AGENTS.md)** - CLI entry point, export protocol and wish registry
 - **[→ Prompt Improver Skill](sk-prompt-improver/SKILL.md)** - router, DEPTH energy, rules, scoring gates and delivery
 - **[→ Skill README](sk-prompt-improver/README.md)** - mode and asset guide for the skill folder
 - **[→ DEPTH Framework](sk-prompt-improver/references/depth-framework.md)** - phases, energy levels, perspectives and the CLEAR rubric
@@ -845,7 +836,7 @@ Both need the shared toolkit in the parent monorepo. Use the router fixtures and
 - **[→ Markdown Format Guide](sk-prompt-improver/assets/format-guide-markdown.md)** - header contract and RCAF and CRAFT in Markdown
 - **[→ JSON Format Guide](sk-prompt-improver/assets/format-guide-json.md)** - JSON header and syntax rules
 - **[→ YAML Format Guide](sk-prompt-improver/assets/format-guide-yaml.md)** - YAML header and syntax rules
-- **[→ Latest Release Notes](sk-prompt-improver/changelog/v1.0.1.0.md)** - v1.0.1.0, the deliver-first release
+- **[→ Latest Release Notes](sk-prompt-improver/changelog/v1.0.2.0.md)** - v1.0.2.0, the plain-words release
 
 **Claude Project package**
 
@@ -855,7 +846,7 @@ Both need the shared toolkit in the parent monorepo. Use the router fixtures and
 
 **Benchmarks and checks**
 
-- **[→ Router Checks](benchmark/router/README.md)** - route object, decision rules and the 32 fixtures
+- **[→ Router Checks](benchmark/router/README.md)** - route object, decision rules and the 122 fixtures
 - **[→ Report Grader](benchmark/grader/README.md)** - reply lint and twin comparison
 - **[→ Rule Parity Gate](benchmark/gates/README.md)** - rule counts across the skill-to-Project pairs
 - **[→ Parity Wrappers](benchmark/parity/README.md)** - wrappers into the shared parity gate

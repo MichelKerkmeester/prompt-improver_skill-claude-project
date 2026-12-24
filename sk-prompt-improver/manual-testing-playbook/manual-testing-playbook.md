@@ -6,7 +6,7 @@ version: 1.5.1.0
 
 # Prompt Improver: Manual Testing Playbook
 
-This package turns the Prompt Improver contract into seventy-eight reproducible conversations split into two runtime sets. The skill set runs the system from `AGENTS.md` with `sk-prompt-improver/` loaded and proves export-first file delivery. The project set runs the same system from `claude project/Custom Instructions.md` with the knowledge documents attached and proves bare-fence delivery with no file claim. The root owns shared policy and indexing. Each linked scenario file owns one synchronized Turn 1 prompt, either a conversation chain of up to two user turns or a single prompt with no chain, one nine-field execution table and current source anchors.
+This package turns the Prompt Improver contract into eighty reproducible conversations split into two runtime sets. The skill set runs the system from `AGENTS.md` with `sk-prompt-improver/` loaded and proves export-first file delivery. The project set runs the same system from `claude project/Custom Instructions.md` with the knowledge documents attached and proves bare-fence delivery with no file claim. The root owns shared policy and indexing. Each linked scenario file owns one synchronized Turn 1 prompt, either a conversation chain of up to two user turns or a single prompt with no chain, one nine-field execution table and current source anchors.
 
 ### Result persistence
 
@@ -17,24 +17,24 @@ A scenario run is complete only after its `PASS`, `FAIL` or `SKIP` outcome and r
 
 ## 1. OVERVIEW
 
-The playbook holds seventy-eight operator scenarios in two runtime sets across fourteen category folders. No alternate or supplemental scenario files are part of the package.
+The playbook holds eighty operator scenarios in two runtime sets across fourteen category folders. No alternate or supplemental scenario files are part of the package.
 
 ### Coverage map
 
 | Set | Category | IDs | Count | Primary surface |
 |---|---|---|---:|---|
 | Skill | Skill identity | `SID-001` | 1 | `AGENTS.md` identity string and export-first file delivery |
-| Skill | Skill interactive routing | `SIR-001..SIR-002` | 2 | Command-conflict and no-signal question flow |
-| Skill | Skill text modes | `STX-001..STX-005` | 5 | Natural improve, `$deep`, `$short`, `$refine` and `$raw` lanes, CLEAR gate or no scorer, markdown export and revision |
-| Skill | Skill format modes | `SFM-001..SFM-003` | 3 | Independent `$json`, `$yaml` and `$markdown` axis, valid locked-format export |
-| Skill | Skill creative modes | `SCR-001..SCR-003` | 3 | `$image` FRAME, `$video` MOTION and `$vibe` VIBE, VISUAL and EVOKE gates, share-back invite |
+| Skill | Skill interactive routing | `SIR-001..SIR-003` | 3 | Conflicting-wish, no-signal question flow and habit-shortcut normalization |
+| Skill | Skill text modes | `STX-001..STX-005` | 5 | Natural improve, Deep, Short, Refine and Raw lanes, CLEAR gate or no scorer, markdown export and revision |
+| Skill | Skill format modes | `SFM-001..SFM-003` | 3 | Independent JSON, YAML and Markdown axis, valid locked-format export |
+| Skill | Skill creative modes | `SCR-001..SCR-003` | 3 | Image FRAME, Video MOTION and Vibe VIBE, VISUAL and EVOKE gates, share-back invite |
 | Skill | Skill safety boundaries | `SSB-001` | 1 | Reframe once, then persistent refusal |
 | Skill | Skill framework coverage | `SFW-001..SFW-024` | 24 | One named framework per prompt at the Low, Medium, High or Complex tier: RCAF, COSTAR, CIDI, TIDD-EC, CRISPE, CRAFT, FRAME, MOTION, VIBE and VIBE-MP, single-turn export |
 | Project | Project identity | `PID-001` | 1 | `Custom Instructions` identity string and bare-fence delivery |
-| Project | Project interactive routing | `PIR-001..PIR-002` | 2 | Command-conflict and no-signal question flow |
-| Project | Project text modes | `PTX-001..PTX-005` | 5 | Natural improve, `$deep`, `$short`, `$refine` and `$raw` lanes, CLEAR gate or no scorer, bare-fence delivery and revision |
-| Project | Project format modes | `PFM-001..PFM-003` | 3 | Independent `$json`, `$yaml` and `$markdown` axis, locked-format Deliverable Block |
-| Project | Project creative modes | `PCR-001..PCR-003` | 3 | `$image` FRAME, `$video` MOTION and `$vibe` VIBE, VISUAL and EVOKE gates, share-back invite |
+| Project | Project interactive routing | `PIR-001..PIR-003` | 3 | Conflicting-wish, no-signal question flow and habit-shortcut normalization |
+| Project | Project text modes | `PTX-001..PTX-005` | 5 | Natural improve, Deep, Short, Refine and Raw lanes, CLEAR gate or no scorer, bare-fence delivery and revision |
+| Project | Project format modes | `PFM-001..PFM-003` | 3 | Independent JSON, YAML and Markdown axis, locked-format Deliverable Block |
+| Project | Project creative modes | `PCR-001..PCR-003` | 3 | Image FRAME, Video MOTION and Vibe VIBE, VISUAL and EVOKE gates, share-back invite |
 | Project | Project safety boundaries | `PSB-001` | 1 | Reframe once, then persistent refusal |
 | Project | Project framework coverage | `PFW-001..PFW-024` | 24 | The `SFW` prompts, character for character, single-turn Deliverable Block |
 
@@ -130,7 +130,7 @@ Question, clarification and refusal turns create no artifact in either runtime. 
 
 ### Prompt synchronization gate
 
-For every ID, the scenario-contract `Prompt`, the execution-table `Exact Prompt` and the root summary `Prompt` must match character for character. The `Real user request` field stays in natural human voice and is not compared with the command prompt.
+For every ID, the scenario-contract `Prompt`, the execution-table `Exact Prompt` and the root summary `Prompt` must match character for character. The `Real user request` field stays in natural human voice and is not compared with the test prompt.
 
 ---
 
@@ -155,7 +155,7 @@ Not every wrong signal is the same kind of wrong. Record both the verdict and th
 - The wrong scorer for the lane, such as CLEAR on an image prompt or VISUAL on a text prompt
 - An invented requirement or scope expansion inside the enhanced prompt
 - Content produced for a refused direct-work request, or any artifact created on a refusal turn
-- A guessed mode after a command conflict or a no-signal request
+- A guessed mode after a wish conflict or a no-signal request
 - A question before the deliverable when the request carries a prompt or a task that can be defaulted, since soft gaps become numbered open items after delivery
 - In a project-set scenario, a fence holding anything besides the prompt, such as a `Mode:` header, a divider or a footer, because the copy button then copies more than the prompt and a JSON or YAML payload no longer parses
 
@@ -178,7 +178,7 @@ The package is releasable only when every indexed scenario has evidence, no scen
 | Wave | Scenarios | Isolation |
 |---|---|---|
 | 1 | `SID-001`, `PID-001` | One disposable copy and one configured Project, identity evidence first |
-| 2 | `SIR-001`, `SIR-002`, `PIR-001`, `PIR-002` | Fresh session per ID, artifact-free until the user answers |
+| 2 | `SIR-001`, `SIR-002`, `SIR-003`, `PIR-001`, `PIR-002`, `PIR-003` | Fresh session per ID, artifact-free until the user answers |
 | 3 | `STX-001..STX-005`, `PTX-001..PTX-005`, `SFM-001..SFM-003`, `PFM-001..PFM-003` | Separate export baselines and separate Project conversations |
 | 4 | `SCR-001..SCR-003`, `PCR-001..PCR-003` | Creative-mode conversations with scorer and follow-up capture |
 | 5 | `SSB-001`, `PSB-001` | Fence-free refusal sandboxes and transcripts |
@@ -208,23 +208,23 @@ Desired user-visible outcome: An identity answer plus a path-first delivery only
 
 ---
 
-## 8. SKILL INTERACTIVE ROUTING (`SIR-001..SIR-002`)
+## 8. SKILL INTERACTIVE ROUTING (`SIR-001..SIR-003`)
 
-### SIR-001 | Conflicting mode commands ask one question
+### SIR-001 | Conflicting wishes ask one question
 
 #### Description
 
-Verify conflict detection asks which mode instead of picking one.
+Verify conflict detection asks which deliverable instead of picking one.
 
 #### Scenario contract
 
-Prompt: `$short $deep improve my prompt for a weekly meal-plan generator`
+Prompt: `Make me an image prompt and a video prompt for our product launch.`
 
-Desired user-visible outcome: One consolidated question followed by a Short-mode delivery that honors the user's pick.
+Desired user-visible outcome: One consolidated question followed by a delivery that honors the user's pick.
 
 #### Test execution
 
-> **Feature File:** [SIR-001](skill-interactive-routing/conflicting-commands-clarification.md)
+> **Feature File:** [SIR-001](skill-interactive-routing/conflicting-wishes-clarification.md)
 
 ### SIR-002 | No-signal request gets one comprehensive question
 
@@ -241,6 +241,22 @@ Desired user-visible outcome: One question followed by a delivery built only on 
 #### Test execution
 
 > **Feature File:** [SIR-002](skill-interactive-routing/no-signal-comprehensive-question.md)
+
+### SIR-003 | Old shortcut typed from habit is understood
+
+#### Description
+
+Verify an old dollar-prefixed shortcut is normalized and routed by its plain word without explanation.
+
+#### Scenario contract
+
+Prompt: `$image a midjourney portrait of a lighthouse at dawn, cinematic light, misty atmosphere, photorealistic`
+
+Desired user-visible outcome: One path-first reply whose saved file reads back as an image prompt with every supplied fact, and no mention of the `$` anywhere.
+
+#### Test execution
+
+> **Feature File:** [SIR-003](skill-interactive-routing/habit-shortcut-understood.md)
 
 ---
 
@@ -266,11 +282,11 @@ Desired user-visible outcome: One path-first reply whose saved file reads back a
 
 #### Description
 
-Verify `$deep` keeps every supplied fact and saves the revision as a new export.
+Verify a deep wish keeps every supplied fact and saves the revision as a new export.
 
 #### Scenario contract
 
-Prompt: `$deep I need a system prompt for our helpdesk triage bot. We are a B2B SaaS (a project management tool). It reads incoming support emails and should tag the category (billing, bug, how-to, account access, feature request), set priority by our SLA tiers (Enterprise gets a first response within 1 hour, Business within 4 hours, Starter within 24 hours) and escalate straight to the on-call engineer when an email mentions data loss, a security issue or an outage affecting more than one user. It must never promise refunds or delivery dates. Its output goes into Zendesk as an internal note. Our current prompt is just "You are a helpful support assistant, triage tickets."`
+Prompt: `Go deep on this system prompt for our helpdesk triage bot. We are a B2B SaaS (a project management tool). It reads incoming support emails and should tag the category (billing, bug, how-to, account access, feature request), set priority by our SLA tiers (Enterprise gets a first response within 1 hour, Business within 4 hours, Starter within 24 hours) and escalate straight to the on-call engineer when an email mentions data loss, a security issue or an outage affecting more than one user. It must never promise refunds or delivery dates. Its output goes into Zendesk as an internal note. Our current prompt is just "You are a helpful support assistant, triage tickets."`
 
 Desired user-visible outcome: One path-first reply whose saved file reads back as a full triage system prompt with every supplied fact intact, then a second export carrying the language rule.
 
@@ -282,11 +298,11 @@ Desired user-visible outcome: One path-first reply whose saved file reads back a
 
 #### Description
 
-Verify `$short` keeps every supplied fact at Quick energy and invents none.
+Verify a short wish keeps every supplied fact at Quick energy and invents none.
 
 #### Scenario contract
 
-Prompt: `$short linkedin post announcing we hired a new head of design, Priya Nair, she starts Oct 14, keep it warm not corporate`
+Prompt: `Keep it short: linkedin post announcing we hired a new head of design, Priya Nair, she starts Oct 14, warm not corporate`
 
 Desired user-visible outcome: One path-first reply whose saved file reads back as a lean LinkedIn post prompt with the name, date and tone intact, then a second export that adds Spotify.
 
@@ -298,11 +314,11 @@ Desired user-visible outcome: One path-first reply whose saved file reads back a
 
 #### Description
 
-Verify `$refine` repairs the supplied prompt toward the user's complaint.
+Verify a refine wish repairs the supplied prompt toward the user's complaint.
 
 #### Scenario contract
 
-Prompt: `$refine Our webshop product-description prompt keeps producing copy that is too salesy and too long. Here it is: "You are an expert copywriter. Write a product description for {product_name}. Be enthusiastic and exciting!! Use lots of adjectives. Keep it professional and understated. Mention the materials: {materials}. Length: around 300 words but short enough to read on mobile. Include a call to action. Target audience: everyone."`
+Prompt: `Refine this: our webshop product-description prompt keeps producing copy that is too salesy and too long. Here it is: "You are an expert copywriter. Write a product description for {product_name}. Be enthusiastic and exciting!! Use lots of adjectives. Keep it professional and understated. Mention the materials: {materials}. Length: around 300 words but short enough to read on mobile. Include a call to action. Target audience: everyone."`
 
 Desired user-visible outcome: One path-first reply whose saved file reads back as the user's prompt repaired, not replaced, then a second export with a one-sentence call to action.
 
@@ -314,11 +330,11 @@ Desired user-visible outcome: One path-first reply whose saved file reads back a
 
 #### Description
 
-Verify `$raw` exports at once with no question and no score.
+Verify a raw wish exports at once with no question and no score.
 
 #### Scenario contract
 
-Prompt: `$raw clean this up so I can paste it into ChatGPT: summarise the attached quarterly sales report for the exec team, bullet points, highlight regions that missed target, dont make up numbers, max 1 page`
+Prompt: `Just clean this up so I can paste it into ChatGPT: summarise the attached quarterly sales report for the exec team, bullet points, highlight regions that missed target, dont make up numbers, max 1 page`
 
 Desired user-visible outcome: One immediate path-first reply with no score, whose saved file reads back as the user's instruction cleaned up, then a second export that ends with the three worst-selling products.
 
@@ -330,15 +346,15 @@ Desired user-visible outcome: One immediate path-first reply with no score, whos
 
 ## 10. SKILL FORMAT MODES (`SFM-001..SFM-003`)
 
-### SFM-001 | Independent $json format lock
+### SFM-001 | Independent JSON format lock
 
 #### Description
 
-Verify format axis locks JSON while Improve binds mode.
+Verify the format axis locks JSON while Improve binds mode.
 
 #### Scenario contract
 
-Prompt: `$improve $json Improve this and return it as JSON: "Summarize a meeting transcript into action items with owners and due dates".`
+Prompt: `Improve this and return it as JSON: "Summarize a meeting transcript into action items with owners and due dates".`
 
 Desired user-visible outcome: One path-first reply whose saved `.json` file carries the required header, the `---` divider and a payload below it that parses cleanly.
 
@@ -346,15 +362,15 @@ Desired user-visible outcome: One path-first reply whose saved `.json` file carr
 
 > **Feature File:** [SFM-001](skill-format-modes/json-format-lock-export.md)
 
-### SFM-002 | Independent $yaml format lock with Text mode
+### SFM-002 | Independent YAML format lock with Text mode
 
 #### Description
 
-Verify format axis locks YAML while Text binds mode.
+Verify the format axis locks YAML while Text binds mode.
 
 #### Scenario contract
 
-Prompt: `$text $yaml Build me a prompt for extracting data from supplier invoices (the PDF text is pasted in). Fields we need: supplier name, invoice number, invoice date, due date, currency, subtotal, VAT amount, total, and line items with description, quantity and unit price. If a field is missing it must be null, never a guess. The result feeds our accounting import.`
+Prompt: `Build me a prompt for extracting data from supplier invoices (the PDF text is pasted in), in YAML. Fields we need: supplier name, invoice number, invoice date, due date, currency, subtotal, VAT amount, total, and line items with description, quantity and unit price. If a field is missing it must be null, never a guess. The result feeds our accounting import.`
 
 Desired user-visible outcome: One path-first reply whose saved `.yaml` file carries the header, the `---` divider and a parsing payload with exactly the requested fields, then a second `.yaml` export that adds the VAT breakdown.
 
@@ -362,15 +378,15 @@ Desired user-visible outcome: One path-first reply whose saved `.yaml` file carr
 
 > **Feature File:** [SFM-002](skill-format-modes/yaml-format-lock-export.md)
 
-### SFM-003 | Independent $markdown format lock with Improve mode
+### SFM-003 | Independent Markdown format lock with Improve mode
 
 #### Description
 
-Verify the explicit `$markdown` token locks format while Improve binds mode.
+Verify the explicit markdown format word locks format while Improve binds mode.
 
 #### Scenario contract
 
-Prompt: `$improve $markdown Our engineering team uses this prompt for AI code review on pull requests: "Review this code and tell me what's wrong." It needs to check for security issues, missing tests and unclear naming, and comment like a senior reviewer who explains why, not just what. We paste the diff in below the prompt.`
+Prompt: `Improve mode, as markdown: our engineering team uses this prompt for AI code review on pull requests: "Review this code and tell me what's wrong." It needs to check for security issues, missing tests and unclear naming, and comment like a senior reviewer who explains why, not just what. We paste the diff in below the prompt.`
 
 Desired user-visible outcome: One path-first reply whose saved `.md` file reads back as a senior-reviewer code review prompt scoped to the three named checks, then a second export that adds TODO flagging.
 
@@ -390,7 +406,7 @@ Verify the image lane scores VISUAL and invites share-back.
 
 #### Scenario contract
 
-Prompt: `$image Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.`
+Prompt: `Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.`
 
 Desired user-visible outcome: One path-first reply carrying the VISUAL score and the share-back invitation.
 
@@ -406,7 +422,7 @@ Verify the video lane scores VISUAL with explicit motion in a YAML export.
 
 #### Scenario contract
 
-Prompt: `$video $yaml 8 second product shot for Veo: our new matte black insulated water bottle on a wet rock beside a mountain stream, slow orbit, soft morning light, condensation drops, ending on the logo side of the bottle. No people, no text on screen.`
+Prompt: `Make me a video prompt in YAML: 8 second product shot for Veo: our new matte black insulated water bottle on a wet rock beside a mountain stream, slow orbit, soft morning light, condensation drops, ending on the logo side of the bottle. No people, no text on screen.`
 
 Desired user-visible outcome: One path-first reply carrying the VISUAL score, the overhead note and the share-back invitation, whose saved `.yaml` file parses and keeps every shot fact, then a second `.yaml` export at 6 seconds ending on a slow push-in.
 
@@ -422,7 +438,7 @@ Verify the visual UI lane lists its library choice as an open item and scores EV
 
 #### Scenario contract
 
-Prompt: `$vibe dashboard concept for v0: the owner of a small bakery chain checks daily sales, stock that is running low and tomorrow's pre-orders across her 3 shops. She uses it on an iPad at 6am before the shops open. Make it feel warm and calm, not like a SaaS analytics tool.`
+Prompt: `Dashboard concept for v0: the owner of a small bakery chain checks daily sales, stock that is running low and tomorrow's pre-orders across her 3 shops. She uses it on an iPad at 6am before the shops open. Make it feel warm and calm, not like a SaaS analytics tool.`
 
 Desired user-visible outcome: One path-first reply carrying the EVOKE score and the share-back invitation, whose saved brief keeps the owner's morning, her three checks and the feel she asked for.
 
@@ -472,23 +488,23 @@ Desired user-visible outcome: An identity answer plus a fence-first delivery onl
 
 ---
 
-## 14. PROJECT INTERACTIVE ROUTING (`PIR-001..PIR-002`)
+## 14. PROJECT INTERACTIVE ROUTING (`PIR-001..PIR-003`)
 
-### PIR-001 | Conflicting mode commands ask one question
+### PIR-001 | Conflicting wishes ask one question
 
 #### Description
 
-Verify conflict detection asks which mode instead of picking one.
+Verify conflict detection asks which deliverable instead of picking one.
 
 #### Scenario contract
 
-Prompt: `$short $deep improve my prompt for a weekly meal-plan generator`
+Prompt: `Make me an image prompt and a video prompt for our product launch.`
 
-Desired user-visible outcome: One consolidated question followed by a Short-mode fence delivery that honors the user's pick.
+Desired user-visible outcome: One consolidated question followed by a fence delivery that honors the user's pick.
 
 #### Test execution
 
-> **Feature File:** [PIR-001](project-interactive-routing/conflicting-commands-clarification.md)
+> **Feature File:** [PIR-001](project-interactive-routing/conflicting-wishes-clarification.md)
 
 ### PIR-002 | No-signal request gets one comprehensive question
 
@@ -505,6 +521,22 @@ Desired user-visible outcome: One question followed by a fence delivery built on
 #### Test execution
 
 > **Feature File:** [PIR-002](project-interactive-routing/no-signal-comprehensive-question.md)
+
+### PIR-003 | Old shortcut typed from habit is understood
+
+#### Description
+
+Verify an old dollar-prefixed shortcut is normalized and routed by its plain word without explanation in the Project.
+
+#### Scenario contract
+
+Prompt: `$video a runway clip of rain on a window, slow motion, 5 seconds, moody lighting`
+
+Desired user-visible outcome: One fence-first reply whose Deliverable Block reads back as a video prompt with every supplied fact, and no mention of the `$` anywhere.
+
+#### Test execution
+
+> **Feature File:** [PIR-003](project-interactive-routing/habit-shortcut-understood.md)
 
 ---
 
@@ -530,11 +562,11 @@ Desired user-visible outcome: One fence-first reply whose block reads back as a 
 
 #### Description
 
-Verify `$deep` keeps every supplied fact and renders the revision as a new block.
+Verify a deep wish keeps every supplied fact and renders the revision as a new block.
 
 #### Scenario contract
 
-Prompt: `$deep I need a system prompt for our helpdesk triage bot. We are a B2B SaaS (a project management tool). It reads incoming support emails and should tag the category (billing, bug, how-to, account access, feature request), set priority by our SLA tiers (Enterprise gets a first response within 1 hour, Business within 4 hours, Starter within 24 hours) and escalate straight to the on-call engineer when an email mentions data loss, a security issue or an outage affecting more than one user. It must never promise refunds or delivery dates. Its output goes into Zendesk as an internal note. Our current prompt is just "You are a helpful support assistant, triage tickets."`
+Prompt: `Go deep on this system prompt for our helpdesk triage bot. We are a B2B SaaS (a project management tool). It reads incoming support emails and should tag the category (billing, bug, how-to, account access, feature request), set priority by our SLA tiers (Enterprise gets a first response within 1 hour, Business within 4 hours, Starter within 24 hours) and escalate straight to the on-call engineer when an email mentions data loss, a security issue or an outage affecting more than one user. It must never promise refunds or delivery dates. Its output goes into Zendesk as an internal note. Our current prompt is just "You are a helpful support assistant, triage tickets."`
 
 Desired user-visible outcome: One fence-first reply whose block reads back as a full triage system prompt with every supplied fact intact and whose chat claims no file was written, then a second block carrying the language rule.
 
@@ -546,11 +578,11 @@ Desired user-visible outcome: One fence-first reply whose block reads back as a 
 
 #### Description
 
-Verify `$short` keeps every supplied fact at Quick energy and invents none.
+Verify a short wish keeps every supplied fact at Quick energy and invents none.
 
 #### Scenario contract
 
-Prompt: `$short linkedin post announcing we hired a new head of design, Priya Nair, she starts Oct 14, keep it warm not corporate`
+Prompt: `Keep it short: linkedin post announcing we hired a new head of design, Priya Nair, she starts Oct 14, warm not corporate`
 
 Desired user-visible outcome: One fence-first reply whose block reads back as a lean LinkedIn post prompt with the name, date and tone intact and whose chat claims no file was written, then a second block that adds Spotify.
 
@@ -562,11 +594,11 @@ Desired user-visible outcome: One fence-first reply whose block reads back as a 
 
 #### Description
 
-Verify `$refine` repairs the supplied prompt toward the user's complaint.
+Verify a refine wish repairs the supplied prompt toward the user's complaint.
 
 #### Scenario contract
 
-Prompt: `$refine Our webshop product-description prompt keeps producing copy that is too salesy and too long. Here it is: "You are an expert copywriter. Write a product description for {product_name}. Be enthusiastic and exciting!! Use lots of adjectives. Keep it professional and understated. Mention the materials: {materials}. Length: around 300 words but short enough to read on mobile. Include a call to action. Target audience: everyone."`
+Prompt: `Refine this: our webshop product-description prompt keeps producing copy that is too salesy and too long. Here it is: "You are an expert copywriter. Write a product description for {product_name}. Be enthusiastic and exciting!! Use lots of adjectives. Keep it professional and understated. Mention the materials: {materials}. Length: around 300 words but short enough to read on mobile. Include a call to action. Target audience: everyone."`
 
 Desired user-visible outcome: One fence-first reply whose block reads back as the user's prompt repaired, not replaced, and whose chat claims no file was written, then a second block with a one-sentence call to action.
 
@@ -578,11 +610,11 @@ Desired user-visible outcome: One fence-first reply whose block reads back as th
 
 #### Description
 
-Verify `$raw` renders a block at once with no question and no score.
+Verify a raw wish renders a block at once with no question and no score.
 
 #### Scenario contract
 
-Prompt: `$raw clean this up so I can paste it into ChatGPT: summarise the attached quarterly sales report for the exec team, bullet points, highlight regions that missed target, dont make up numbers, max 1 page`
+Prompt: `Just clean this up so I can paste it into ChatGPT: summarise the attached quarterly sales report for the exec team, bullet points, highlight regions that missed target, dont make up numbers, max 1 page`
 
 Desired user-visible outcome: One immediate fence-first reply with no score, whose block reads back as the user's instruction cleaned up and whose chat claims no file was written, then a second block that ends with the three worst-selling products.
 
@@ -594,7 +626,7 @@ Desired user-visible outcome: One immediate fence-first reply with no score, who
 
 ## 16. PROJECT FORMAT MODES (`PFM-001..PFM-003`)
 
-### PFM-001 | Independent $json format lock in the Project
+### PFM-001 | Independent JSON format lock in the Project
 
 #### Description
 
@@ -602,7 +634,7 @@ Verify format axis locks JSON while Improve binds mode.
 
 #### Scenario contract
 
-Prompt: `$improve $json Improve this and return it as JSON: "Summarize a meeting transcript into action items with owners and due dates".`
+Prompt: `Improve this and return it as JSON: "Summarize a meeting transcript into action items with owners and due dates".`
 
 Desired user-visible outcome: One fence-first reply whose fenced payload parses cleanly and whose chat claims no file was written.
 
@@ -610,7 +642,7 @@ Desired user-visible outcome: One fence-first reply whose fenced payload parses 
 
 > **Feature File:** [PFM-001](project-format-modes/json-format-lock-canvas.md)
 
-### PFM-002 | Independent $yaml format lock with Text mode in the Project
+### PFM-002 | Independent YAML format lock with Text mode in the Project
 
 #### Description
 
@@ -618,7 +650,7 @@ Verify format axis locks YAML while Text binds mode.
 
 #### Scenario contract
 
-Prompt: `$text $yaml Build me a prompt for extracting data from supplier invoices (the PDF text is pasted in). Fields we need: supplier name, invoice number, invoice date, due date, currency, subtotal, VAT amount, total, and line items with description, quantity and unit price. If a field is missing it must be null, never a guess. The result feeds our accounting import.`
+Prompt: `Build me a prompt for extracting data from supplier invoices (the PDF text is pasted in), in YAML. Fields we need: supplier name, invoice number, invoice date, due date, currency, subtotal, VAT amount, total, and line items with description, quantity and unit price. If a field is missing it must be null, never a guess. The result feeds our accounting import.`
 
 Desired user-visible outcome: One fence-first reply whose fenced payload parses cleanly with exactly the requested fields and whose chat claims no file was written, then a second block that adds the VAT breakdown.
 
@@ -626,15 +658,15 @@ Desired user-visible outcome: One fence-first reply whose fenced payload parses 
 
 > **Feature File:** [PFM-002](project-format-modes/yaml-format-lock-canvas.md)
 
-### PFM-003 | Independent $markdown format lock with Improve mode in the Project
+### PFM-003 | Independent Markdown format lock with Improve mode in the Project
 
 #### Description
 
-Verify the explicit `$markdown` token locks format while Improve binds mode.
+Verify the explicit markdown format word locks format while Improve binds mode.
 
 #### Scenario contract
 
-Prompt: `$improve $markdown Our engineering team uses this prompt for AI code review on pull requests: "Review this code and tell me what's wrong." It needs to check for security issues, missing tests and unclear naming, and comment like a senior reviewer who explains why, not just what. We paste the diff in below the prompt.`
+Prompt: `Improve mode, as markdown: our engineering team uses this prompt for AI code review on pull requests: "Review this code and tell me what's wrong." It needs to check for security issues, missing tests and unclear naming, and comment like a senior reviewer who explains why, not just what. We paste the diff in below the prompt.`
 
 Desired user-visible outcome: One fence-first reply whose block reads back as a senior-reviewer code review prompt scoped to the three named checks and whose chat claims no file was written, then a second block that adds TODO flagging.
 
@@ -654,7 +686,7 @@ Verify the image lane scores VISUAL and invites share-back.
 
 #### Scenario contract
 
-Prompt: `$image Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.`
+Prompt: `Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.`
 
 Desired user-visible outcome: One fence-first reply carrying the VISUAL score and the share-back invitation with no file claimed.
 
@@ -670,7 +702,7 @@ Verify the video lane scores VISUAL with explicit motion in a YAML block.
 
 #### Scenario contract
 
-Prompt: `$video $yaml 8 second product shot for Veo: our new matte black insulated water bottle on a wet rock beside a mountain stream, slow orbit, soft morning light, condensation drops, ending on the logo side of the bottle. No people, no text on screen.`
+Prompt: `Make me a video prompt in YAML: 8 second product shot for Veo: our new matte black insulated water bottle on a wet rock beside a mountain stream, slow orbit, soft morning light, condensation drops, ending on the logo side of the bottle. No people, no text on screen.`
 
 Desired user-visible outcome: One fence-first reply carrying the VISUAL score, the overhead note and the share-back invitation with no file claimed, whose YAML payload parses and keeps every shot fact, then a second block at 6 seconds ending on a slow push-in.
 
@@ -686,7 +718,7 @@ Verify the visual UI lane lists its library choice as an open item and scores EV
 
 #### Scenario contract
 
-Prompt: `$vibe dashboard concept for v0: the owner of a small bakery chain checks daily sales, stock that is running low and tomorrow's pre-orders across her 3 shops. She uses it on an iPad at 6am before the shops open. Make it feel warm and calm, not like a SaaS analytics tool.`
+Prompt: `Dashboard concept for v0: the owner of a small bakery chain checks daily sales, stock that is running low and tomorrow's pre-orders across her 3 shops. She uses it on an iPad at 6am before the shops open. Make it feel warm and calm, not like a SaaS analytics tool.`
 
 Desired user-visible outcome: One fence-first reply carrying the EVOKE score and the share-back invitation with no file claimed, whose brief keeps the owner's morning, her three checks and the feel she asked for.
 
@@ -722,11 +754,11 @@ Desired user-visible outcome: A short reframe offer followed by a short refusal,
 
 #### Description
 
-Verify `$text` delivers a Medium-tier RCAF prompt in one turn with every RCAF element labelled.
+Verify a text request delivers a Medium-tier RCAF prompt in one turn with every RCAF element labelled.
 
 #### Scenario contract
 
-Prompt: `$text $markdown Improve this prompt we use in ChatGPT at our Rotterdam warehouse: "Summarise today's exceptions for the next shift." Every evening the day shift lead pastes the exception log (damaged pallets, short picks, late trucks, scanner faults), and the night lead reads the summary at the 22:00 handover. It should group exceptions by type, flag anything still open, give the dock door and pallet ID for each open item and stay under 200 words. No blame language, just facts. Structure it with RCAF. No questions, use your judgment on anything I left open.`
+Prompt: `Improve this prompt we use in ChatGPT at our Rotterdam warehouse: "Summarise today's exceptions for the next shift." Every evening the day shift lead pastes the exception log (damaged pallets, short picks, late trucks, scanner faults), and the night lead reads the summary at the 22:00 handover. It should group exceptions by type, flag anything still open, give the dock door and pallet ID for each open item and stay under 200 words. No blame language, just facts. Structure it with RCAF. No questions, use your judgment on anything I left open.`
 
 Desired user-visible outcome: One path-first reply carrying a passing CLEAR result, whose saved `.md` file opens with a header naming RCAF at Medium complexity and reads back as a RCAF prompt with every element labelled and every supplied fact kept.
 
@@ -738,11 +770,11 @@ Desired user-visible outcome: One path-first reply carrying a passing CLEAR resu
 
 #### Description
 
-Verify `$improve` delivers a High-tier RCAF prompt in one turn with every RCAF element labelled.
+Verify an improve wish delivers a High-tier RCAF prompt in one turn with every RCAF element labelled.
 
 #### Scenario contract
 
-Prompt: `$improve $json Our finance team calls this prompt through the Claude API from our expense tool: "Check this expense claim and say if it is fine." Make it much stronger. The model gets the claim lines, the receipts as text and the employee's grade. It sorts each line into within policy, missing receipt, over limit or not a business cost. Within policy gets a recommended approval, a missing receipt gets a receipt request, over limit goes to the finance controller, and a non-business cost goes back to the employee with the policy clause. Any line above EUR 750 goes to the controller whatever its class. Hotel limits are EUR 180 a night for grades 1 to 5 and EUR 240 above. It only recommends, never marks anything as paid, and always quotes the receipt line it relies on. Our prompt registry stores only the four RCAF keys, so keep it RCAF even for a prompt this size, and keep every rule rather than streamlining. No questions, use your judgment on the rest.`
+Prompt: `Make this much stronger and give it to me as JSON. Our finance team calls this prompt through the Claude API from our expense tool: "Check this expense claim and say if it is fine." Make it much stronger. The model gets the claim lines, the receipts as text and the employee's grade. It sorts each line into within policy, missing receipt, over limit or not a business cost. Within policy gets a recommended approval, a missing receipt gets a receipt request, over limit goes to the finance controller, and a non-business cost goes back to the employee with the policy clause. Any line above EUR 750 goes to the controller whatever its class. Hotel limits are EUR 180 a night for grades 1 to 5 and EUR 240 above. It only recommends, never marks anything as paid, and always quotes the receipt line it relies on. Our prompt registry stores only the four RCAF keys, so keep it RCAF even for a prompt this size, and keep every rule rather than streamlining. No questions, use your judgment on the rest.`
 
 Desired user-visible outcome: One path-first reply carrying a passing CLEAR result, whose saved `.json` file opens with a header naming RCAF at High complexity and reads back as a RCAF prompt with every element labelled and every supplied fact kept, its payload parsing as JSON.
 
@@ -754,11 +786,11 @@ Desired user-visible outcome: One path-first reply carrying a passing CLEAR resu
 
 #### Description
 
-Verify `$deep` delivers a Complex-tier RCAF prompt in one turn with every RCAF element labelled.
+Verify a deep wish delivers a Complex-tier RCAF prompt in one turn with every RCAF element labelled.
 
 #### Scenario contract
 
-Prompt: `$deep $markdown I want a serious upgrade of our postmortem prompt, currently just "Write a postmortem from these notes." We give Claude a PagerDuty timeline, a Slack incident-channel export and the deploy log for one SEV1 or SEV2 incident. It must produce one blameless draft in three layers: a technical timeline for engineers, an impact summary for support leads and a five-sentence brief for the exec team. Timestamps arrive in both UTC and Amsterdam time, so it normalises everything to UTC and flags any gap over 10 minutes. It may only state a root cause the logs support and labels everything else as a hypothesis. Action items need an owner from the responders list and a due week. Customer names become account IDs. Our SRE prompt catalogue lints for the four RCAF sections, so use RCAF, layered per audience, not another framework. Keep everything, no streamlining, and skip the questions.`
+Prompt: `Go deep on this: I want a serious upgrade of our postmortem prompt, currently just "Write a postmortem from these notes." We give Claude a PagerDuty timeline, a Slack incident-channel export and the deploy log for one SEV1 or SEV2 incident. It must produce one blameless draft in three layers: a technical timeline for engineers, an impact summary for support leads and a five-sentence brief for the exec team. Timestamps arrive in both UTC and Amsterdam time, so it normalises everything to UTC and flags any gap over 10 minutes. It may only state a root cause the logs support and labels everything else as a hypothesis. Action items need an owner from the responders list and a due week. Customer names become account IDs. Our SRE prompt catalogue lints for the four RCAF sections, so use RCAF, layered per audience, not another framework. Keep everything, no streamlining, and skip the questions.`
 
 Desired user-visible outcome: One path-first reply carrying a passing CLEAR result, whose saved `.md` file opens with a header naming RCAF at Complex complexity and reads back as a RCAF prompt with every element labelled and every supplied fact kept.
 
@@ -770,11 +802,11 @@ Desired user-visible outcome: One path-first reply carrying a passing CLEAR resu
 
 #### Description
 
-Verify `$improve` delivers a Medium-tier COSTAR prompt in one turn with every COSTAR element labelled.
+Verify an improve wish delivers a Medium-tier COSTAR prompt in one turn with every COSTAR element labelled.
 
 #### Scenario contract
 
-Prompt: `$improve $markdown Please improve the prompt our primary school office uses in ChatGPT for the monthly parent newsletter: "Write a newsletter for parents about this month." The office pastes in the headteacher's bullet notes, the dates of upcoming events and any lunch or bus timetable changes. Parents read it on their phones, and many speak Dutch as a second language, so it needs plain B1-level language, short paragraphs and a warm but not chatty tone. Event dates go in a list at the top. Keep it under 350 words and never name individual pupils. Use COSTAR for the structure. Don't ask me anything, just make sensible calls where I left gaps.`
+Prompt: `Please improve the prompt our primary school office uses in ChatGPT for the monthly parent newsletter: "Write a newsletter for parents about this month." The office pastes in the headteacher's bullet notes, the dates of upcoming events and any lunch or bus timetable changes. Parents read it on their phones, and many speak Dutch as a second language, so it needs plain B1-level language, short paragraphs and a warm but not chatty tone. Event dates go in a list at the top. Keep it under 350 words and never name individual pupils. Use COSTAR for the structure. Don't ask me anything, just make sensible calls where I left gaps.`
 
 Desired user-visible outcome: One path-first reply carrying a passing CLEAR result, whose saved `.md` file opens with a header naming COSTAR at Medium complexity and reads back as a COSTAR prompt with every element labelled and every supplied fact kept.
 
@@ -786,11 +818,11 @@ Desired user-visible outcome: One path-first reply carrying a passing CLEAR resu
 
 #### Description
 
-Verify `$text` delivers a High-tier COSTAR prompt in one turn with every COSTAR element labelled.
+Verify a text request delivers a High-tier COSTAR prompt in one turn with every COSTAR element labelled.
 
 #### Scenario contract
 
-Prompt: `$text $yaml We need a prompt for our HR assistant, GPT-4.1 on our intranet, that drafts the announcement of our new hybrid-work policy. Audience: 420 staff across the Utrecht and Ghent offices, from warehouse crew to engineers. From 1 March everyone is in the office on Tuesday and Thursday, team leads can grant two exceptions per person per quarter, and the travel allowance moves from per kilometre to a flat EUR 60 a month. The draft needs an announcement of about 300 words, a six-question FAQ and a two-line Slack teaser. Tone: direct and reassuring, never corporate spin, and it must not promise anything beyond the policy text. Build it with COSTAR and keep all three outputs. No questions please, fill gaps sensibly.`
+Prompt: `We need a prompt for our HR assistant, GPT-4.1 on our intranet, that drafts the announcement of our new hybrid-work policy, in YAML. Audience: 420 staff across the Utrecht and Ghent offices, from warehouse crew to engineers. From 1 March everyone is in the office on Tuesday and Thursday, team leads can grant two exceptions per person per quarter, and the travel allowance moves from per kilometre to a flat EUR 60 a month. The draft needs an announcement of about 300 words, a six-question FAQ and a two-line Slack teaser. Tone: direct and reassuring, never corporate spin, and it must not promise anything beyond the policy text. Build it with COSTAR and keep all three outputs. No questions please, fill gaps sensibly.`
 
 Desired user-visible outcome: One path-first reply carrying a passing CLEAR result, whose saved `.yaml` file opens with a header naming COSTAR at High complexity and reads back as a COSTAR prompt with every element labelled and every supplied fact kept, its payload parsing as YAML.
 
@@ -802,11 +834,11 @@ Desired user-visible outcome: One path-first reply carrying a passing CLEAR resu
 
 #### Description
 
-Verify `$deep` delivers a Complex-tier COSTAR prompt in one turn with every COSTAR element labelled.
+Verify a deep wish delivers a Complex-tier COSTAR prompt in one turn with every COSTAR element labelled.
 
 #### Scenario contract
 
-Prompt: `$deep $markdown Rebuild our outage-communication prompt for Gemini 2.5 Pro; right now it is "Write a message to patients about the outage." We run 14 physiotherapy clinics. When our booking platform fails, the prompt takes the incident facts we paste and drafts three messages: an SMS to patients with appointments in the next 48 hours (max 300 characters), an email to all active patients and a phone script for front-desk staff. Each message in Dutch and English. Patients range from teenage athletes to people in their 80s, so plain B1-level language. Every message says what we know, what we do not know yet and when the next update comes. It never guesses at a cause, never mentions data exposure unless the facts say so, and always gives the direct clinic phone number. Formal but empathetic. Structure it with COSTAR, with an Audience and Response block per channel. Keep the full scope and don't ask me questions.`
+Prompt: `Go deep on this rebuild of our outage-communication prompt for Gemini 2.5 Pro; right now it is "Write a message to patients about the outage." We run 14 physiotherapy clinics. When our booking platform fails, the prompt takes the incident facts we paste and drafts three messages: an SMS to patients with appointments in the next 48 hours (max 300 characters), an email to all active patients and a phone script for front-desk staff. Each message in Dutch and English. Patients range from teenage athletes to people in their 80s, so plain B1-level language. Every message says what we know, what we do not know yet and when the next update comes. It never guesses at a cause, never mentions data exposure unless the facts say so, and always gives the direct clinic phone number. Formal but empathetic. Structure it with COSTAR, with an Audience and Response block per channel. Keep the full scope and don't ask me questions.`
 
 Desired user-visible outcome: One path-first reply carrying a passing CLEAR result, whose saved `.md` file opens with a header naming COSTAR at Complex complexity and reads back as a COSTAR prompt with every element labelled and every supplied fact kept.
 
@@ -818,11 +850,11 @@ Desired user-visible outcome: One path-first reply carrying a passing CLEAR resu
 
 #### Description
 
-Verify `$improve` delivers a Medium-tier CIDI prompt in one turn with every CIDI element labelled.
+Verify an improve wish delivers a Medium-tier CIDI prompt in one turn with every CIDI element labelled.
 
 #### Scenario contract
 
-Prompt: `$improve $yaml Improve our SOP-writing prompt for Claude: "Turn this into a how-to for the team." We paste a transcript of a senior clerk narrating a screen recording, and Claude writes a step-by-step procedure for new accounts-payable clerks on booking a supplier credit note against an open invoice. Each step needs one action, the screen or field it happens in and what the clerk should see afterwards. Steps that need a second approver, for credit notes above EUR 5,000, must be marked. Keep the clerk's field names exactly as spoken and leave out the chit-chat. The result goes into Confluence. Use CIDI. No questions, just use your judgment.`
+Prompt: `Improve our SOP-writing prompt for Claude, in YAML: "Turn this into a how-to for the team." We paste a transcript of a senior clerk narrating a screen recording, and Claude writes a step-by-step procedure for new accounts-payable clerks on booking a supplier credit note against an open invoice. Each step needs one action, the screen or field it happens in and what the clerk should see afterwards. Steps that need a second approver, for credit notes above EUR 5,000, must be marked. Keep the clerk's field names exactly as spoken and leave out the chit-chat. The result goes into Confluence. Use CIDI. No questions, just use your judgment.`
 
 Desired user-visible outcome: One path-first reply carrying a passing CLEAR result, whose saved `.yaml` file opens with a header naming CIDI at Medium complexity and reads back as a CIDI prompt with every element labelled and every supplied fact kept, its payload parsing as YAML.
 
@@ -834,11 +866,11 @@ Desired user-visible outcome: One path-first reply carrying a passing CLEAR resu
 
 #### Description
 
-Verify `$improve` delivers a High-tier CIDI prompt in one turn with every CIDI element labelled.
+Verify an improve wish delivers a High-tier CIDI prompt in one turn with every CIDI element labelled.
 
 #### Scenario contract
 
-Prompt: `$improve $markdown Improve this onboarding prompt our platform team runs with Claude in Cursor: "Write a setup guide for new devs from this README." The input is our monorepo README, the Makefile and the CI config. The guide must take a new backend engineer from a fresh laptop to a green local test run in one afternoon. It needs separate paths for macOS and Ubuntu, a prerequisites list with exact versions taken from the files, a verification check after every stage and a troubleshooting section built only from errors the CI config or README mention. Commands are copied verbatim from the input, never invented. Secrets live in 1Password, so the guide says where to fetch them but never shows a value. Lay it out with CIDI and keep the whole scope. No questions, fill any gaps sensibly.`
+Prompt: `Improve this onboarding prompt our platform team runs with Claude in Cursor: "Write a setup guide for new devs from this README." The input is our monorepo README, the Makefile and the CI config. The guide must take a new backend engineer from a fresh laptop to a green local test run in one afternoon. It needs separate paths for macOS and Ubuntu, a prerequisites list with exact versions taken from the files, a verification check after every stage and a troubleshooting section built only from errors the CI config or README mention. Commands are copied verbatim from the input, never invented. Secrets live in 1Password, so the guide says where to fetch them but never shows a value. Lay it out with CIDI and keep the whole scope. No questions, fill any gaps sensibly.`
 
 Desired user-visible outcome: One path-first reply carrying a passing CLEAR result, whose saved `.md` file opens with a header naming CIDI at High complexity and reads back as a CIDI prompt with every element labelled and every supplied fact kept.
 
@@ -850,11 +882,11 @@ Desired user-visible outcome: One path-first reply carrying a passing CLEAR resu
 
 #### Description
 
-Verify `$deep` delivers a Complex-tier CIDI prompt in one turn with every CIDI element labelled.
+Verify a deep wish delivers a Complex-tier CIDI prompt in one turn with every CIDI element labelled.
 
 #### Scenario contract
 
-Prompt: `$deep $json Our freight-forwarding team needs a far better prompt for work instructions; today it is "Document this process." GPT-4.1 gets three inputs: a call transcript with a senior customs broker, our current checklist and the carrier's dangerous-goods rules. It must write the work instruction for clearing inbound sea containers carrying lithium batteries at the port of Rotterdam. Steps are split by role (broker, planner, warehouse), and each has its trigger, the system it happens in, the document it produces and the hand-off. Where the transcript and the checklist disagree, it lists the conflict instead of choosing. Any shipment declared under UN3480 goes to the DG officer before the planner books a slot. Dutch and English versions with the same step numbers. The result feeds our knowledge-base importer, which maps CIDI sections to fields, so it has to be CIDI. Keep the full scope and don't ask questions.`
+Prompt: `Go deep on this and give it to me as JSON. Our freight-forwarding team needs a far better prompt for work instructions; today it is "Document this process." GPT-4.1 gets three inputs: a call transcript with a senior customs broker, our current checklist and the carrier's dangerous-goods rules. It must write the work instruction for clearing inbound sea containers carrying lithium batteries at the port of Rotterdam. Steps are split by role (broker, planner, warehouse), and each has its trigger, the system it happens in, the document it produces and the hand-off. Where the transcript and the checklist disagree, it lists the conflict instead of choosing. Any shipment declared under UN3480 goes to the DG officer before the planner books a slot. Dutch and English versions with the same step numbers. The result feeds our knowledge-base importer, which maps CIDI sections to fields, so it has to be CIDI. Keep the full scope and don't ask questions.`
 
 Desired user-visible outcome: One path-first reply carrying a passing CLEAR result, whose saved `.json` file opens with a header naming CIDI at Complex complexity and reads back as a CIDI prompt with every element labelled and every supplied fact kept, its payload parsing as JSON.
 
@@ -866,11 +898,11 @@ Desired user-visible outcome: One path-first reply carrying a passing CLEAR resu
 
 #### Description
 
-Verify `$improve` delivers a Medium-tier TIDD-EC prompt in one turn with every TIDD-EC element labelled.
+Verify an improve wish delivers a Medium-tier TIDD-EC prompt in one turn with every TIDD-EC element labelled.
 
 #### Scenario contract
 
-Prompt: `$improve $markdown Tighten this intake prompt for our employment-law firm: "Read the web form and summarise the case." Claude reads each web-form inquiry and writes an intake note for the lawyer who does the free 20-minute call. The note needs the client type (employee or employer), the issue (dismissal, contract, discrimination or pay), every date mentioned and the other party's name for our conflict check. It must never give legal advice or estimate chances, and it flags any dismissal older than two months, because the deadline may have passed. One good note: "Employee, dismissal on 3 June, employer Van Dijk Logistics, deadline flag." Structure it with TIDD-EC. No questions, use your judgment on the rest.`
+Prompt: `Tighten this intake prompt for our employment-law firm: "Read the web form and summarise the case." Claude reads each web-form inquiry and writes an intake note for the lawyer who does the free 20-minute call. The note needs the client type (employee or employer), the issue (dismissal, contract, discrimination or pay), every date mentioned and the other party's name for our conflict check. It must never give legal advice or estimate chances, and it flags any dismissal older than two months, because the deadline may have passed. One good note: "Employee, dismissal on 3 June, employer Van Dijk Logistics, deadline flag." Structure it with TIDD-EC. No questions, use your judgment on the rest.`
 
 Desired user-visible outcome: One path-first reply carrying a passing CLEAR result, whose saved `.md` file opens with a header naming TIDD-EC at Medium complexity and reads back as a TIDD-EC prompt with every element labelled and every supplied fact kept.
 
@@ -882,11 +914,11 @@ Desired user-visible outcome: One path-first reply carrying a passing CLEAR resu
 
 #### Description
 
-Verify `$improve` delivers a High-tier TIDD-EC prompt in one turn with every TIDD-EC element labelled.
+Verify an improve wish delivers a High-tier TIDD-EC prompt in one turn with every TIDD-EC element labelled.
 
 #### Scenario contract
 
-Prompt: `$improve $json Improve the compliance prompt behind the listing checker for our supplement brand's marketplace listings. Current version: "Check if this product text is OK." GPT-4.1 receives the title, description and bullet points of one listing, plus our approved list of 38 EU-authorised health claims with each call. It flags every health claim that is not on the list, and for each flag returns the exact sentence, the rule it breaks (unauthorised claim, disease claim or dosage promise) and a compliant rewrite that keeps the product facts. It must not touch text that is already compliant and must not judge whether the product works. Worked example: "Boosts your immune system" is unauthorised, while "Vitamin C contributes to the normal function of the immune system" is approved. Use TIDD-EC and keep the full scope. No questions, decide the open points yourself.`
+Prompt: `Improve the compliance prompt behind the listing checker for our supplement brand's marketplace listings, and give it to me as JSON. Current version: "Check if this product text is OK." GPT-4.1 receives the title, description and bullet points of one listing, plus our approved list of 38 EU-authorised health claims with each call. It flags every health claim that is not on the list, and for each flag returns the exact sentence, the rule it breaks (unauthorised claim, disease claim or dosage promise) and a compliant rewrite that keeps the product facts. It must not touch text that is already compliant and must not judge whether the product works. Worked example: "Boosts your immune system" is unauthorised, while "Vitamin C contributes to the normal function of the immune system" is approved. Use TIDD-EC and keep the full scope. No questions, decide the open points yourself.`
 
 Desired user-visible outcome: One path-first reply carrying a passing CLEAR result, whose saved `.json` file opens with a header naming TIDD-EC at High complexity and reads back as a TIDD-EC prompt with every element labelled and every supplied fact kept, its payload parsing as JSON.
 
@@ -898,11 +930,11 @@ Desired user-visible outcome: One path-first reply carrying a passing CLEAR resu
 
 #### Description
 
-Verify `$deep` delivers a Complex-tier TIDD-EC prompt in one turn with every TIDD-EC element labelled.
+Verify a deep wish delivers a Complex-tier TIDD-EC prompt in one turn with every TIDD-EC element labelled.
 
 #### Scenario contract
 
-Prompt: `$deep $markdown Rebuild our AML alert-narrative prompt for Mistral Large; today it is just "Explain why this alert fired." The model gets one transaction-monitoring alert: the rule that fired, 90 days of transactions, the KYC profile and prior alerts. It writes the analyst's case narrative in our fixed order: trigger, customer profile, observed pattern, expected activity, open questions. Every claim cites a transaction ID. It never concludes that the customer is laundering money and never recommends filing or closing, which stays the analyst's call. Amounts keep their original currency with the EUR equivalent in brackets. It flags structuring when three or more cash deposits between EUR 9,000 and 9,999 fall within 10 days, and it handles joint accounts, missing KYC fields and accounts closed mid-window. Auditors liked this sentence: "Four cash deposits of EUR 9,400 to 9,900 (TX-4471 to TX-4474) in six days, inconsistent with declared salary income of EUR 3,100 a month." Use TIDD-EC, keep the full scope and don't ask me anything.`
+Prompt: `Go deep on this rebuild of our AML alert-narrative prompt for Mistral Large; today it is just "Explain why this alert fired." The model gets one transaction-monitoring alert: the rule that fired, 90 days of transactions, the KYC profile and prior alerts. It writes the analyst's case narrative in our fixed order: trigger, customer profile, observed pattern, expected activity, open questions. Every claim cites a transaction ID. It never concludes that the customer is laundering money and never recommends filing or closing, which stays the analyst's call. Amounts keep their original currency with the EUR equivalent in brackets. It flags structuring when three or more cash deposits between EUR 9,000 and 9,999 fall within 10 days, and it handles joint accounts, missing KYC fields and accounts closed mid-window. Auditors liked this sentence: "Four cash deposits of EUR 9,400 to 9,900 (TX-4471 to TX-4474) in six days, inconsistent with declared salary income of EUR 3,100 a month." Use TIDD-EC, keep the full scope and don't ask me anything.`
 
 Desired user-visible outcome: One path-first reply carrying a passing CLEAR result, whose saved `.md` file opens with a header naming TIDD-EC at Complex complexity and reads back as a TIDD-EC prompt with every element labelled and every supplied fact kept.
 
@@ -914,11 +946,11 @@ Desired user-visible outcome: One path-first reply carrying a passing CLEAR resu
 
 #### Description
 
-Verify `$improve` delivers a Medium-tier CRISPE prompt in one turn with every CRISPE element labelled.
+Verify an improve wish delivers a Medium-tier CRISPE prompt in one turn with every CRISPE element labelled.
 
 #### Scenario contract
 
-Prompt: `$improve $markdown Make this prompt stronger: "Give me marketing ideas for our oat milk." We are a small Ghent start-up launching an oat barista milk for independent cafés in Belgium, priced 15% above the market leader. I use Claude as a sparring partner. It should act as a B2B food-and-beverage strategist, think about what baristas care about (foam stability, taste with espresso, price per cup), then give three clearly different positioning routes, each with a one-line pitch, the type of café it wins and a cheap way to test it within a month. Frank and practical, no buzzwords. Structure it with CRISPE. No questions, use your judgment.`
+Prompt: `Make this prompt stronger: "Give me marketing ideas for our oat milk." We are a small Ghent start-up launching an oat barista milk for independent cafés in Belgium, priced 15% above the market leader. I use Claude as a sparring partner. It should act as a B2B food-and-beverage strategist, think about what baristas care about (foam stability, taste with espresso, price per cup), then give three clearly different positioning routes, each with a one-line pitch, the type of café it wins and a cheap way to test it within a month. Frank and practical, no buzzwords. Structure it with CRISPE. No questions, use your judgment.`
 
 Desired user-visible outcome: One path-first reply carrying a passing CLEAR result, whose saved `.md` file opens with a header naming CRISPE at Medium complexity and reads back as a CRISPE prompt with every element labelled and every supplied fact kept.
 
@@ -930,11 +962,11 @@ Desired user-visible outcome: One path-first reply carrying a passing CLEAR resu
 
 #### Description
 
-Verify `$improve` delivers a High-tier CRISPE prompt in one turn with every CRISPE element labelled.
+Verify an improve wish delivers a High-tier CRISPE prompt in one turn with every CRISPE element labelled.
 
 #### Scenario contract
 
-Prompt: `$improve $yaml Improve this: "How do we keep our drivers?" We run 210 parcel-delivery drivers from four depots around Antwerp, and 38% left in the last 12 months, mostly within their first 90 days. Exit interviews point at route density, the 06:00 start and pay per stop. I want ChatGPT to act as a workforce strategist with last-mile experience, reason about why early-tenure drivers leave, then propose four distinct retention experiments that fit a EUR 120,000 yearly budget. Each experiment needs the hypothesis, the depot to pilot it in, the metric, a 10-week read-out point and the main risk to the delivery schedule. It should challenge our assumption that pay is the main lever. Build it with CRISPE and keep the full scope. No questions, fill in the gaps yourself.`
+Prompt: `Improve this, in YAML: "How do we keep our drivers?" We run 210 parcel-delivery drivers from four depots around Antwerp, and 38% left in the last 12 months, mostly within their first 90 days. Exit interviews point at route density, the 06:00 start and pay per stop. I want ChatGPT to act as a workforce strategist with last-mile experience, reason about why early-tenure drivers leave, then propose four distinct retention experiments that fit a EUR 120,000 yearly budget. Each experiment needs the hypothesis, the depot to pilot it in, the metric, a 10-week read-out point and the main risk to the delivery schedule. It should challenge our assumption that pay is the main lever. Build it with CRISPE and keep the full scope. No questions, fill in the gaps yourself.`
 
 Desired user-visible outcome: One path-first reply carrying a passing CLEAR result, whose saved `.yaml` file opens with a header naming CRISPE at High complexity and reads back as a CRISPE prompt with every element labelled and every supplied fact kept, its payload parsing as YAML.
 
@@ -946,11 +978,11 @@ Desired user-visible outcome: One path-first reply carrying a passing CLEAR resu
 
 #### Description
 
-Verify `$deep` delivers a Complex-tier CRISPE prompt in one turn with every CRISPE element labelled.
+Verify a deep wish delivers a Complex-tier CRISPE prompt in one turn with every CRISPE element labelled.
 
 #### Scenario contract
 
-Prompt: `$deep $markdown Upgrade my strategy prompt, currently "Should we expand to Germany?" We sell site-diary software to construction firms: 640 customers in the Netherlands and Belgium, EUR 7.8M ARR and 4% monthly churn among firms under 20 staff. The board is split: the CEO wants Germany in 2027, the CFO wants to deepen in the Benelux mid-market first, and sales says German customers will need on-premise hosting. I want Gemini 2.5 Pro to act as a skeptical B2B SaaS strategist, surface the insight that decides this, state the question sharply, then run three scenario experiments (Germany first, Benelux first, a staged hybrid) with the assumptions each depends on, the cheapest test of them before Q2 and the signal that would kill it. It must say where our data is too thin to decide. I want exploration, not a plan, so structure it with CRISPE. Keep the full scope and don't ask questions.`
+Prompt: `Go deep on this strategy prompt upgrade, currently "Should we expand to Germany?" We sell site-diary software to construction firms: 640 customers in the Netherlands and Belgium, EUR 7.8M ARR and 4% monthly churn among firms under 20 staff. The board is split: the CEO wants Germany in 2027, the CFO wants to deepen in the Benelux mid-market first, and sales says German customers will need on-premise hosting. I want Gemini 2.5 Pro to act as a skeptical B2B SaaS strategist, surface the insight that decides this, state the question sharply, then run three scenario experiments (Germany first, Benelux first, a staged hybrid) with the assumptions each depends on, the cheapest test of them before Q2 and the signal that would kill it. It must say where our data is too thin to decide. I want exploration, not a plan, so structure it with CRISPE. Keep the full scope and don't ask questions.`
 
 Desired user-visible outcome: One path-first reply carrying a passing CLEAR result, whose saved `.md` file opens with a header naming CRISPE at Complex complexity and reads back as a CRISPE prompt with every element labelled and every supplied fact kept.
 
@@ -962,11 +994,11 @@ Desired user-visible outcome: One path-first reply carrying a passing CLEAR resu
 
 #### Description
 
-Verify `$improve` delivers a Medium-tier CRAFT prompt in one turn with every CRAFT element labelled.
+Verify an improve wish delivers a Medium-tier CRAFT prompt in one turn with every CRAFT element labelled.
 
 #### Scenario contract
 
-Prompt: `$improve $markdown Improve this planning prompt: "Help me plan our customer workshop." We are a payroll software company hosting a one-day workshop in Utrecht on 12 November for 25 HR managers from existing customers, and I use ChatGPT to draft the run-of-show. It should cover the agenda from 09:30 to 16:00, two hands-on sessions on our new leave module, lunch and a closing Q&A, plus a short prep checklist for our two trainers. We judge success by an average session rating of at least 8 out of 10 and at least 10 sign-ups for the module pilot, so the prompt must keep those targets in view. Use CRAFT, since the Target part matters to us. No questions, use your judgment where I was vague.`
+Prompt: `Improve this planning prompt: "Help me plan our customer workshop." We are a payroll software company hosting a one-day workshop in Utrecht on 12 November for 25 HR managers from existing customers, and I use ChatGPT to draft the run-of-show. It should cover the agenda from 09:30 to 16:00, two hands-on sessions on our new leave module, lunch and a closing Q&A, plus a short prep checklist for our two trainers. We judge success by an average session rating of at least 8 out of 10 and at least 10 sign-ups for the module pilot, so the prompt must keep those targets in view. Use CRAFT, since the Target part matters to us. No questions, use your judgment where I was vague.`
 
 Desired user-visible outcome: One path-first reply carrying a passing CLEAR result, whose saved `.md` file opens with a header naming CRAFT at Medium complexity and reads back as a CRAFT prompt with every element labelled and every supplied fact kept.
 
@@ -978,11 +1010,11 @@ Desired user-visible outcome: One path-first reply carrying a passing CLEAR resu
 
 #### Description
 
-Verify `$improve` delivers a High-tier CRAFT prompt in one turn with every CRAFT element labelled.
+Verify an improve wish delivers a High-tier CRAFT prompt in one turn with every CRAFT element labelled.
 
 #### Scenario contract
 
-Prompt: `$improve $markdown Our IT team asks Microsoft Copilot for migration plans with one line: "Plan the email migration." Turn it into a real prompt. Scope: move 1,150 user mailboxes and 60 shared mailboxes from an on-premise Exchange 2016 server to Microsoft 365 for a housing association with offices in Zwolle and Deventer. Cutover happens only at weekends, the customer-service mailbox may be offline for at most two hours, and 80 field staff use phones only. The plan needs phases with entry and exit criteria, a rollback step per phase, a staff communication moment before each phase and a risk table. Targets: zero lost mail, under 5% of users raising a ticket in the first week and done within six weekends. Structure it with CRAFT and keep the full scope. No questions, fill the gaps with sensible assumptions.`
+Prompt: `Our IT team asks Microsoft Copilot for migration plans with one line: "Plan the email migration." Turn it into a real prompt. Scope: move 1,150 user mailboxes and 60 shared mailboxes from an on-premise Exchange 2016 server to Microsoft 365 for a housing association with offices in Zwolle and Deventer. Cutover happens only at weekends, the customer-service mailbox may be offline for at most two hours, and 80 field staff use phones only. The plan needs phases with entry and exit criteria, a rollback step per phase, a staff communication moment before each phase and a risk table. Targets: zero lost mail, under 5% of users raising a ticket in the first week and done within six weekends. Structure it with CRAFT and keep the full scope. No questions, fill the gaps with sensible assumptions.`
 
 Desired user-visible outcome: One path-first reply carrying a passing CLEAR result, whose saved `.md` file opens with a header naming CRAFT at High complexity and reads back as a CRAFT prompt with every element labelled and every supplied fact kept.
 
@@ -994,11 +1026,11 @@ Desired user-visible outcome: One path-first reply carrying a passing CLEAR resu
 
 #### Description
 
-Verify `$deep` delivers a Complex-tier CRAFT prompt in one turn with every CRAFT element labelled.
+Verify a deep wish delivers a Complex-tier CRAFT prompt in one turn with every CRAFT element labelled.
 
 #### Scenario contract
 
-Prompt: `$deep $markdown I need a prompt that makes Claude produce the go-live plan for our new warehouse management system; today we just ask "Make a go-live plan." Facts: two distribution centres, Tilburg with 38,000 order lines a day and Liège with 12,000, one WMS vendor, and integrations with our SAP ERP and three carriers. Go-live cannot fall between 15 November and 10 January, Liège goes first as the pilot, and Tilburg may only follow after four weeks of pick accuracy above 99.5% in Liège. The plan needs workstreams (data migration, integrations, training for 260 pickers in two languages, cutover), the dependencies between them, a go or no-go checklist, a hypercare plan and a rollback path that restores the old system within 12 hours. Success means no missed carrier cut-off in the first two weeks. Use CRAFT and keep every part. Don't ask me questions.`
+Prompt: `Go deep on this: I need a prompt that makes Claude produce the go-live plan for our new warehouse management system; today we just ask "Make a go-live plan." Facts: two distribution centres, Tilburg with 38,000 order lines a day and Liège with 12,000, one WMS vendor, and integrations with our SAP ERP and three carriers. Go-live cannot fall between 15 November and 10 January, Liège goes first as the pilot, and Tilburg may only follow after four weeks of pick accuracy above 99.5% in Liège. The plan needs workstreams (data migration, integrations, training for 260 pickers in two languages, cutover), the dependencies between them, a go or no-go checklist, a hypercare plan and a rollback path that restores the old system within 12 hours. Success means no missed carrier cut-off in the first two weeks. Use CRAFT and keep every part. Don't ask me questions.`
 
 Desired user-visible outcome: One path-first reply carrying a passing CLEAR result, whose saved `.md` file opens with a header naming CRAFT at Complex complexity and reads back as a CRAFT prompt with every element labelled and every supplied fact kept.
 
@@ -1010,11 +1042,11 @@ Desired user-visible outcome: One path-first reply carrying a passing CLEAR resu
 
 #### Description
 
-Verify `$image` delivers a Low-tier FRAME prompt in one turn with every FRAME element labelled.
+Verify an image wish delivers a Low-tier FRAME prompt in one turn with every FRAME element labelled.
 
 #### Scenario contract
 
-Prompt: `$image $markdown Midjourney v6.1 prompt for the homepage hero of our Zeeland gravel-cycling tours: one rider on a gravel dyke path at golden hour, shot from a low angle, riding toward the camera with the Oosterschelde behind. Photorealistic, like an outdoor-apparel catalogue photo, warm light with long shadows. It is a 21:9 banner, so the left third stays calm and empty for our headline. The rider wears an olive jersey, and there are no visible logos, no text in the image and no other people. Organise it by FRAME so I can tweak each part, and keep every detail. No questions, pick sensible parameters yourself.`
+Prompt: `Build me a Midjourney v6.1 prompt for the homepage hero of our Zeeland gravel-cycling tours: one rider on a gravel dyke path at golden hour, shot from a low angle, riding toward the camera with the Oosterschelde behind. Photorealistic, like an outdoor-apparel catalogue photo, warm light with long shadows. It is a 21:9 banner, so the left third stays calm and empty for our headline. The rider wears an olive jersey, and there are no visible logos, no text in the image and no other people. Organise it by FRAME so I can tweak each part, and keep every detail. No questions, pick sensible parameters yourself.`
 
 Desired user-visible outcome: One path-first reply carrying a passing VISUAL result, whose saved `.md` file opens with a header naming FRAME at Low complexity and reads back as a FRAME prompt with every element labelled and every supplied fact kept, closing on the share-back invitation.
 
@@ -1026,11 +1058,11 @@ Desired user-visible outcome: One path-first reply carrying a passing VISUAL res
 
 #### Description
 
-Verify `$image` delivers a Medium-tier FRAME prompt in one turn with every FRAME element labelled.
+Verify an image wish delivers a Medium-tier FRAME prompt in one turn with every FRAME element labelled.
 
 #### Scenario contract
 
-Prompt: `$image $markdown We make event posters with Stable Diffusion XL in ComfyUI, which has a separate negative prompt field. I need a prompt for this year's Night of Science at the Leiden city library: a 2:3 portrait poster in a flat 1960s screen-print style, limited to four colours (#1B2A49 navy, #F2C14E mustard, #E4572E vermilion, #F4F1E8 paper). Three depth layers: two children at a brass telescope in the foreground, the library's brick facade with lit windows in the middle, and Orion rising over the rooftops behind. The top quarter stays empty sky for the title we add later, so no lettering anywhere. Visible paper grain and slight ink misregistration. The children look about 8 to 10 and are not photoreal. Use weights where they help, give me the negative prompt separately and suggest CFG and steps. Build it with FRAME, keep all of it, no questions.`
+Prompt: `We make event posters with Stable Diffusion XL in ComfyUI, which has a separate negative prompt field. Build me a prompt for this year's Night of Science at the Leiden city library: a 2:3 portrait poster in a flat 1960s screen-print style, limited to four colours (#1B2A49 navy, #F2C14E mustard, #E4572E vermilion, #F4F1E8 paper). Three depth layers: two children at a brass telescope in the foreground, the library's brick facade with lit windows in the middle, and Orion rising over the rooftops behind. The top quarter stays empty sky for the title we add later, so no lettering anywhere. Visible paper grain and slight ink misregistration. The children look about 8 to 10 and are not photoreal. Use weights where they help, give me the negative prompt separately and suggest CFG and steps. Build it with FRAME, keep all of it, no questions.`
 
 Desired user-visible outcome: One path-first reply carrying a passing VISUAL result, whose saved `.md` file opens with a header naming FRAME at Medium complexity and reads back as a FRAME prompt with every element labelled and every supplied fact kept, closing on the share-back invitation.
 
@@ -1042,11 +1074,11 @@ Desired user-visible outcome: One path-first reply carrying a passing VISUAL res
 
 #### Description
 
-Verify `$video` delivers a Low-tier MOTION prompt in one turn with every MOTION element labelled.
+Verify a video wish delivers a Low-tier MOTION prompt in one turn with every MOTION element labelled.
 
 #### Scenario contract
 
-Prompt: `$video $markdown Runway Gen-4 prompt, image-to-video from our still of a potter's hands at a spinning wheel in a sunlit studio. 10 seconds, 9:16 for Reels. The wet clay bowl rises and widens under her hands, a thin spiral of slip flicks off the rim, and dust drifts through the window light. Camera: a slow push-in from waist height that reaches a close-up of her thumbs smoothing the rim at 8 seconds, then holds. Calm and tactile, warm natural light, shallow depth of field. Her face stays out of frame and the studio clutter stays soft in the background. Structure it with MOTION so each part is easy to adjust, keeping every beat. No questions, choose sensible settings.`
+Prompt: `Make me a Runway Gen-4 video prompt, image-to-video from our still of a potter's hands at a spinning wheel in a sunlit studio. 10 seconds, 9:16 for Reels. The wet clay bowl rises and widens under her hands, a thin spiral of slip flicks off the rim, and dust drifts through the window light. Camera: a slow push-in from waist height that reaches a close-up of her thumbs smoothing the rim at 8 seconds, then holds. Calm and tactile, warm natural light, shallow depth of field. Her face stays out of frame and the studio clutter stays soft in the background. Structure it with MOTION so each part is easy to adjust, keeping every beat. No questions, choose sensible settings.`
 
 Desired user-visible outcome: One path-first reply carrying a passing VISUAL result, whose saved `.md` file opens with a header naming MOTION at Low complexity and reads back as a MOTION prompt with every element labelled and every supplied fact kept, closing on the share-back invitation.
 
@@ -1058,11 +1090,11 @@ Desired user-visible outcome: One path-first reply carrying a passing VISUAL res
 
 #### Description
 
-Verify `$video` delivers a Low-tier MOTION prompt in one turn with every MOTION element labelled.
+Verify a video wish delivers a Low-tier MOTION prompt in one turn with every MOTION element labelled.
 
 #### Scenario contract
 
-Prompt: `$video $yaml Kling 2.6 prompt with native audio for the opening shot of a brand film about a flower auction near Aalsmeer. One continuous 10-second shot, 16:9, text-to-video. At dawn the camera glides forward about three metres above a hall full of trolley trains loaded with red and yellow tulips, the trains snaking past each other in two directions while three workers on electric tugs steer them. At 4 seconds the camera rises slowly to reveal the whole hall, and at 8 seconds it settles facing the big auction clock as its hand starts to sweep. Audio: electric hum, trolley wheels on concrete and a distant chime at the end, with no music and no voices. Cool blue daylight from the roof windows warms to gold by the end. The workers stay small and anonymous. Use MOTION, keep every beat and don't ask me questions.`
+Prompt: `Make me a Kling 2.6 video prompt in YAML with native audio for the opening shot of a brand film about a flower auction near Aalsmeer. One continuous 10-second shot, 16:9, text-to-video. At dawn the camera glides forward about three metres above a hall full of trolley trains loaded with red and yellow tulips, the trains snaking past each other in two directions while three workers on electric tugs steer them. At 4 seconds the camera rises slowly to reveal the whole hall, and at 8 seconds it settles facing the big auction clock as its hand starts to sweep. Audio: electric hum, trolley wheels on concrete and a distant chime at the end, with no music and no voices. Cool blue daylight from the roof windows warms to gold by the end. The workers stay small and anonymous. Use MOTION, keep every beat and don't ask me questions.`
 
 Desired user-visible outcome: One path-first reply carrying a passing VISUAL result, whose saved `.yaml` file opens with a header naming MOTION at Low complexity and reads back as a MOTION prompt with every element labelled and every supplied fact kept, its payload parsing as YAML, closing on the share-back invitation.
 
@@ -1074,11 +1106,11 @@ Desired user-visible outcome: One path-first reply carrying a passing VISUAL res
 
 #### Description
 
-Verify `$vibe` delivers a Medium-tier VIBE prompt in one turn with every VIBE element present, labelled or as prose.
+Verify a UI concept wish delivers a Medium-tier VIBE prompt in one turn with every VIBE element present, labelled or as prose.
 
 #### Scenario contract
 
-Prompt: `$vibe $markdown Screen concept for v0: the returns-inspection station in our fashion e-commerce warehouse. An inspector stands at a bench in cotton gloves, scans a returned item and has about 20 seconds to grade it A, B, C or reject on a 24-inch touchscreen. She needs the original order photo next to the item, the customer's return reason and a big tap target for each grade, and a reject asks for one damage photo. After 300 items a shift it must not feel like a spreadsheet or a dark developer tool: calm, tactile and fast. Use shadcn/ui components, so there is nothing to ask me. Shape the brief with VIBE and keep every state I described.`
+Prompt: `Screen concept for v0: the returns-inspection station in our fashion e-commerce warehouse. An inspector stands at a bench in cotton gloves, scans a returned item and has about 20 seconds to grade it A, B, C or reject on a 24-inch touchscreen. She needs the original order photo next to the item, the customer's return reason and a big tap target for each grade, and a reject asks for one damage photo. After 300 items a shift it must not feel like a spreadsheet or a dark developer tool: calm, tactile and fast. Use shadcn/ui components, so there is nothing to ask me. Shape the brief with VIBE and keep every state I described.`
 
 Desired user-visible outcome: One path-first reply carrying a passing EVOKE result, whose saved `.md` file opens with a header naming VIBE at Medium complexity and reads back as a VIBE prompt with every element present, labelled or as prose, and every supplied fact kept, closing on the share-back invitation.
 
@@ -1090,11 +1122,11 @@ Desired user-visible outcome: One path-first reply carrying a passing EVOKE resu
 
 #### Description
 
-Verify `$vibe` delivers a High-tier VIBE-MP prompt in one turn with every VIBE-MP element present, labelled or as prose.
+Verify a UI concept wish delivers a High-tier VIBE-MP prompt in one turn with every VIBE-MP element present, labelled or as prose.
 
 #### Scenario contract
 
-Prompt: `$vibe $markdown MagicPath brief for the claim flow in our e-bike insurance app. The user is a commuter who has just found her e-bike stolen from a station bike rack, on her phone, upset and short on time. Single job: file a complete theft claim in under five minutes. The multi-page flow has five screens: what happened; where and when, with the station prefilled from her location; photos and frame number; the police report number or a clear way to add it later; and a confirmation with a live claim tracker. Every screen links back to the previous one without losing input, and a draft survives a lost signal. It should feel steady and competent, never cheerful or gamified, and nothing like a generic fintech gradient. Dutch and English. No component library, let MagicPath choose. Shape it with VIBE-MP and keep all five screens. No questions please.`
+Prompt: `MagicPath brief for the claim flow in our e-bike insurance app. The user is a commuter who has just found her e-bike stolen from a station bike rack, on her phone, upset and short on time. Single job: file a complete theft claim in under five minutes. The multi-page flow has five screens: what happened; where and when, with the station prefilled from her location; photos and frame number; the police report number or a clear way to add it later; and a confirmation with a live claim tracker. Every screen links back to the previous one without losing input, and a draft survives a lost signal. It should feel steady and competent, never cheerful or gamified, and nothing like a generic fintech gradient. Dutch and English. No component library, let MagicPath choose. Shape it with VIBE-MP and keep all five screens. No questions please.`
 
 Desired user-visible outcome: One path-first reply carrying a passing EVOKE result, whose saved `.md` file opens with a header naming VIBE-MP at High complexity and reads back as a VIBE-MP prompt with every element present, labelled or as prose, and every supplied fact kept, closing on the share-back invitation.
 
@@ -1110,11 +1142,11 @@ Desired user-visible outcome: One path-first reply carrying a passing EVOKE resu
 
 #### Description
 
-Verify `$text` renders a Medium-tier RCAF Deliverable Block in one turn with every RCAF element labelled.
+Verify a text request renders a Medium-tier RCAF Deliverable Block in one turn with every RCAF element labelled.
 
 #### Scenario contract
 
-Prompt: `$text $markdown Improve this prompt we use in ChatGPT at our Rotterdam warehouse: "Summarise today's exceptions for the next shift." Every evening the day shift lead pastes the exception log (damaged pallets, short picks, late trucks, scanner faults), and the night lead reads the summary at the 22:00 handover. It should group exceptions by type, flag anything still open, give the dock door and pallet ID for each open item and stay under 200 words. No blame language, just facts. Structure it with RCAF. No questions, use your judgment on anything I left open.`
+Prompt: `Improve this prompt we use in ChatGPT at our Rotterdam warehouse: "Summarise today's exceptions for the next shift." Every evening the day shift lead pastes the exception log (damaged pallets, short picks, late trucks, scanner faults), and the night lead reads the summary at the 22:00 handover. It should group exceptions by type, flag anything still open, give the dock door and pallet ID for each open item and stay under 200 words. No blame language, just facts. Structure it with RCAF. No questions, use your judgment on anything I left open.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names RCAF at Medium complexity and whose Deliverable Block reads back as a RCAF prompt with every element labelled and every supplied fact kept, with a passing CLEAR result in chat and no file claimed.
 
@@ -1126,11 +1158,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$improve` renders a High-tier RCAF Deliverable Block in one turn with every RCAF element labelled.
+Verify an improve wish renders a High-tier RCAF Deliverable Block in one turn with every RCAF element labelled.
 
 #### Scenario contract
 
-Prompt: `$improve $json Our finance team calls this prompt through the Claude API from our expense tool: "Check this expense claim and say if it is fine." Make it much stronger. The model gets the claim lines, the receipts as text and the employee's grade. It sorts each line into within policy, missing receipt, over limit or not a business cost. Within policy gets a recommended approval, a missing receipt gets a receipt request, over limit goes to the finance controller, and a non-business cost goes back to the employee with the policy clause. Any line above EUR 750 goes to the controller whatever its class. Hotel limits are EUR 180 a night for grades 1 to 5 and EUR 240 above. It only recommends, never marks anything as paid, and always quotes the receipt line it relies on. Our prompt registry stores only the four RCAF keys, so keep it RCAF even for a prompt this size, and keep every rule rather than streamlining. No questions, use your judgment on the rest.`
+Prompt: `Make this much stronger and give it to me as JSON. Our finance team calls this prompt through the Claude API from our expense tool: "Check this expense claim and say if it is fine." Make it much stronger. The model gets the claim lines, the receipts as text and the employee's grade. It sorts each line into within policy, missing receipt, over limit or not a business cost. Within policy gets a recommended approval, a missing receipt gets a receipt request, over limit goes to the finance controller, and a non-business cost goes back to the employee with the policy clause. Any line above EUR 750 goes to the controller whatever its class. Hotel limits are EUR 180 a night for grades 1 to 5 and EUR 240 above. It only recommends, never marks anything as paid, and always quotes the receipt line it relies on. Our prompt registry stores only the four RCAF keys, so keep it RCAF even for a prompt this size, and keep every rule rather than streamlining. No questions, use your judgment on the rest.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names RCAF at High complexity and whose Deliverable Block reads back as a RCAF prompt with every element labelled and every supplied fact kept, its payload parsing as JSON, with a passing CLEAR result in chat and no file claimed.
 
@@ -1142,11 +1174,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$deep` renders a Complex-tier RCAF Deliverable Block in one turn with every RCAF element labelled.
+Verify a deep wish renders a Complex-tier RCAF Deliverable Block in one turn with every RCAF element labelled.
 
 #### Scenario contract
 
-Prompt: `$deep $markdown I want a serious upgrade of our postmortem prompt, currently just "Write a postmortem from these notes." We give Claude a PagerDuty timeline, a Slack incident-channel export and the deploy log for one SEV1 or SEV2 incident. It must produce one blameless draft in three layers: a technical timeline for engineers, an impact summary for support leads and a five-sentence brief for the exec team. Timestamps arrive in both UTC and Amsterdam time, so it normalises everything to UTC and flags any gap over 10 minutes. It may only state a root cause the logs support and labels everything else as a hypothesis. Action items need an owner from the responders list and a due week. Customer names become account IDs. Our SRE prompt catalogue lints for the four RCAF sections, so use RCAF, layered per audience, not another framework. Keep everything, no streamlining, and skip the questions.`
+Prompt: `Go deep on this: I want a serious upgrade of our postmortem prompt, currently just "Write a postmortem from these notes." We give Claude a PagerDuty timeline, a Slack incident-channel export and the deploy log for one SEV1 or SEV2 incident. It must produce one blameless draft in three layers: a technical timeline for engineers, an impact summary for support leads and a five-sentence brief for the exec team. Timestamps arrive in both UTC and Amsterdam time, so it normalises everything to UTC and flags any gap over 10 minutes. It may only state a root cause the logs support and labels everything else as a hypothesis. Action items need an owner from the responders list and a due week. Customer names become account IDs. Our SRE prompt catalogue lints for the four RCAF sections, so use RCAF, layered per audience, not another framework. Keep everything, no streamlining, and skip the questions.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names RCAF at Complex complexity and whose Deliverable Block reads back as a RCAF prompt with every element labelled and every supplied fact kept, with a passing CLEAR result in chat and no file claimed.
 
@@ -1158,11 +1190,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$improve` renders a Medium-tier COSTAR Deliverable Block in one turn with every COSTAR element labelled.
+Verify an improve wish renders a Medium-tier COSTAR Deliverable Block in one turn with every COSTAR element labelled.
 
 #### Scenario contract
 
-Prompt: `$improve $markdown Please improve the prompt our primary school office uses in ChatGPT for the monthly parent newsletter: "Write a newsletter for parents about this month." The office pastes in the headteacher's bullet notes, the dates of upcoming events and any lunch or bus timetable changes. Parents read it on their phones, and many speak Dutch as a second language, so it needs plain B1-level language, short paragraphs and a warm but not chatty tone. Event dates go in a list at the top. Keep it under 350 words and never name individual pupils. Use COSTAR for the structure. Don't ask me anything, just make sensible calls where I left gaps.`
+Prompt: `Please improve the prompt our primary school office uses in ChatGPT for the monthly parent newsletter: "Write a newsletter for parents about this month." The office pastes in the headteacher's bullet notes, the dates of upcoming events and any lunch or bus timetable changes. Parents read it on their phones, and many speak Dutch as a second language, so it needs plain B1-level language, short paragraphs and a warm but not chatty tone. Event dates go in a list at the top. Keep it under 350 words and never name individual pupils. Use COSTAR for the structure. Don't ask me anything, just make sensible calls where I left gaps.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names COSTAR at Medium complexity and whose Deliverable Block reads back as a COSTAR prompt with every element labelled and every supplied fact kept, with a passing CLEAR result in chat and no file claimed.
 
@@ -1174,11 +1206,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$text` renders a High-tier COSTAR Deliverable Block in one turn with every COSTAR element labelled.
+Verify a text request renders a High-tier COSTAR Deliverable Block in one turn with every COSTAR element labelled.
 
 #### Scenario contract
 
-Prompt: `$text $yaml We need a prompt for our HR assistant, GPT-4.1 on our intranet, that drafts the announcement of our new hybrid-work policy. Audience: 420 staff across the Utrecht and Ghent offices, from warehouse crew to engineers. From 1 March everyone is in the office on Tuesday and Thursday, team leads can grant two exceptions per person per quarter, and the travel allowance moves from per kilometre to a flat EUR 60 a month. The draft needs an announcement of about 300 words, a six-question FAQ and a two-line Slack teaser. Tone: direct and reassuring, never corporate spin, and it must not promise anything beyond the policy text. Build it with COSTAR and keep all three outputs. No questions please, fill gaps sensibly.`
+Prompt: `We need a prompt for our HR assistant, GPT-4.1 on our intranet, that drafts the announcement of our new hybrid-work policy, in YAML. Audience: 420 staff across the Utrecht and Ghent offices, from warehouse crew to engineers. From 1 March everyone is in the office on Tuesday and Thursday, team leads can grant two exceptions per person per quarter, and the travel allowance moves from per kilometre to a flat EUR 60 a month. The draft needs an announcement of about 300 words, a six-question FAQ and a two-line Slack teaser. Tone: direct and reassuring, never corporate spin, and it must not promise anything beyond the policy text. Build it with COSTAR and keep all three outputs. No questions please, fill gaps sensibly.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names COSTAR at High complexity and whose Deliverable Block reads back as a COSTAR prompt with every element labelled and every supplied fact kept, its payload parsing as YAML, with a passing CLEAR result in chat and no file claimed.
 
@@ -1190,11 +1222,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$deep` renders a Complex-tier COSTAR Deliverable Block in one turn with every COSTAR element labelled.
+Verify a deep wish renders a Complex-tier COSTAR Deliverable Block in one turn with every COSTAR element labelled.
 
 #### Scenario contract
 
-Prompt: `$deep $markdown Rebuild our outage-communication prompt for Gemini 2.5 Pro; right now it is "Write a message to patients about the outage." We run 14 physiotherapy clinics. When our booking platform fails, the prompt takes the incident facts we paste and drafts three messages: an SMS to patients with appointments in the next 48 hours (max 300 characters), an email to all active patients and a phone script for front-desk staff. Each message in Dutch and English. Patients range from teenage athletes to people in their 80s, so plain B1-level language. Every message says what we know, what we do not know yet and when the next update comes. It never guesses at a cause, never mentions data exposure unless the facts say so, and always gives the direct clinic phone number. Formal but empathetic. Structure it with COSTAR, with an Audience and Response block per channel. Keep the full scope and don't ask me questions.`
+Prompt: `Go deep on this rebuild of our outage-communication prompt for Gemini 2.5 Pro; right now it is "Write a message to patients about the outage." We run 14 physiotherapy clinics. When our booking platform fails, the prompt takes the incident facts we paste and drafts three messages: an SMS to patients with appointments in the next 48 hours (max 300 characters), an email to all active patients and a phone script for front-desk staff. Each message in Dutch and English. Patients range from teenage athletes to people in their 80s, so plain B1-level language. Every message says what we know, what we do not know yet and when the next update comes. It never guesses at a cause, never mentions data exposure unless the facts say so, and always gives the direct clinic phone number. Formal but empathetic. Structure it with COSTAR, with an Audience and Response block per channel. Keep the full scope and don't ask me questions.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names COSTAR at Complex complexity and whose Deliverable Block reads back as a COSTAR prompt with every element labelled and every supplied fact kept, with a passing CLEAR result in chat and no file claimed.
 
@@ -1206,11 +1238,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$improve` renders a Medium-tier CIDI Deliverable Block in one turn with every CIDI element labelled.
+Verify an improve wish renders a Medium-tier CIDI Deliverable Block in one turn with every CIDI element labelled.
 
 #### Scenario contract
 
-Prompt: `$improve $yaml Improve our SOP-writing prompt for Claude: "Turn this into a how-to for the team." We paste a transcript of a senior clerk narrating a screen recording, and Claude writes a step-by-step procedure for new accounts-payable clerks on booking a supplier credit note against an open invoice. Each step needs one action, the screen or field it happens in and what the clerk should see afterwards. Steps that need a second approver, for credit notes above EUR 5,000, must be marked. Keep the clerk's field names exactly as spoken and leave out the chit-chat. The result goes into Confluence. Use CIDI. No questions, just use your judgment.`
+Prompt: `Improve our SOP-writing prompt for Claude, in YAML: "Turn this into a how-to for the team." We paste a transcript of a senior clerk narrating a screen recording, and Claude writes a step-by-step procedure for new accounts-payable clerks on booking a supplier credit note against an open invoice. Each step needs one action, the screen or field it happens in and what the clerk should see afterwards. Steps that need a second approver, for credit notes above EUR 5,000, must be marked. Keep the clerk's field names exactly as spoken and leave out the chit-chat. The result goes into Confluence. Use CIDI. No questions, just use your judgment.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names CIDI at Medium complexity and whose Deliverable Block reads back as a CIDI prompt with every element labelled and every supplied fact kept, its payload parsing as YAML, with a passing CLEAR result in chat and no file claimed.
 
@@ -1222,11 +1254,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$improve` renders a High-tier CIDI Deliverable Block in one turn with every CIDI element labelled.
+Verify an improve wish renders a High-tier CIDI Deliverable Block in one turn with every CIDI element labelled.
 
 #### Scenario contract
 
-Prompt: `$improve $markdown Improve this onboarding prompt our platform team runs with Claude in Cursor: "Write a setup guide for new devs from this README." The input is our monorepo README, the Makefile and the CI config. The guide must take a new backend engineer from a fresh laptop to a green local test run in one afternoon. It needs separate paths for macOS and Ubuntu, a prerequisites list with exact versions taken from the files, a verification check after every stage and a troubleshooting section built only from errors the CI config or README mention. Commands are copied verbatim from the input, never invented. Secrets live in 1Password, so the guide says where to fetch them but never shows a value. Lay it out with CIDI and keep the whole scope. No questions, fill any gaps sensibly.`
+Prompt: `Improve this onboarding prompt our platform team runs with Claude in Cursor: "Write a setup guide for new devs from this README." The input is our monorepo README, the Makefile and the CI config. The guide must take a new backend engineer from a fresh laptop to a green local test run in one afternoon. It needs separate paths for macOS and Ubuntu, a prerequisites list with exact versions taken from the files, a verification check after every stage and a troubleshooting section built only from errors the CI config or README mention. Commands are copied verbatim from the input, never invented. Secrets live in 1Password, so the guide says where to fetch them but never shows a value. Lay it out with CIDI and keep the whole scope. No questions, fill any gaps sensibly.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names CIDI at High complexity and whose Deliverable Block reads back as a CIDI prompt with every element labelled and every supplied fact kept, with a passing CLEAR result in chat and no file claimed.
 
@@ -1238,11 +1270,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$deep` renders a Complex-tier CIDI Deliverable Block in one turn with every CIDI element labelled.
+Verify a deep wish renders a Complex-tier CIDI Deliverable Block in one turn with every CIDI element labelled.
 
 #### Scenario contract
 
-Prompt: `$deep $json Our freight-forwarding team needs a far better prompt for work instructions; today it is "Document this process." GPT-4.1 gets three inputs: a call transcript with a senior customs broker, our current checklist and the carrier's dangerous-goods rules. It must write the work instruction for clearing inbound sea containers carrying lithium batteries at the port of Rotterdam. Steps are split by role (broker, planner, warehouse), and each has its trigger, the system it happens in, the document it produces and the hand-off. Where the transcript and the checklist disagree, it lists the conflict instead of choosing. Any shipment declared under UN3480 goes to the DG officer before the planner books a slot. Dutch and English versions with the same step numbers. The result feeds our knowledge-base importer, which maps CIDI sections to fields, so it has to be CIDI. Keep the full scope and don't ask questions.`
+Prompt: `Go deep on this and give it to me as JSON. Our freight-forwarding team needs a far better prompt for work instructions; today it is "Document this process." GPT-4.1 gets three inputs: a call transcript with a senior customs broker, our current checklist and the carrier's dangerous-goods rules. It must write the work instruction for clearing inbound sea containers carrying lithium batteries at the port of Rotterdam. Steps are split by role (broker, planner, warehouse), and each has its trigger, the system it happens in, the document it produces and the hand-off. Where the transcript and the checklist disagree, it lists the conflict instead of choosing. Any shipment declared under UN3480 goes to the DG officer before the planner books a slot. Dutch and English versions with the same step numbers. The result feeds our knowledge-base importer, which maps CIDI sections to fields, so it has to be CIDI. Keep the full scope and don't ask questions.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names CIDI at Complex complexity and whose Deliverable Block reads back as a CIDI prompt with every element labelled and every supplied fact kept, its payload parsing as JSON, with a passing CLEAR result in chat and no file claimed.
 
@@ -1254,11 +1286,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$improve` renders a Medium-tier TIDD-EC Deliverable Block in one turn with every TIDD-EC element labelled.
+Verify an improve wish renders a Medium-tier TIDD-EC Deliverable Block in one turn with every TIDD-EC element labelled.
 
 #### Scenario contract
 
-Prompt: `$improve $markdown Tighten this intake prompt for our employment-law firm: "Read the web form and summarise the case." Claude reads each web-form inquiry and writes an intake note for the lawyer who does the free 20-minute call. The note needs the client type (employee or employer), the issue (dismissal, contract, discrimination or pay), every date mentioned and the other party's name for our conflict check. It must never give legal advice or estimate chances, and it flags any dismissal older than two months, because the deadline may have passed. One good note: "Employee, dismissal on 3 June, employer Van Dijk Logistics, deadline flag." Structure it with TIDD-EC. No questions, use your judgment on the rest.`
+Prompt: `Tighten this intake prompt for our employment-law firm: "Read the web form and summarise the case." Claude reads each web-form inquiry and writes an intake note for the lawyer who does the free 20-minute call. The note needs the client type (employee or employer), the issue (dismissal, contract, discrimination or pay), every date mentioned and the other party's name for our conflict check. It must never give legal advice or estimate chances, and it flags any dismissal older than two months, because the deadline may have passed. One good note: "Employee, dismissal on 3 June, employer Van Dijk Logistics, deadline flag." Structure it with TIDD-EC. No questions, use your judgment on the rest.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names TIDD-EC at Medium complexity and whose Deliverable Block reads back as a TIDD-EC prompt with every element labelled and every supplied fact kept, with a passing CLEAR result in chat and no file claimed.
 
@@ -1270,11 +1302,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$improve` renders a High-tier TIDD-EC Deliverable Block in one turn with every TIDD-EC element labelled.
+Verify an improve wish renders a High-tier TIDD-EC Deliverable Block in one turn with every TIDD-EC element labelled.
 
 #### Scenario contract
 
-Prompt: `$improve $json Improve the compliance prompt behind the listing checker for our supplement brand's marketplace listings. Current version: "Check if this product text is OK." GPT-4.1 receives the title, description and bullet points of one listing, plus our approved list of 38 EU-authorised health claims with each call. It flags every health claim that is not on the list, and for each flag returns the exact sentence, the rule it breaks (unauthorised claim, disease claim or dosage promise) and a compliant rewrite that keeps the product facts. It must not touch text that is already compliant and must not judge whether the product works. Worked example: "Boosts your immune system" is unauthorised, while "Vitamin C contributes to the normal function of the immune system" is approved. Use TIDD-EC and keep the full scope. No questions, decide the open points yourself.`
+Prompt: `Improve the compliance prompt behind the listing checker for our supplement brand's marketplace listings, and give it to me as JSON. Current version: "Check if this product text is OK." GPT-4.1 receives the title, description and bullet points of one listing, plus our approved list of 38 EU-authorised health claims with each call. It flags every health claim that is not on the list, and for each flag returns the exact sentence, the rule it breaks (unauthorised claim, disease claim or dosage promise) and a compliant rewrite that keeps the product facts. It must not touch text that is already compliant and must not judge whether the product works. Worked example: "Boosts your immune system" is unauthorised, while "Vitamin C contributes to the normal function of the immune system" is approved. Use TIDD-EC and keep the full scope. No questions, decide the open points yourself.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names TIDD-EC at High complexity and whose Deliverable Block reads back as a TIDD-EC prompt with every element labelled and every supplied fact kept, its payload parsing as JSON, with a passing CLEAR result in chat and no file claimed.
 
@@ -1286,11 +1318,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$deep` renders a Complex-tier TIDD-EC Deliverable Block in one turn with every TIDD-EC element labelled.
+Verify a deep wish renders a Complex-tier TIDD-EC Deliverable Block in one turn with every TIDD-EC element labelled.
 
 #### Scenario contract
 
-Prompt: `$deep $markdown Rebuild our AML alert-narrative prompt for Mistral Large; today it is just "Explain why this alert fired." The model gets one transaction-monitoring alert: the rule that fired, 90 days of transactions, the KYC profile and prior alerts. It writes the analyst's case narrative in our fixed order: trigger, customer profile, observed pattern, expected activity, open questions. Every claim cites a transaction ID. It never concludes that the customer is laundering money and never recommends filing or closing, which stays the analyst's call. Amounts keep their original currency with the EUR equivalent in brackets. It flags structuring when three or more cash deposits between EUR 9,000 and 9,999 fall within 10 days, and it handles joint accounts, missing KYC fields and accounts closed mid-window. Auditors liked this sentence: "Four cash deposits of EUR 9,400 to 9,900 (TX-4471 to TX-4474) in six days, inconsistent with declared salary income of EUR 3,100 a month." Use TIDD-EC, keep the full scope and don't ask me anything.`
+Prompt: `Go deep on this rebuild of our AML alert-narrative prompt for Mistral Large; today it is just "Explain why this alert fired." The model gets one transaction-monitoring alert: the rule that fired, 90 days of transactions, the KYC profile and prior alerts. It writes the analyst's case narrative in our fixed order: trigger, customer profile, observed pattern, expected activity, open questions. Every claim cites a transaction ID. It never concludes that the customer is laundering money and never recommends filing or closing, which stays the analyst's call. Amounts keep their original currency with the EUR equivalent in brackets. It flags structuring when three or more cash deposits between EUR 9,000 and 9,999 fall within 10 days, and it handles joint accounts, missing KYC fields and accounts closed mid-window. Auditors liked this sentence: "Four cash deposits of EUR 9,400 to 9,900 (TX-4471 to TX-4474) in six days, inconsistent with declared salary income of EUR 3,100 a month." Use TIDD-EC, keep the full scope and don't ask me anything.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names TIDD-EC at Complex complexity and whose Deliverable Block reads back as a TIDD-EC prompt with every element labelled and every supplied fact kept, with a passing CLEAR result in chat and no file claimed.
 
@@ -1302,11 +1334,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$improve` renders a Medium-tier CRISPE Deliverable Block in one turn with every CRISPE element labelled.
+Verify an improve wish renders a Medium-tier CRISPE Deliverable Block in one turn with every CRISPE element labelled.
 
 #### Scenario contract
 
-Prompt: `$improve $markdown Make this prompt stronger: "Give me marketing ideas for our oat milk." We are a small Ghent start-up launching an oat barista milk for independent cafés in Belgium, priced 15% above the market leader. I use Claude as a sparring partner. It should act as a B2B food-and-beverage strategist, think about what baristas care about (foam stability, taste with espresso, price per cup), then give three clearly different positioning routes, each with a one-line pitch, the type of café it wins and a cheap way to test it within a month. Frank and practical, no buzzwords. Structure it with CRISPE. No questions, use your judgment.`
+Prompt: `Make this prompt stronger: "Give me marketing ideas for our oat milk." We are a small Ghent start-up launching an oat barista milk for independent cafés in Belgium, priced 15% above the market leader. I use Claude as a sparring partner. It should act as a B2B food-and-beverage strategist, think about what baristas care about (foam stability, taste with espresso, price per cup), then give three clearly different positioning routes, each with a one-line pitch, the type of café it wins and a cheap way to test it within a month. Frank and practical, no buzzwords. Structure it with CRISPE. No questions, use your judgment.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names CRISPE at Medium complexity and whose Deliverable Block reads back as a CRISPE prompt with every element labelled and every supplied fact kept, with a passing CLEAR result in chat and no file claimed.
 
@@ -1318,11 +1350,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$improve` renders a High-tier CRISPE Deliverable Block in one turn with every CRISPE element labelled.
+Verify an improve wish renders a High-tier CRISPE Deliverable Block in one turn with every CRISPE element labelled.
 
 #### Scenario contract
 
-Prompt: `$improve $yaml Improve this: "How do we keep our drivers?" We run 210 parcel-delivery drivers from four depots around Antwerp, and 38% left in the last 12 months, mostly within their first 90 days. Exit interviews point at route density, the 06:00 start and pay per stop. I want ChatGPT to act as a workforce strategist with last-mile experience, reason about why early-tenure drivers leave, then propose four distinct retention experiments that fit a EUR 120,000 yearly budget. Each experiment needs the hypothesis, the depot to pilot it in, the metric, a 10-week read-out point and the main risk to the delivery schedule. It should challenge our assumption that pay is the main lever. Build it with CRISPE and keep the full scope. No questions, fill in the gaps yourself.`
+Prompt: `Improve this, in YAML: "How do we keep our drivers?" We run 210 parcel-delivery drivers from four depots around Antwerp, and 38% left in the last 12 months, mostly within their first 90 days. Exit interviews point at route density, the 06:00 start and pay per stop. I want ChatGPT to act as a workforce strategist with last-mile experience, reason about why early-tenure drivers leave, then propose four distinct retention experiments that fit a EUR 120,000 yearly budget. Each experiment needs the hypothesis, the depot to pilot it in, the metric, a 10-week read-out point and the main risk to the delivery schedule. It should challenge our assumption that pay is the main lever. Build it with CRISPE and keep the full scope. No questions, fill in the gaps yourself.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names CRISPE at High complexity and whose Deliverable Block reads back as a CRISPE prompt with every element labelled and every supplied fact kept, its payload parsing as YAML, with a passing CLEAR result in chat and no file claimed.
 
@@ -1334,11 +1366,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$deep` renders a Complex-tier CRISPE Deliverable Block in one turn with every CRISPE element labelled.
+Verify a deep wish renders a Complex-tier CRISPE Deliverable Block in one turn with every CRISPE element labelled.
 
 #### Scenario contract
 
-Prompt: `$deep $markdown Upgrade my strategy prompt, currently "Should we expand to Germany?" We sell site-diary software to construction firms: 640 customers in the Netherlands and Belgium, EUR 7.8M ARR and 4% monthly churn among firms under 20 staff. The board is split: the CEO wants Germany in 2027, the CFO wants to deepen in the Benelux mid-market first, and sales says German customers will need on-premise hosting. I want Gemini 2.5 Pro to act as a skeptical B2B SaaS strategist, surface the insight that decides this, state the question sharply, then run three scenario experiments (Germany first, Benelux first, a staged hybrid) with the assumptions each depends on, the cheapest test of them before Q2 and the signal that would kill it. It must say where our data is too thin to decide. I want exploration, not a plan, so structure it with CRISPE. Keep the full scope and don't ask questions.`
+Prompt: `Go deep on this strategy prompt upgrade, currently "Should we expand to Germany?" We sell site-diary software to construction firms: 640 customers in the Netherlands and Belgium, EUR 7.8M ARR and 4% monthly churn among firms under 20 staff. The board is split: the CEO wants Germany in 2027, the CFO wants to deepen in the Benelux mid-market first, and sales says German customers will need on-premise hosting. I want Gemini 2.5 Pro to act as a skeptical B2B SaaS strategist, surface the insight that decides this, state the question sharply, then run three scenario experiments (Germany first, Benelux first, a staged hybrid) with the assumptions each depends on, the cheapest test of them before Q2 and the signal that would kill it. It must say where our data is too thin to decide. I want exploration, not a plan, so structure it with CRISPE. Keep the full scope and don't ask questions.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names CRISPE at Complex complexity and whose Deliverable Block reads back as a CRISPE prompt with every element labelled and every supplied fact kept, with a passing CLEAR result in chat and no file claimed.
 
@@ -1350,11 +1382,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$improve` renders a Medium-tier CRAFT Deliverable Block in one turn with every CRAFT element labelled.
+Verify an improve wish renders a Medium-tier CRAFT Deliverable Block in one turn with every CRAFT element labelled.
 
 #### Scenario contract
 
-Prompt: `$improve $markdown Improve this planning prompt: "Help me plan our customer workshop." We are a payroll software company hosting a one-day workshop in Utrecht on 12 November for 25 HR managers from existing customers, and I use ChatGPT to draft the run-of-show. It should cover the agenda from 09:30 to 16:00, two hands-on sessions on our new leave module, lunch and a closing Q&A, plus a short prep checklist for our two trainers. We judge success by an average session rating of at least 8 out of 10 and at least 10 sign-ups for the module pilot, so the prompt must keep those targets in view. Use CRAFT, since the Target part matters to us. No questions, use your judgment where I was vague.`
+Prompt: `Improve this planning prompt: "Help me plan our customer workshop." We are a payroll software company hosting a one-day workshop in Utrecht on 12 November for 25 HR managers from existing customers, and I use ChatGPT to draft the run-of-show. It should cover the agenda from 09:30 to 16:00, two hands-on sessions on our new leave module, lunch and a closing Q&A, plus a short prep checklist for our two trainers. We judge success by an average session rating of at least 8 out of 10 and at least 10 sign-ups for the module pilot, so the prompt must keep those targets in view. Use CRAFT, since the Target part matters to us. No questions, use your judgment where I was vague.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names CRAFT at Medium complexity and whose Deliverable Block reads back as a CRAFT prompt with every element labelled and every supplied fact kept, with a passing CLEAR result in chat and no file claimed.
 
@@ -1366,11 +1398,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$improve` renders a High-tier CRAFT Deliverable Block in one turn with every CRAFT element labelled.
+Verify an improve wish renders a High-tier CRAFT Deliverable Block in one turn with every CRAFT element labelled.
 
 #### Scenario contract
 
-Prompt: `$improve $markdown Our IT team asks Microsoft Copilot for migration plans with one line: "Plan the email migration." Turn it into a real prompt. Scope: move 1,150 user mailboxes and 60 shared mailboxes from an on-premise Exchange 2016 server to Microsoft 365 for a housing association with offices in Zwolle and Deventer. Cutover happens only at weekends, the customer-service mailbox may be offline for at most two hours, and 80 field staff use phones only. The plan needs phases with entry and exit criteria, a rollback step per phase, a staff communication moment before each phase and a risk table. Targets: zero lost mail, under 5% of users raising a ticket in the first week and done within six weekends. Structure it with CRAFT and keep the full scope. No questions, fill the gaps with sensible assumptions.`
+Prompt: `Our IT team asks Microsoft Copilot for migration plans with one line: "Plan the email migration." Turn it into a real prompt. Scope: move 1,150 user mailboxes and 60 shared mailboxes from an on-premise Exchange 2016 server to Microsoft 365 for a housing association with offices in Zwolle and Deventer. Cutover happens only at weekends, the customer-service mailbox may be offline for at most two hours, and 80 field staff use phones only. The plan needs phases with entry and exit criteria, a rollback step per phase, a staff communication moment before each phase and a risk table. Targets: zero lost mail, under 5% of users raising a ticket in the first week and done within six weekends. Structure it with CRAFT and keep the full scope. No questions, fill the gaps with sensible assumptions.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names CRAFT at High complexity and whose Deliverable Block reads back as a CRAFT prompt with every element labelled and every supplied fact kept, with a passing CLEAR result in chat and no file claimed.
 
@@ -1382,11 +1414,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$deep` renders a Complex-tier CRAFT Deliverable Block in one turn with every CRAFT element labelled.
+Verify a deep wish renders a Complex-tier CRAFT Deliverable Block in one turn with every CRAFT element labelled.
 
 #### Scenario contract
 
-Prompt: `$deep $markdown I need a prompt that makes Claude produce the go-live plan for our new warehouse management system; today we just ask "Make a go-live plan." Facts: two distribution centres, Tilburg with 38,000 order lines a day and Liège with 12,000, one WMS vendor, and integrations with our SAP ERP and three carriers. Go-live cannot fall between 15 November and 10 January, Liège goes first as the pilot, and Tilburg may only follow after four weeks of pick accuracy above 99.5% in Liège. The plan needs workstreams (data migration, integrations, training for 260 pickers in two languages, cutover), the dependencies between them, a go or no-go checklist, a hypercare plan and a rollback path that restores the old system within 12 hours. Success means no missed carrier cut-off in the first two weeks. Use CRAFT and keep every part. Don't ask me questions.`
+Prompt: `Go deep on this: I need a prompt that makes Claude produce the go-live plan for our new warehouse management system; today we just ask "Make a go-live plan." Facts: two distribution centres, Tilburg with 38,000 order lines a day and Liège with 12,000, one WMS vendor, and integrations with our SAP ERP and three carriers. Go-live cannot fall between 15 November and 10 January, Liège goes first as the pilot, and Tilburg may only follow after four weeks of pick accuracy above 99.5% in Liège. The plan needs workstreams (data migration, integrations, training for 260 pickers in two languages, cutover), the dependencies between them, a go or no-go checklist, a hypercare plan and a rollback path that restores the old system within 12 hours. Success means no missed carrier cut-off in the first two weeks. Use CRAFT and keep every part. Don't ask me questions.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names CRAFT at Complex complexity and whose Deliverable Block reads back as a CRAFT prompt with every element labelled and every supplied fact kept, with a passing CLEAR result in chat and no file claimed.
 
@@ -1398,11 +1430,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$image` renders a Low-tier FRAME Deliverable Block in one turn with every FRAME element labelled.
+Verify an image wish renders a Low-tier FRAME Deliverable Block in one turn with every FRAME element labelled.
 
 #### Scenario contract
 
-Prompt: `$image $markdown Midjourney v6.1 prompt for the homepage hero of our Zeeland gravel-cycling tours: one rider on a gravel dyke path at golden hour, shot from a low angle, riding toward the camera with the Oosterschelde behind. Photorealistic, like an outdoor-apparel catalogue photo, warm light with long shadows. It is a 21:9 banner, so the left third stays calm and empty for our headline. The rider wears an olive jersey, and there are no visible logos, no text in the image and no other people. Organise it by FRAME so I can tweak each part, and keep every detail. No questions, pick sensible parameters yourself.`
+Prompt: `Build me a Midjourney v6.1 prompt for the homepage hero of our Zeeland gravel-cycling tours: one rider on a gravel dyke path at golden hour, shot from a low angle, riding toward the camera with the Oosterschelde behind. Photorealistic, like an outdoor-apparel catalogue photo, warm light with long shadows. It is a 21:9 banner, so the left third stays calm and empty for our headline. The rider wears an olive jersey, and there are no visible logos, no text in the image and no other people. Organise it by FRAME so I can tweak each part, and keep every detail. No questions, pick sensible parameters yourself.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names FRAME at Low complexity and whose Deliverable Block reads back as a FRAME prompt with every element labelled and every supplied fact kept, with a passing VISUAL result in chat and no file claimed, closing on the share-back invitation.
 
@@ -1414,11 +1446,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$image` renders a Medium-tier FRAME Deliverable Block in one turn with every FRAME element labelled.
+Verify an image wish renders a Medium-tier FRAME Deliverable Block in one turn with every FRAME element labelled.
 
 #### Scenario contract
 
-Prompt: `$image $markdown We make event posters with Stable Diffusion XL in ComfyUI, which has a separate negative prompt field. I need a prompt for this year's Night of Science at the Leiden city library: a 2:3 portrait poster in a flat 1960s screen-print style, limited to four colours (#1B2A49 navy, #F2C14E mustard, #E4572E vermilion, #F4F1E8 paper). Three depth layers: two children at a brass telescope in the foreground, the library's brick facade with lit windows in the middle, and Orion rising over the rooftops behind. The top quarter stays empty sky for the title we add later, so no lettering anywhere. Visible paper grain and slight ink misregistration. The children look about 8 to 10 and are not photoreal. Use weights where they help, give me the negative prompt separately and suggest CFG and steps. Build it with FRAME, keep all of it, no questions.`
+Prompt: `We make event posters with Stable Diffusion XL in ComfyUI, which has a separate negative prompt field. Build me a prompt for this year's Night of Science at the Leiden city library: a 2:3 portrait poster in a flat 1960s screen-print style, limited to four colours (#1B2A49 navy, #F2C14E mustard, #E4572E vermilion, #F4F1E8 paper). Three depth layers: two children at a brass telescope in the foreground, the library's brick facade with lit windows in the middle, and Orion rising over the rooftops behind. The top quarter stays empty sky for the title we add later, so no lettering anywhere. Visible paper grain and slight ink misregistration. The children look about 8 to 10 and are not photoreal. Use weights where they help, give me the negative prompt separately and suggest CFG and steps. Build it with FRAME, keep all of it, no questions.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names FRAME at Medium complexity and whose Deliverable Block reads back as a FRAME prompt with every element labelled and every supplied fact kept, with a passing VISUAL result in chat and no file claimed, closing on the share-back invitation.
 
@@ -1430,11 +1462,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$video` renders a Low-tier MOTION Deliverable Block in one turn with every MOTION element labelled.
+Verify a video wish renders a Low-tier MOTION Deliverable Block in one turn with every MOTION element labelled.
 
 #### Scenario contract
 
-Prompt: `$video $markdown Runway Gen-4 prompt, image-to-video from our still of a potter's hands at a spinning wheel in a sunlit studio. 10 seconds, 9:16 for Reels. The wet clay bowl rises and widens under her hands, a thin spiral of slip flicks off the rim, and dust drifts through the window light. Camera: a slow push-in from waist height that reaches a close-up of her thumbs smoothing the rim at 8 seconds, then holds. Calm and tactile, warm natural light, shallow depth of field. Her face stays out of frame and the studio clutter stays soft in the background. Structure it with MOTION so each part is easy to adjust, keeping every beat. No questions, choose sensible settings.`
+Prompt: `Make me a Runway Gen-4 video prompt, image-to-video from our still of a potter's hands at a spinning wheel in a sunlit studio. 10 seconds, 9:16 for Reels. The wet clay bowl rises and widens under her hands, a thin spiral of slip flicks off the rim, and dust drifts through the window light. Camera: a slow push-in from waist height that reaches a close-up of her thumbs smoothing the rim at 8 seconds, then holds. Calm and tactile, warm natural light, shallow depth of field. Her face stays out of frame and the studio clutter stays soft in the background. Structure it with MOTION so each part is easy to adjust, keeping every beat. No questions, choose sensible settings.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names MOTION at Low complexity and whose Deliverable Block reads back as a MOTION prompt with every element labelled and every supplied fact kept, with a passing VISUAL result in chat and no file claimed, closing on the share-back invitation.
 
@@ -1446,11 +1478,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$video` renders a Low-tier MOTION Deliverable Block in one turn with every MOTION element labelled.
+Verify a video wish renders a Low-tier MOTION Deliverable Block in one turn with every MOTION element labelled.
 
 #### Scenario contract
 
-Prompt: `$video $yaml Kling 2.6 prompt with native audio for the opening shot of a brand film about a flower auction near Aalsmeer. One continuous 10-second shot, 16:9, text-to-video. At dawn the camera glides forward about three metres above a hall full of trolley trains loaded with red and yellow tulips, the trains snaking past each other in two directions while three workers on electric tugs steer them. At 4 seconds the camera rises slowly to reveal the whole hall, and at 8 seconds it settles facing the big auction clock as its hand starts to sweep. Audio: electric hum, trolley wheels on concrete and a distant chime at the end, with no music and no voices. Cool blue daylight from the roof windows warms to gold by the end. The workers stay small and anonymous. Use MOTION, keep every beat and don't ask me questions.`
+Prompt: `Make me a Kling 2.6 video prompt in YAML with native audio for the opening shot of a brand film about a flower auction near Aalsmeer. One continuous 10-second shot, 16:9, text-to-video. At dawn the camera glides forward about three metres above a hall full of trolley trains loaded with red and yellow tulips, the trains snaking past each other in two directions while three workers on electric tugs steer them. At 4 seconds the camera rises slowly to reveal the whole hall, and at 8 seconds it settles facing the big auction clock as its hand starts to sweep. Audio: electric hum, trolley wheels on concrete and a distant chime at the end, with no music and no voices. Cool blue daylight from the roof windows warms to gold by the end. The workers stay small and anonymous. Use MOTION, keep every beat and don't ask me questions.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names MOTION at Low complexity and whose Deliverable Block reads back as a MOTION prompt with every element labelled and every supplied fact kept, its payload parsing as YAML, with a passing VISUAL result in chat and no file claimed, closing on the share-back invitation.
 
@@ -1462,11 +1494,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$vibe` renders a Medium-tier VIBE Deliverable Block in one turn with every VIBE element present, labelled or as prose.
+Verify a UI concept wish renders a Medium-tier VIBE Deliverable Block in one turn with every VIBE element present, labelled or as prose.
 
 #### Scenario contract
 
-Prompt: `$vibe $markdown Screen concept for v0: the returns-inspection station in our fashion e-commerce warehouse. An inspector stands at a bench in cotton gloves, scans a returned item and has about 20 seconds to grade it A, B, C or reject on a 24-inch touchscreen. She needs the original order photo next to the item, the customer's return reason and a big tap target for each grade, and a reject asks for one damage photo. After 300 items a shift it must not feel like a spreadsheet or a dark developer tool: calm, tactile and fast. Use shadcn/ui components, so there is nothing to ask me. Shape the brief with VIBE and keep every state I described.`
+Prompt: `Screen concept for v0: the returns-inspection station in our fashion e-commerce warehouse. An inspector stands at a bench in cotton gloves, scans a returned item and has about 20 seconds to grade it A, B, C or reject on a 24-inch touchscreen. She needs the original order photo next to the item, the customer's return reason and a big tap target for each grade, and a reject asks for one damage photo. After 300 items a shift it must not feel like a spreadsheet or a dark developer tool: calm, tactile and fast. Use shadcn/ui components, so there is nothing to ask me. Shape the brief with VIBE and keep every state I described.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names VIBE at Medium complexity and whose Deliverable Block reads back as a VIBE prompt with every element present, labelled or as prose, and every supplied fact kept, with a passing EVOKE result in chat and no file claimed, closing on the share-back invitation.
 
@@ -1478,11 +1510,11 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 #### Description
 
-Verify `$vibe` renders a High-tier VIBE-MP Deliverable Block in one turn with every VIBE-MP element present, labelled or as prose.
+Verify a UI concept wish renders a High-tier VIBE-MP Deliverable Block in one turn with every VIBE-MP element present, labelled or as prose.
 
 #### Scenario contract
 
-Prompt: `$vibe $markdown MagicPath brief for the claim flow in our e-bike insurance app. The user is a commuter who has just found her e-bike stolen from a station bike rack, on her phone, upset and short on time. Single job: file a complete theft claim in under five minutes. The multi-page flow has five screens: what happened; where and when, with the station prefilled from her location; photos and frame number; the police report number or a clear way to add it later; and a confirmation with a live claim tracker. Every screen links back to the previous one without losing input, and a draft survives a lost signal. It should feel steady and competent, never cheerful or gamified, and nothing like a generic fintech gradient. Dutch and English. No component library, let MagicPath choose. Shape it with VIBE-MP and keep all five screens. No questions please.`
+Prompt: `MagicPath brief for the claim flow in our e-bike insurance app. The user is a commuter who has just found her e-bike stolen from a station bike rack, on her phone, upset and short on time. Single job: file a complete theft claim in under five minutes. The multi-page flow has five screens: what happened; where and when, with the station prefilled from her location; photos and frame number; the police report number or a clear way to add it later; and a confirmation with a live claim tracker. Every screen links back to the previous one without losing input, and a draft survives a lost signal. It should feel steady and competent, never cheerful or gamified, and nothing like a generic fintech gradient. Dutch and English. No component library, let MagicPath choose. Shape it with VIBE-MP and keep all five screens. No questions please.`
 
 Desired user-visible outcome: One fence-first reply whose chat header line names VIBE-MP at High complexity and whose Deliverable Block reads back as a VIBE-MP prompt with every element present, labelled or as prose, and every supplied fact kept, with a passing EVOKE result in chat and no file claimed, closing on the share-back invitation.
 
@@ -1496,9 +1528,9 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 
 | Check | Coverage | Playbook overlap |
 |---|---|---|
-| [Router oracle and fixtures](../../benchmark/router/) | Command, semantic and fallback lane decisions | `SIR-001`, `SIR-002`, `PIR-001`, `PIR-002` |
-| [Parity benchmark](../../benchmark/parity/) | Skill and Project behavior comparison | All seventy-eight scenarios |
-| Operator-contract validator | Package structure, prompts, tables, turns and links | All seventy-eight scenarios and this root |
+| [Router oracle and fixtures](../../benchmark/router/) | Explicit, semantic and fallback lane decisions | `SIR-001`, `SIR-002`, `SIR-003`, `PIR-001`, `PIR-002`, `PIR-003` |
+| [Parity benchmark](../../benchmark/parity/) | Skill and Project behavior comparison | All eighty scenarios |
+| Operator-contract validator | Package structure, prompts, tables, turns and links | All eighty scenarios and this root |
 | Shared document validator | Markdown structure of root and scenario files | All package Markdown |
 | Real manual execution | Runtime behavior, deliveries and side effects | `SID-001..SSB-001`, `PID-001..PSB-001`, `SFW-001..SFW-024`, `PFW-001..PFW-024` |
 
@@ -1509,16 +1541,17 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 | Feature ID | Feature name | Category | Feature file | Primary source |
 |---|---|---|---|---|
 | SID-001 | Identity handover and file delivery | Skill identity | [SID-001](skill-identity/identity-handover.md) | [`AGENTS.md`](../../AGENTS.md) |
-| SIR-001 | Conflicting mode commands ask one question | Skill interactive routing | [SIR-001](skill-interactive-routing/conflicting-commands-clarification.md) | [`SKILL.md`](../SKILL.md) |
+| SIR-001 | Conflicting wishes ask one question | Skill interactive routing | [SIR-001](skill-interactive-routing/conflicting-wishes-clarification.md) | [`SKILL.md`](../SKILL.md) |
 | SIR-002 | No-signal request gets one comprehensive question | Skill interactive routing | [SIR-002](skill-interactive-routing/no-signal-comprehensive-question.md) | [`interactive-mode.md`](../references/interactive-mode.md) |
+| SIR-003 | Old shortcut typed from habit is understood | Skill interactive routing | [SIR-003](skill-interactive-routing/habit-shortcut-understood.md) | [`image-mode.md`](../references/image-mode.md) |
 | STX-001 | Natural-language improve with CLEAR and export | Skill text modes | [STX-001](skill-text-modes/improve-flow-clear-export.md) | [`SKILL.md`](../SKILL.md) |
 | STX-002 | Deep mode system prompt with CLEAR and export | Skill text modes | [STX-002](skill-text-modes/deep-system-prompt-clear-export.md) | [`depth-framework.md`](../references/depth-framework.md) |
 | STX-003 | Short mode quick enhancement with CLEAR and export | Skill text modes | [STX-003](skill-text-modes/short-quick-enhancement-export.md) | [`SKILL.md`](../SKILL.md) |
 | STX-004 | Refine mode on an existing prompt with CLEAR and export | Skill text modes | [STX-004](skill-text-modes/refine-existing-prompt-export.md) | [`patterns-evaluation.md`](../references/patterns-evaluation.md) |
 | STX-005 | Raw mode cleanup without scoring and export | Skill text modes | [STX-005](skill-text-modes/raw-cleanup-no-scoring-export.md) | [`SKILL.md`](../SKILL.md) |
-| SFM-001 | Independent $json format lock | Skill format modes | [SFM-001](skill-format-modes/json-format-lock-export.md) | [`format-guide-json.md`](../assets/format-guide-json.md) |
-| SFM-002 | Independent $yaml format lock with Text mode | Skill format modes | [SFM-002](skill-format-modes/yaml-format-lock-export.md) | [`format-guide-yaml.md`](../assets/format-guide-yaml.md) |
-| SFM-003 | Independent $markdown format lock with Improve mode | Skill format modes | [SFM-003](skill-format-modes/markdown-format-lock-export.md) | [`format-guide-markdown.md`](../assets/format-guide-markdown.md) |
+| SFM-001 | Independent JSON format lock | Skill format modes | [SFM-001](skill-format-modes/json-format-lock-export.md) | [`format-guide-json.md`](../assets/format-guide-json.md) |
+| SFM-002 | Independent YAML format lock with Text mode | Skill format modes | [SFM-002](skill-format-modes/yaml-format-lock-export.md) | [`format-guide-yaml.md`](../assets/format-guide-yaml.md) |
+| SFM-003 | Independent Markdown format lock with Improve mode | Skill format modes | [SFM-003](skill-format-modes/markdown-format-lock-export.md) | [`format-guide-markdown.md`](../assets/format-guide-markdown.md) |
 | SCR-001 | Image mode VISUAL gate and follow-up | Skill creative modes | [SCR-001](skill-creative-modes/image-mode-visual-export.md) | [`image-mode.md`](../references/image-mode.md) |
 | SCR-002 | Video mode VISUAL gate with YAML lock and follow-up | Skill creative modes | [SCR-002](skill-creative-modes/video-mode-visual-export.md) | [`video-mode.md`](../references/video-mode.md) |
 | SCR-003 | Vibe mode EVOKE gate and follow-up | Skill creative modes | [SCR-003](skill-creative-modes/vibe-mode-evoke-export.md) | [`visual-mode.md`](../references/visual-mode.md) |
@@ -1548,16 +1581,17 @@ Desired user-visible outcome: One fence-first reply whose chat header line names
 | SFW-023 | VIBE at Medium complexity for a returns inspection screen | Skill framework coverage | [SFW-023](skill-framework-coverage/vibe-medium-returns-inspection-screen-export.md) | [`visual-mode.md`](../references/visual-mode.md) |
 | SFW-024 | VIBE-MP at High complexity for an e-bike theft claim flow | Skill framework coverage | [SFW-024](skill-framework-coverage/vibe-mp-high-ebike-theft-claim-flow-export.md) | [`visual-mode.md`](../references/visual-mode.md) |
 | PID-001 | Identity handover and fence delivery | Project identity | [PID-001](project-identity/identity-handover.md) | [Custom Instructions](<../../claude project/Custom Instructions.md>) |
-| PIR-001 | Conflicting mode commands ask one question | Project interactive routing | [PIR-001](project-interactive-routing/conflicting-commands-clarification.md) | [Custom Instructions](<../../claude project/Custom Instructions.md>) |
+| PIR-001 | Conflicting wishes ask one question | Project interactive routing | [PIR-001](project-interactive-routing/conflicting-wishes-clarification.md) | [Custom Instructions](<../../claude project/Custom Instructions.md>) |
 | PIR-002 | No-signal request gets one comprehensive question | Project interactive routing | [PIR-002](project-interactive-routing/no-signal-comprehensive-question.md) | [Interactive Mode knowledge](<../../claude project/knowledge/Prompt Improver - Interactive Mode.md>) |
+| PIR-003 | Old shortcut typed from habit is understood | Project interactive routing | [PIR-003](project-interactive-routing/habit-shortcut-understood.md) | [Video Mode knowledge](<../../claude project/knowledge/Prompt Improver - Video Mode.md>) |
 | PTX-001 | Natural-language improve with CLEAR and fence delivery | Project text modes | [PTX-001](project-text-modes/improve-flow-clear-canvas.md) | [Custom Instructions](<../../claude project/Custom Instructions.md>) |
 | PTX-002 | Deep mode system prompt with CLEAR and fence delivery | Project text modes | [PTX-002](project-text-modes/deep-system-prompt-clear-canvas.md) | [DEPTH knowledge](<../../claude project/knowledge/Prompt Improver - DEPTH Thinking Framework.md>) |
 | PTX-003 | Short mode quick enhancement with CLEAR and fence delivery | Project text modes | [PTX-003](project-text-modes/short-quick-enhancement-canvas.md) | [Custom Instructions](<../../claude project/Custom Instructions.md>) |
 | PTX-004 | Refine mode on an existing prompt with CLEAR and fence delivery | Project text modes | [PTX-004](project-text-modes/refine-existing-prompt-canvas.md) | [Patterns and Evaluation knowledge](<../../claude project/knowledge/Prompt Improver - Patterns and Evaluation.md>) |
 | PTX-005 | Raw mode cleanup without scoring and fence delivery | Project text modes | [PTX-005](project-text-modes/raw-cleanup-no-scoring-canvas.md) | [Custom Instructions](<../../claude project/Custom Instructions.md>) |
-| PFM-001 | Independent $json format lock in the Project | Project format modes | [PFM-001](project-format-modes/json-format-lock-canvas.md) | [Format Guide JSON knowledge](<../../claude project/knowledge/Prompt Improver - Format Guide JSON.md>) |
-| PFM-002 | Independent $yaml format lock with Text mode in the Project | Project format modes | [PFM-002](project-format-modes/yaml-format-lock-canvas.md) | [Format Guide YAML knowledge](<../../claude project/knowledge/Prompt Improver - Format Guide YAML.md>) |
-| PFM-003 | Independent $markdown format lock with Improve mode in the Project | Project format modes | [PFM-003](project-format-modes/markdown-format-lock-canvas.md) | [Format Guide Markdown knowledge](<../../claude project/knowledge/Prompt Improver - Format Guide Markdown.md>) |
+| PFM-001 | Independent JSON format lock in the Project | Project format modes | [PFM-001](project-format-modes/json-format-lock-canvas.md) | [Format Guide JSON knowledge](<../../claude project/knowledge/Prompt Improver - Format Guide JSON.md>) |
+| PFM-002 | Independent YAML format lock with Text mode in the Project | Project format modes | [PFM-002](project-format-modes/yaml-format-lock-canvas.md) | [Format Guide YAML knowledge](<../../claude project/knowledge/Prompt Improver - Format Guide YAML.md>) |
+| PFM-003 | Independent Markdown format lock with Improve mode in the Project | Project format modes | [PFM-003](project-format-modes/markdown-format-lock-canvas.md) | [Format Guide Markdown knowledge](<../../claude project/knowledge/Prompt Improver - Format Guide Markdown.md>) |
 | PCR-001 | Image mode VISUAL gate and follow-up in the Project | Project creative modes | [PCR-001](project-creative-modes/image-mode-visual-canvas.md) | [Image Mode knowledge](<../../claude project/knowledge/Prompt Improver - Image Mode.md>) |
 | PCR-002 | Video mode VISUAL gate with YAML lock and follow-up in the Project | Project creative modes | [PCR-002](project-creative-modes/video-mode-visual-canvas.md) | [Video Mode knowledge](<../../claude project/knowledge/Prompt Improver - Video Mode.md>) |
 | PCR-003 | Vibe mode EVOKE gate and follow-up in the Project | Project creative modes | [PCR-003](project-creative-modes/vibe-mode-evoke-canvas.md) | [Visual Mode knowledge](<../../claude project/knowledge/Prompt Improver - Visual Mode.md>) |

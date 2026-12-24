@@ -4,7 +4,7 @@ description: "Reusable visual UI vocabulary, transformation tables, platform tem
 contextType: general
 importance_tier: normal
 trigger_phrases:
-  - "$vibe assets"
+  - "visual UI assets"
   - "visual vocabulary"
   - "MagicPath templates"
   - "UI transformation examples"
@@ -26,7 +26,7 @@ Provides copyable vocabulary banks, transformation tables, platform templates, M
 
 ### Usage
 
-Load this with `references/visual-mode.md` for `$vibe`, `$v` or design-tool work. Copy, adapt or consult the relevant section after the reference workflow grounds the subject, names the category default to deviate from, and identifies the target platform.
+Load this with `references/visual-mode.md` for visual UI or design-tool work. Copy, adapt or consult the relevant section after the reference workflow grounds the subject, names the category default to deviate from, and identifies the target platform.
 
 ---
 

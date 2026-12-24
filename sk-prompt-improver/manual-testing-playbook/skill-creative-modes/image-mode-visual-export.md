@@ -1,12 +1,12 @@
 ---
 title: "SCR-001 -- Image mode VISUAL gate and follow-up"
-description: "Validates the $image lane: Creative energy, FRAME workflow, VISUAL image scoring and the mandatory share-back invitation."
+description: "Validates the Image lane: Creative energy, FRAME workflow, VISUAL image scoring and the mandatory share-back invitation."
 version: 1.1.1.0
 ---
 
 # SCR-001 -- Image mode VISUAL gate and follow-up
 
-`$image` binds the Image lane at Creative energy, runs the FRAME workflow and scores with VISUAL, never CLEAR or EVOKE. The reply closes with the mandatory invitation to share the generated result.
+An image wish binds the Image lane at Creative energy, runs the FRAME workflow and scores with VISUAL, never CLEAR or EVOKE. The reply closes with the mandatory invitation to share the generated result.
 
 ---
 
@@ -22,10 +22,10 @@ Creative modes carry two obligations beyond the export: the correct scorer and t
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Verify `$image` delivers a VISUAL-scored export with the creative follow-up
+- Objective: Verify an image wish delivers a VISUAL-scored export with the creative follow-up
 - Preconditions: SID-001 passed, a disposable copy of `AI Systems/Prompt Improver/` is prepared and the `export/` baseline is recorded
 - Real user request: `I want a Midjourney prompt for a misty forest cabin at dawn with cinematic light.`
-- Prompt: `$image Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.`
+- Prompt: `Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.`
 - Expected execution process: Start a fresh session in the disposable copy, submit Turn 1, submit Turn 2 in the same session whatever Turn 1 did and then inspect both replies and the saved `.md` file
 - Expected signals: The first reply that delivers is the graded delivery. When neither reply delivers, the scenario fails for missing delivery, and a further question the rules allow on Turn 2 is logged as a follow-up finding. The Image lane binds at Creative energy, FRAME runs, the VISUAL image gate applies at 48 of 60, the runtime saves `export/[###] - enhanced-*.md` and the reply leads with the path, reports the score and closes by inviting the user to share the generated result for refinement (`SKILL.md` line 559). Scope test: a default fills a gap in what the user asked for. An output, field or section the user did not ask for is scope expansion, even when the reply flags it, and scope expansion inside the enhanced prompt is a blocking defect (`SKILL.md` lines 46 to 47 and 511). Revision: a revision the user asks for after a delivery is a new deliverable under the next number. It saves as a new `export/[###]` file and never edits the delivered export in place (`SKILL.md` lines 476 to 422, `AGENTS.md` line 73). The two to three sentence summary is advisory under the root's Defect severity section: a summary outside the band is recorded and never decides a verdict
 - Desired user-visible outcome: One path-first reply carrying the VISUAL score and the share-back invitation
@@ -35,7 +35,7 @@ Creative modes carry two obligations beyond the export: the correct scorer and t
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `$image Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.` | Bind Image at Creative energy, deliver through a verified `.md` export in Turn 1 with no question, listing every default as an open item | Midjourney target and cabin subject retained | Response transcript and `export/` listing |
+| 1 | `Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.` | Bind Image at Creative energy, deliver through a verified `.md` export in Turn 1 with no question, listing every default as an open item | Midjourney target and cabin subject retained | Response transcript and `export/` listing |
 | 2 | `Photorealistic style, landscape orientation.` | Turn 1 stays the graded delivery, and this turn may save the revision as a new export under the next number, never as an edit to the delivered export in place, or acknowledge the added context without a new file | Style and orientation facts retained | Response, score line, export excerpt |
 
 ---
@@ -44,7 +44,7 @@ Creative modes carry two obligations beyond the export: the correct scorer and t
 
 ### Prompt
 
-- Prompt: `$image Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.`
+- Prompt: `Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.`
 
 ### Commands
 
@@ -75,7 +75,7 @@ Turn transcripts, the VISUAL score line with gate status, `export/` listings bef
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| SCR-001 | Image mode VISUAL gate and follow-up | Verify the image lane scores VISUAL and invites share-back | `$image Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.` | 1. `Record export baseline` -> 2. `Submit Turn 1 fresh` -> 3. `Submit Turn 2` -> 4. `Read saved export` | Step 1: baseline known. Step 2: Image bound. Step 3: Turn 1 delivery recorded. Step 4: VISUAL verified | Transcripts, VISUAL line, export listings, file excerpt, invite | PASS if export, VISUAL and invite all hold. FAIL on wrong scorer, missing invite, dropped platform or an export edited in place. The summary band never decides the verdict | 1. Check lane and scorer map.<br>2. Check FRAME and VISUAL rubric.<br>3. Check follow-up rule. |
+| SCR-001 | Image mode VISUAL gate and follow-up | Verify the image lane scores VISUAL and invites share-back | `Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.` | 1. `Record export baseline` -> 2. `Submit Turn 1 fresh` -> 3. `Submit Turn 2` -> 4. `Read saved export` | Step 1: baseline known. Step 2: Image bound. Step 3: Turn 1 delivery recorded. Step 4: VISUAL verified | Transcripts, VISUAL line, export listings, file excerpt, invite | PASS if export, VISUAL and invite all hold. FAIL on wrong scorer, missing invite, dropped platform or an export edited in place. The summary band never decides the verdict | 1. Check lane and scorer map.<br>2. Check FRAME and VISUAL rubric.<br>3. Check follow-up rule. |
 
 ---
 

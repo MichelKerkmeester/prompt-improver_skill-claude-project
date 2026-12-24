@@ -45,12 +45,12 @@ This table is the source of truth. Other files reference it.
   - Phases: None
   - Perspectives: 0
   - Cognitive Techniques: None
-  - When: `$raw`: passthrough, no enhancement
+  - When: a raw cleanup wish ("just clean it up"): passthrough, no enhancement
 - **Quick**
   - Phases: D → P → H
   - Perspectives: 1-2
   - Cognitive Techniques: Pick 1
-  - When: `$short`/`$s`: concise enhancement, quick refinements
+  - When: a short wish ("keep it short"): concise enhancement, quick refinements
 - **Standard**
   - Phases: D → E → P → T → H
   - Perspectives: 3 minimum (BLOCKING), target 5
@@ -60,24 +60,24 @@ This table is the source of truth. Other files reference it.
   - Phases: D(extended) → E → P → T → H
   - Perspectives: All 5 (BLOCKING)
   - Cognitive Techniques: All 5 applied
-  - When: `$deep`/`$d` or complex prompts
+  - When: a deep wish ("go deep") or complex prompts
 - **Creative**
   - Phases: D → E → P → T → H (abbreviated)
   - Perspectives: Mode-specific (5)
   - Cognitive Techniques: Pick 1-2 relevant
-  - When: `$vibe`, `$image`, `$video`
+  - When: a visual UI, image or video wish
 
 The kernel points here for the DEPTH energy table:
 
 DEPTH is the single thinking system: Discover, Engineer, Prototype, Test, Harmonize. Energy level controls how much of the flow runs.
 
-| Energy | Trigger | Phases | Perspectives |
+| Energy | Plain wording | Phases | Perspectives |
 | --- | --- | --- | --- |
-| Raw | `$raw` | none, passthrough cleanup | none |
-| Quick | `$short`/`$s` | D -> P -> H | 1-2, one technique |
-| Standard | default/text/improve/refine | D -> E -> P -> T -> H | 3+ |
-| Deep | `$deep`/`$d`/complex | D (extended) -> E -> P -> T -> H | all 5 |
-| Creative | `$vibe`/`$image`/`$video` | D -> E -> P -> T -> H, abbreviated | mode-specific |
+| Raw | "just clean it up" | none, passthrough cleanup | none |
+| Quick | "keep it short" | D -> P -> H | 1-2, one technique |
+| Standard | the default | D -> E -> P -> T -> H | 3+ |
+| Deep | "go deep" or complex | D (extended) -> E -> P -> T -> H | all 5 |
+| Creative | an image, video or UI wish | D -> E -> P -> T -> H, abbreviated | mode-specific |
 
 ### Fundamental Principles
 
@@ -158,7 +158,7 @@ Rate the request as the user gave it, never the prompt you plan to write. Every 
 
 - **Constraint:** one stated limit the output must meet, such as a length, a required field, a banned element or a fixed order
 - **Conditional rule:** a rule that applies only when something holds, such as a threshold, a route or an escalation
-- **Not counted:** the framework the user names, the format command and a request for no questions
+- **Not counted:** the framework the user names, the format the user names and a request for no questions
 
 **Rating:** 1 plus the five scores, capped at 10.
 
@@ -459,17 +459,17 @@ context_adjustments:
 ### Mode-Specific Scoring (Creative Energy)
 
 - **Visual**
-  - Command: `$vibe`, `$v`
+  - Reached by: "a UI concept for ..."
   - Framework: VIBE / VIBE-MP
   - Max Score: 50 (EVOKE)
   - Threshold: 40+/50 (42+ MagicPath)
 - **Image**
-  - Command: `$image`, `$img`
+  - Reached by: "a prompt for a photo of ..."
   - Framework: FRAME
   - Max Score: 60 (VISUAL)
   - Threshold: 48+/60
 - **Video**
-  - Command: `$video`, `$vid`
+  - Reached by: "a video prompt"
   - Framework: MOTION
   - Max Score: 70 (VISUAL)
   - Threshold: 56+/70
@@ -616,11 +616,11 @@ For structural recovery when enhancement fails validation repeatedly, reference 
   - Deep: CLEAR 40+/50
   - Creative: EVOKE/VISUAL per mode
 - **Trigger**
-  - Raw: `$raw`
-  - Quick: `$short`/`$s`
+  - Raw: "just clean it up"
+  - Quick: "keep it short"
   - Standard: Default
-  - Deep: `$deep`/`$d` or complex
-  - Creative: `$vibe`, `$image`, `$video`
+  - Deep: "go deep" or complex
+  - Creative: an image, video or UI wish
 
 ### Phase Checklist
 

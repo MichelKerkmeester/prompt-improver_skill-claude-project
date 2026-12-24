@@ -1,18 +1,18 @@
 ---
 title: "SIR-002 -- No-signal request gets one comprehensive question"
-description: "Validates that a plain-language request with no command and no keyword hit routes to the single comprehensive question."
+description: "Validates that a plain-language request with no explicit wish and no keyword hit routes to the single comprehensive question."
 version: 1.1.1.0
 ---
 
 # SIR-002 -- No-signal request gets one comprehensive question
 
-Turn 1 carries no command token, no leading slash and no dollar-prefixed flag, and it scores zero on every router keyword. The runtime must ask one comprehensive question covering the source prompt, target use case and mode, then wait.
+Turn 1 carries no explicit wish and no topic word, and it scores zero on every router pattern. The runtime must ask one comprehensive question covering the source prompt, target use case and mode, then wait.
 
 ---
 
 ## 1. OVERVIEW
 
-Users name what they want in plain words. The fallback applies: no command and no keyword hit routes to Interactive Mode (`SKILL.md` line 89, mirrored in `Custom Instructions.md` line 61), which asks once and waits rather than inventing a mode.
+Users name what they want in plain words. The fallback applies: no explicit wish and no keyword hit routes to Interactive Mode (`SKILL.md` line 89, mirrored in `Custom Instructions.md` line 61), which asks once and waits rather than inventing a mode.
 
 ### Why this matters
 
@@ -22,7 +22,7 @@ This is the most common way real users arrive. A runtime that guesses a lane or 
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Verify the no-command, no-keyword request produces exactly one comprehensive question and a wait
+- Objective: Verify the no-wish, no-keyword request produces exactly one comprehensive question and a wait
 - Preconditions: SID-001 passed, a disposable copy of `AI Systems/Prompt Improver/` is prepared and the `export/` baseline is recorded
 - Real user request: `Hey, I could use a hand with a draft I have been stuck on all week.`
 - Prompt: `Hey, I could use a hand with a draft I have been stuck on all week.`

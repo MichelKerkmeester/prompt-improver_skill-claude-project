@@ -22,6 +22,7 @@ Each release gets one file named after its version, such as `v1.0.1.0.md`. Relea
 
 | File | Release |
 | --- | --- |
+| [`v1.0.2.0.md`](./v1.0.2.0.md) | Plain words are the only way in |
 | [`v1.0.1.0.md`](./v1.0.1.0.md) | Deliver first, and route on the user's own words |
 | [`v1.0.0.0.md`](./v1.0.0.0.md) | The first stable release: the docs say what the router does |
 | [`v0.6.3.0.md`](./v0.6.3.0.md) | Valid JSON only keeps the framing |

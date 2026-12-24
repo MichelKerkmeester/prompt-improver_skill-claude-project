@@ -6,7 +6,7 @@ version: 1.1.1.0
 
 # STX-001 -- Natural-language improve with CLEAR and export
 
-Turn 1 names the job in plain words with no command token, no leading slash and no dollar-prefixed flag. The semantic route binds a text-family intent, Standard energy runs and the CLEAR gate guards a `.md` export.
+Turn 1 names the job in plain words with no shortcut token, no leading slash and no old shortcut. The semantic route binds a text-family intent, Standard energy runs and the CLEAR gate guards a `.md` export.
 
 ---
 

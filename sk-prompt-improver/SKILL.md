@@ -2,7 +2,7 @@
 name: sk-prompt-improver
 description: "Prompt Improver refines text, JSON, YAML, markdown, visual UI, image and video prompts with mode-specific gates."
 allowed-tools: [Read, Write, Edit, Glob, Grep, WebFetch, WebSearch]
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 <!-- Keywords: prompt improver, prompt engineering, improve prompt, refine prompt, RCAF, COSTAR, DEPTH, CLEAR scoring, EVOKE scoring, VISUAL scoring, VIBE, FRAME, MOTION, JSON prompt, YAML prompt, markdown prompt, image prompt, video prompt, MagicPath, export-first -->
@@ -30,13 +30,13 @@ Prompt-only scope, deliver-first interaction with open items, DEPTH energy disci
 Use when the request asks to improve, refine, structure, convert or create prompts for AI models.
 
 Use for text prompt enhancement.
-Use for `$text`, `$t`, `$improve`, `$i`, `$refine`, `$r`, `$short`, `$s`, `$deep`, `$d` and natural wording such as "improve this prompt" or "make this better".
-Use for raw prompt cleanup when `$raw` is explicit.
-Use for output-format prompt work with `$json`, `$j`, `$yaml`, `$y`, `$markdown`, `$md` or `$m`.
+Use for plain wishes such as "improve this prompt", "make this better", "refine this", "keep it short" or "go deep".
+Use for raw prompt cleanup when the user plainly asks for it: "just clean it up", "only fix the typos", "change nothing else", "no scoring, no questions".
+Use for output-format prompt work when the user names a format: "as JSON", "in YAML", "json please", "as markdown".
 Use for API-ready, config-ready or markdown-ready prompt structures.
-Use for visual UI concept prompts with `$vibe`, `$v`, MagicPath, MagicPath.ai, Lovable, Aura, Bolt, v0.dev and design-vibe wording.
-Use for image-generation prompts with `$image`, `$img`, Midjourney, DALL-E, Stable Diffusion, Flux, Flux 2, Imagen, Nano Banana, Seedream, Ideogram, Leonardo, Firefly and Runway image wording.
-Use for video-generation prompts with `$video`, `$vid`, Runway, Sora, Kling, Veo, Pika, Luma, Minimax, Hailuo, Seedance, OmniHuman, Wan and motion-prompt wording.
+Use for visual UI concept prompts with MagicPath, MagicPath.ai, Lovable, Aura, Bolt, v0.dev and design wording. A plain request such as "a UI concept for v0" also routes here.
+Use for image-generation prompts with Midjourney, DALL-E, Stable Diffusion, Flux, Flux 2, Imagen, Nano Banana, Seedream, Ideogram, Leonardo, Firefly and Runway image wording. A plain request such as "a prompt for a photo of ..." also routes here.
+Use for video-generation prompts with Runway, Sora, Kling, Veo, Pika, Luma, Minimax, Hailuo, Seedance, OmniHuman, Wan and motion wording. A plain request such as "a video prompt" or "image to video" also routes here.
 
 ### Objective
 
@@ -64,7 +64,9 @@ Do not create final content when the user wanted content rather than a prompt; r
 
 ## 2. SMART ROUTING
 
-The executable oracle and fixtures live in `benchmark/router/` and must never drift from this prose: only the user's own words route, never the prompt they pasted, exact `$token` commands win over word-boundary keyword scoring, one primary route loads one resource lane, and an unrecognized request asks one clarifying question. This section is the one authoritative router for Prompt Improver; routing logic must not live only in a reference file.
+The executable oracle and fixtures live in `benchmark/router/` and must never drift from this prose: only the user's own words route, never the prompt they pasted, a plainly stated wish wins over general prompt work, one primary route loads one resource lane and an unrecognized request asks one clarifying question. This section is the one authoritative router for Prompt Improver; routing logic must not live only in a reference file.
+
+People write in normal sentences, in English or Dutch. The router reads the wish in the sentence: "keep it short", "go deep", "just clean it up", "a prompt for a photo of ...", "a UI concept for v0", "as JSON". The patterns are the floor, not the ceiling: when the sentence clearly means something they miss, follow the meaning and keep every hard rule. Matching happens on word boundaries, never on substrings, and curly apostrophes (`’`) are read as straight ones before any matching. A negator within two words cancels a match, but only inside its own clause: a comma, full stop, semicolon, colon or line break ends it, so "this is not a quick one" and "geen haast" switch nothing on while "no problem, make it short" is a short wish. Dutch counts as strongly as English, and short forms people type (pic, img, vid, pls, u, asap) read as the words they stand for, and a trailing please-word (please, pls, graag) is politeness, not part of the request. A word about the subject is not a wish about the way of working: "a prompt for our quick checkout" is ordinary prompt work, "raw data" is a subject and not a raw wish, and "a bug in the deep link" is not a deep pass. A generic word such as "prompt" never outvotes a specific wish in the same sentence. Two wishes that pull against each other, such as quick and thorough, take the normal default and the reply names it. Two wishes for really different deliverables, such as an image prompt and a video prompt, keep the asking behavior. When nothing can be found out, one question offers the choices in plain words, never a mode name or a command.
 
 Read [`ROUTER.md`](./ROUTER.md) before selecting skill-local resources, and open only the matched files.
 
@@ -78,11 +80,11 @@ DEPTH is the single thinking system: Discover, Engineer, Prototype, Test, Harmon
 Energy level controls how much of the flow runs.
 
 ```text
-Raw      $raw                 no DEPTH, passthrough cleanup
-Quick    $short/$s            D -> P -> H, 1-2 perspectives, one technique
-Standard default/text/improve D -> E -> P -> T -> H, 3+ perspectives
-Deep     $deep/$d/complex     D(extended) -> E -> P -> T -> H, all 5 perspectives
-Creative $vibe/$image/$video  D -> E -> P -> T -> H abbreviated, mode-specific perspectives
+Raw      "just clean it up"         no DEPTH, passthrough cleanup
+Quick    "keep it short"            D -> P -> H, 1-2 perspectives, one technique
+Standard the default                D -> E -> P -> T -> H, 3+ perspectives
+Deep     "go deep" or complex       D(extended) -> E -> P -> T -> H, all 5 perspectives
+Creative an image, video or UI wish D -> E -> P -> T -> H abbreviated, mode-specific perspectives
 ```
 
 ### Processing Flow
@@ -90,7 +92,7 @@ Creative $vibe/$image/$video  D -> E -> P -> T -> H abbreviated, mode-specific p
 1. Detect mode, format, platform, complexity and framework hints.
 2. Load ALWAYS references, then routed references and assets.
 3. Ask one comprehensive question only when the request cannot be defaulted, per Interaction Rules.
-4. Wait for the answer unless `$raw` explicitly bypasses questions.
+4. Wait for the answer unless a raw cleanup wish explicitly bypasses questions.
 5. Apply DEPTH at the detected energy level.
 6. Apply cognitive rigor per energy level.
 7. Select the simplest fitting framework.
@@ -104,12 +106,12 @@ Creative $vibe/$image/$video  D -> E -> P -> T -> H abbreviated, mode-specific p
 ### Interaction Rules
 
 Deliver first. A request that carries a prompt, or says what the AI should do, gets the improved prompt in the same turn.
-Ask first only when the request cannot be defaulted: there is no prompt and no description of what the AI should do, two mode commands conflict, or the request is not prompt work and needs its one reframe.
-Everything else is a soft gap with a default: the format (Markdown), the framework (the simplest fit, RCAF by default), simplifying a complex request (keep the stated scope), the component library for `$vibe` (none), the target platform and any assumption about audience or use.
+Ask first only when the request cannot be defaulted: there is no prompt and no description of what the AI should do, two wishes name really different deliverables, or the request is not prompt work and needs its one reframe.
+Everything else is a soft gap with a default: the format (Markdown), the framework (the simplest fit, RCAF by default), simplifying a complex request (keep the stated scope), the component library for a visual UI brief (none), the target platform and any assumption about audience or use.
 The reply lists each soft gap as a numbered open item after the deliverable, never as a question before it and never inside the prompt.
 When a question is due, ask one comprehensive question that gathers every missing essential, never split across messages.
 Never answer your own question.
-Always wait after asking unless `$raw` applies.
+Always wait after asking unless a raw cleanup wish applies.
 Raw mode asks nothing and carries no open items.
 After 3 unresolved clarification attempts, use smart defaults and list each one as an open item.
 
@@ -232,7 +234,7 @@ Unvalidated assumptions fallback: list as open items in chat, never inside the p
 23. ALWAYS keep prompt files to a single-line header, a `---` divider and enhanced prompt content only.
 24. ALWAYS put transparency reporting in chat after file delivery.
 25. ALWAYS report significant token overhead for JSON or YAML.
-26. ALWAYS ask for result sharing after creative modes `$vibe`, `$image` and `$video`.
+26. ALWAYS ask for result sharing after creative modes (Visual, Image and Video).
 27. ALWAYS keep external transparency concise.
 28. ALWAYS surface defaults and assumptions as numbered open items after the deliverable.
 
@@ -261,7 +263,7 @@ Unvalidated assumptions fallback: list as open items in chat, never inside the p
 
 ### ESCALATE IF
 
-1. ESCALATE IF two mode commands conflict, or no command, keyword or pasted prompt names the mode.
+1. ESCALATE IF two wishes name really different deliverables, or no wish, question or pasted prompt names the mode.
 2. ESCALATE IF there is no prompt and no description of what the AI should do.
 3. ESCALATE IF the user asks for non-prompt work and does not accept prompt reframing.
 4. ESCALATE IF high complexity is level 7+: deliver at the stated scope and offer the simpler alternative as an open item.
@@ -269,7 +271,7 @@ Unvalidated assumptions fallback: list as open items in chat, never inside the p
 6. ESCALATE IF platform capability conflicts with requested syntax, negatives, duration or audio.
 7. ESCALATE IF framework confidence is medium and alternatives materially change the result: deliver with the best fit and name the alternative as an open item.
 8. ESCALATE IF a scoring gate fails after 3 improvement cycles.
-9. ESCALATE IF multiple commands conflict.
+9. ESCALATE IF wishes for really different deliverables appear together.
 10. ESCALATE IF creative mode lacks enough target platform or medium context to produce useful output: deliver for a platform-neutral target and name the platform as an open item.
 
 ### Prompt Enhancement Principles
@@ -289,7 +291,7 @@ CLEAR score matters more than word count.
 Every enhancement is delivered as a downloadable or exported file.
 Use `.md`, `.json` or `.yaml` according to format lock.
 File structure is the single-line header, a blank line, `---`, a blank line, then the enhanced prompt content, and nothing else.
-Header includes mode with `$` prefix, complexity and framework.
+Header includes the mode name in plain words, complexity and framework, for example `Mode: Improve | Complexity: Medium | Framework: RCAF`.
 Complexity is Low (1 to 4), Medium (5 to 6), High (7 to 8) or Complex (9 to 10), scored with the Complexity Rubric in `references/depth-framework.md`.
 JSON and YAML files must contain valid syntax below the divider, as the format guide shows.
 No artifacts, inline code blocks, processing metadata, scoring breakdowns, or explanatory notes belong inside the prompt file.
@@ -336,7 +338,7 @@ Archived knowledge under `z_legacy/` is for manual comparison only and is not ru
 
 Correct mode, energy level, platform and format were detected.
 Required references were loaded: ALWAYS first, conditional only when routed.
-DEPTH ran at the correct energy level or `$raw` bypassed it intentionally.
+DEPTH ran at the correct energy level or a raw cleanup wish bypassed it intentionally.
 Required perspectives were applied and counted.
 Framework selection was justified by fit and complexity.
 Defaults and assumptions were listed as open items where context was inferred.

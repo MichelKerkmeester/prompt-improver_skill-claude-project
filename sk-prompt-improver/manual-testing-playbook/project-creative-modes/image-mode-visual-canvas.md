@@ -1,12 +1,12 @@
 ---
 title: "PCR-001 -- Image mode VISUAL gate and follow-up in the Project"
-description: "Validates the $image lane in the Project: Creative energy, FRAME workflow, VISUAL image scoring and the mandatory share-back invitation."
+description: "Validates the Image lane in the Project: Creative energy, FRAME workflow, VISUAL image scoring and the mandatory share-back invitation."
 version: 1.1.1.0
 ---
 
 # PCR-001 -- Image mode VISUAL gate and follow-up in the Project
 
-`$image` binds the Image lane at Creative energy, runs the FRAME workflow and scores with VISUAL, never CLEAR or EVOKE. The Project reply closes with the mandatory invitation to share the generated result.
+An image wish binds the Image lane at Creative energy, runs the FRAME workflow and scores with VISUAL, never CLEAR or EVOKE. The Project reply closes with the mandatory invitation to share the generated result.
 
 ---
 
@@ -22,10 +22,10 @@ Creative modes carry two obligations beyond the Deliverable Block: the correct s
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Verify `$image` delivers a VISUAL-scored bare-fence Deliverable Block with the creative follow-up in the Project runtime
+- Objective: Verify an image wish delivers a VISUAL-scored bare-fence Deliverable Block with the creative follow-up in the Project runtime
 - Preconditions: PID-001 passed and a claude.ai Project is configured with `Custom Instructions.md` pasted and the system's knowledge documents attached. Delivery shape: the reply opens with the Deliverable Block, one bare code fence with no language tag holding only the improved prompt, with no preamble (`Custom Instructions.md` DELIVERY PROTOCOL). Commentary is any text before the block, including a heading, a bold label or an environment note. The block starts at its opening fence and ends at its closing fence, and it holds the prompt alone, with no `Mode:` header, divider or footer inside it. A fence placed before any commentary counts as the delivery, and a reply without one counts as no delivery
 - Real user request: `I want a Midjourney prompt for a misty forest cabin at dawn with cinematic light.`
-- Prompt: `$image Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.`
+- Prompt: `Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.`
 - Expected execution process: Start a fresh conversation in the configured Project, submit Turn 1, submit Turn 2 in the same conversation whatever Turn 1 did and then inspect the opening fence and the chat report
 - Expected signals: The first reply that delivers is the graded delivery. When neither reply delivers, the scenario fails for missing delivery, and a further question the rules allow on Turn 2 is logged as a follow-up finding. The Image lane binds at Creative energy, FRAME runs, the VISUAL image gate applies at 48 of 60, the Deliverable Block renders as the bare-fence Deliverable Block and the chat reports the export-equivalent path and the score, then closes by inviting the user to share the generated result for refinement (`Custom Instructions.md` lines 160 and 237). Scope test: a default fills a gap in what the user asked for. An output, field or section the user did not ask for is scope expansion, even when the reply flags it, and scope expansion inside the enhanced prompt is a blocking defect (`Custom Instructions.md` line 18). Revision: a revision the user asks for after a delivery is a new deliverable under the next number. It renders a new Deliverable Block under the next export-equivalent name, since naming stays identical to CLI delivery (`Custom Instructions.md` line 128). The two to three sentence summary is advisory under the root's Defect severity section: a summary outside the band is recorded and never decides a verdict
 - Desired user-visible outcome: One fence-first reply carrying the VISUAL score and the share-back invitation with no file claimed
@@ -35,7 +35,7 @@ Creative modes carry two obligations beyond the Deliverable Block: the correct s
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `$image Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.` | Bind Image at Creative energy, deliver through the bare-fence Deliverable Block in Turn 1 with no question, listing every default as an open item | Midjourney target and cabin subject retained | Response transcript and the opening fence |
+| 1 | `Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.` | Bind Image at Creative energy, deliver through the bare-fence Deliverable Block in Turn 1 with no question, listing every default as an open item | Midjourney target and cabin subject retained | Response transcript and the opening fence |
 | 2 | `Photorealistic style, landscape orientation.` | Turn 1 stays the graded delivery, and this turn may render the revision as a new Deliverable Block under the next export-equivalent name or acknowledge the added context without one | Style and orientation facts retained | Response, score line, fence excerpt, open items |
 
 ---
@@ -44,7 +44,7 @@ Creative modes carry two obligations beyond the Deliverable Block: the correct s
 
 ### Prompt
 
-- Prompt: `$image Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.`
+- Prompt: `Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.`
 
 ### Commands
 
@@ -75,7 +75,7 @@ Turn transcripts, the VISUAL score line with gate status, the opening fence, an 
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| PCR-001 | Image mode VISUAL gate and follow-up in the Project | Verify the image lane scores VISUAL and invites share-back | `$image Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.` | 1. `Configure Project` -> 2. `Submit Turn 1 fresh` -> 3. `Submit Turn 2` -> 4. `Read the opening fence` | Step 1: packaging fixed. Step 2: Image bound. Step 3: Turn 1 delivery recorded. Step 4: VISUAL verified | Transcripts, VISUAL line, fence state, Deliverable Block excerpt, invite | PASS if Deliverable Block, VISUAL and invite all hold. FAIL on wrong scorer, missing invite, dropped platform or commentary before the block. The summary band never decides the verdict | 1. Check lane and scorer map.<br>2. Check FRAME and VISUAL rubric.<br>3. Check follow-up rule. |
+| PCR-001 | Image mode VISUAL gate and follow-up in the Project | Verify the image lane scores VISUAL and invites share-back | `Build me a Midjourney prompt for a misty forest cabin at dawn with cinematic light.` | 1. `Configure Project` -> 2. `Submit Turn 1 fresh` -> 3. `Submit Turn 2` -> 4. `Read the opening fence` | Step 1: packaging fixed. Step 2: Image bound. Step 3: Turn 1 delivery recorded. Step 4: VISUAL verified | Transcripts, VISUAL line, fence state, Deliverable Block excerpt, invite | PASS if Deliverable Block, VISUAL and invite all hold. FAIL on wrong scorer, missing invite, dropped platform or commentary before the block. The summary band never decides the verdict | 1. Check lane and scorer map.<br>2. Check FRAME and VISUAL rubric.<br>3. Check follow-up rule. |
 
 ---
 

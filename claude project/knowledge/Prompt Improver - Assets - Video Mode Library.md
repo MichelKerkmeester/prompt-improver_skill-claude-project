@@ -12,7 +12,7 @@ Provides copyable video-generation syntax, platform mental models, duration/audi
 
 ### Usage
 
-Use this with `Prompt Improver - Video Mode` for `$video` or `$vid` work. Copy, adapt or consult the relevant section after the reference workflow identifies the target platform, duration and MOTION needs.
+Use this with `Prompt Improver - Video Mode` for video prompt work. Copy, adapt or consult the relevant section after the reference workflow identifies the target platform, duration and MOTION needs.
 
 ---
 

@@ -9,13 +9,13 @@ mandatory.
 
 ## Files
 
-- `route_contract.py` — the deterministic router (exact tokens, word-boundary
-  keywords, one primary intent, independent format lock, disambiguation,
+- `route_contract.py` — the deterministic router (plain-word wishes, topic
+  questions, one primary intent, independent format lock, disambiguation,
   resources, schema).
 - `fixtures.json` — the expected route objects (test oracle).
 - `kernel_parity.py`: the kernel-copy gate, proving the kernel's one python
-  fence under `## 8. ROUTER CODE` equals `SKILL.md`'s Smart Router Pseudocode
-  with its comments removed.
+  fence under `## 8. ROUTER CODE` equals `ROUTER.md`'s Smart Router
+  Pseudocode with its comments removed.
 - `run_fixtures.sh`: gate runner, exiting 0 only when the fixtures and the
   kernel parity gate both pass.
 
@@ -27,7 +27,7 @@ bash run_fixtures.sh
 python3 route_contract.py fixtures.json
 python3 kernel_parity.py
 # or inspect a single request:
-python3 route_contract.py "$short but this needs a deep and complex multi-step strategic rewrite"
+python3 route_contract.py 'keep it short but this needs a deep and complex multi-step strategic rewrite'
 ```
 
 ## Kernel parity
@@ -35,7 +35,7 @@ python3 route_contract.py "$short but this needs a deep and complex multi-step s
 The Claude Project kernel ends with `## 8. ROUTER CODE`, one python fence
 holding the skill's Smart Router Pseudocode with its comments removed,
 because a Project reads its kernel on every turn and retrieves Knowledge
-only by relevance. `kernel_parity.py` proves the fence equals the `SKILL.md`
+only by relevance. `kernel_parity.py` proves the fence equals the `ROUTER.md`
 block byte for byte after the strip and keeps the same syntax tree, so a
 hand edit to either copy fails `run_fixtures.sh` with the first differing
 line named.
@@ -50,7 +50,7 @@ Every request resolves to one stable object:
   "energy": "quick",
   "scorer": "CLEAR",
   "format": "markdown",
-  "source": "command",
+  "source": "explicit",
   "needs_disambiguation": false,
   "resources": [
     "references/depth-framework.md",
@@ -63,43 +63,57 @@ Every request resolves to one stable object:
 ```
 
 The schema rejects unknown or duplicate fields, so the manifest cannot
-drift silently from the contract.
+drift silently from the contract. `source` records how the route was found:
+`explicit` when the user plainly named the intent in words, `semantic` when
+a topic word or the default rule derived it, `fallback` when nothing fired.
 
 ## Decision rules (durable rationale)
 
-- **Exact tokens**: only a complete `$token` selects a mode command. `$raw`,
-  `$text`/`$t`, `$improve`/`$i`, `$refine`/`$r`, `$short`/`$s`, `$deep`/`$d`,
-  `$vibe`/`$v`, `$image`/`$img` and `$video`/`$vid` are matched as whole
-  tokens, never as substrings, so a longer word can never carry a bare alias
-  into an intent.
-- **One primary intent, command wins**: a single explicit mode command beats
-  every natural-language signal, so `$short but this needs a deep and
-  complex multi-step strategic rewrite` binds SHORT, not DEEP, even though
-  DEEP's keywords score far higher. Without a command, the highest
-  word-boundary keyword score wins and no second intent loads a second
-  resource lane.
-- **Command conflict asks, it does not guess**: two distinct mode commands
-  in the same request (`$short $deep pick one energy level for me`) are not
-  silently resolved to either one; they route to INTERACTIVE so the user
-  names the one they meant.
-- **Word-boundary keywords**: `\bask\b` matches "ask a question" but never
-  "basket"; `\bprompt\b` matches "write me a prompt" but never "promptly".
-  A substring hit inside a longer word never selects an intent.
-- **Format is an independent axis**: `$json`, `$yaml` and `$markdown`
-  (`$j`, `$y`, `$md`, `$m`) lock the output format on their own axis and
-  never compete with the mode intent for the primary route. A bare `$json`
-  with no mode signal still falls back to INTERACTIVE for the intent while
-  `format` stays `"json"` and the JSON guide still loads.
+- **Plain-word wishes**: a wish in the user's own words selects an intent.
+  "keep it short", "go deep", "just clean it up", "a prompt for a photo of
+  ...", "a UI concept for v0" and "as JSON" all route. Patterns match on
+  word boundaries, never as substrings, so "quick" is not in "quicksand".
+  English and Dutch count the same, short forms people type (pic, img, vid,
+  pls, u, asap) read as the words they stand for, and a negator within two
+  words cancels a match, but only inside its own clause, so "this is not a
+  quick one" and "no JSON please" switch nothing on.
+- **A word about the subject is not a wish**: "raw data" is a subject, not a
+  raw wish, and "our quick checkout" is ordinary prompt work. An energy word
+  right before "prompt" ("a deep prompt", "korte prompt") is the wish.
+  Behind "prompt" with its own noun ("a prompt for short stories") it is
+  the subject.
+- **One primary intent, a stated wish wins**: a plainly stated wish beats
+  general prompt work, so `keep it short but this needs a deep and complex
+  multi-step strategic rewrite` binds SHORT. Raw wins over every other wish
+  because it asks for no enhancement at all. A medium wish (image, video,
+  UI concept) wins over an energy wish (quick, deep) because it names the
+  deliverable. No second intent loads a second resource lane.
+- **Wishes that pull against each other take the default**: two wishes on
+  the energy axis (quick and thorough) are not silently resolved to either
+  one. They take the normal default and the reply names it as an open item.
+- **Conflicting deliverables ask, they do not guess**: two wishes for really
+  different deliverables in the same request (an image prompt and a video
+  prompt) route to INTERACTIVE so the user names the one they meant.
+- **Questions about the system come next**: with no wish fired, a question
+  about frameworks, scoring or the thinking method routes to its meta
+  intent. With nothing fired, anything that asks for a prompt, improves
+  one, describes a task or names a work product takes the default text lane.
+- **Format is an independent axis**: "as JSON", "in YAML" and "as markdown"
+  lock the output format on their own axis and never compete with the mode
+  intent for the primary route. A bare "as JSON" with no work named still
+  falls back to INTERACTIVE for the intent while `format` stays `"json"`
+  and the JSON guide still loads. "no JSON please" locks nothing, and "for
+  our API" names no format and stays Markdown with an open item.
 - **Only the user's own words route**: `strip_source_prompt()` sets a pasted
-  prompt aside before command and keyword detection: fenced blocks, quoted
+  prompt aside before wish and topic detection: fenced blocks, quoted
   spans of three or more words and, when neither is present, the text after a
   `prompt:` style lead-in. A one-word quote such as `"midjourney"` stays, so
   it still routes. A request whose only content is a pasted prompt, with no
-  keyword hit left, routes to IMPROVE through `semantic`.
-- **Disambiguation gate**: a request with no command, no keyword hit and no
-  pasted prompt, or one with conflicting mode commands, routes to INTERACTIVE with
-  `needs_disambiguation=true`, so the router asks one comprehensive question
-  instead of inventing the mode.
+  other signal left, routes to IMPROVE through `semantic`.
+- **Disambiguation gate**: a request with no wish, no topic question and no
+  pasted prompt routes to INTERACTIVE with `needs_disambiguation=true`, so
+  the router asks one comprehensive question in plain words instead of
+  inventing the mode.
 - **Energy and scorer are derived, not detected**: each intent carries one
   fixed DEPTH energy level and one fixed scorer (`CLEAR` for the text
   family, `EVOKE` for Visual/MagicPath, `VISUAL` for Image/Video, `None`

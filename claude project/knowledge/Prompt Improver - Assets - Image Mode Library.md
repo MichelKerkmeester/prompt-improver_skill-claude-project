@@ -12,7 +12,7 @@ Provides copyable image-generation vocabulary, platform prompt structures, examp
 
 ### Usage
 
-Use this with `Prompt Improver - Image Mode` for `$image` or `$img` work. Copy, adapt or consult the relevant section after the reference workflow identifies the target platform and FRAME needs.
+Use this with `Prompt Improver - Image Mode` for image prompt work. Copy, adapt or consult the relevant section after the reference workflow identifies the target platform and FRAME needs.
 
 ---
 

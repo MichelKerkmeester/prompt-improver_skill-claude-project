@@ -3,11 +3,11 @@ title: "sk-prompt-improver"
 description: "Prompt Improver skill for Barter: turns a vague or underpowered request into a scored, export-ready prompt for another AI or tool, across text, JSON, YAML, markdown, visual UI, image and video targets."
 trigger_phrases:
   - "prompt improver"
-  - "$improve"
-  - "$vibe"
-  - "$image"
-  - "$video"
-version: 1.0.1.0
+  - "improve my prompt"
+  - "UI concept prompt"
+  - "image prompt"
+  - "video prompt"
+version: 1.0.2.0
 ---
 
 # sk-prompt-improver
@@ -16,7 +16,7 @@ version: 1.0.1.0
 
 | Core layer | What it adds |
 |---|---|
-| 🧭 **Smart Router** | Ten intents behind exact commands, natural-language framing and keyword-weighted scoring |
+| 🧭 **Smart Router** | Ten intents read from plain-word wishes, so a request in normal sentences routes itself |
 | ⚡ **DEPTH Energy** | Five energy levels from Raw passthrough to Deep, so a one-line fix and a strategic system prompt get matched rigor |
 | 🎯 **Framework Library** | Eleven frameworks, RCAF as the ordinary default, selected by fit rather than complexity for its own sake |
 | 🧮 **Triple Scoring Gates** | CLEAR for text, EVOKE for visual UI, VISUAL for image and video, each with dimension floors that block a weak deliverable |
@@ -42,9 +42,9 @@ Everything the skill produces lands as a file in `../export/` before any respons
 ┌────────────────────────────────────────────────────┐
 │                    SMART ROUTER                    │
 │                                                    │
-│  1. Exact commands   $text $improve $vibe $image   │
-│  2. Natural language weighted intent scoring       │
-│  3. Format detect    $json $yaml $markdown         │
+│  1. Wish detect      "keep it short", "go deep"    │
+│  2. Topic detect     framework, scoring questions  │
+│  3. Format detect    "as JSON", "in YAML"          │
 │  4. Platform detect  MagicPath, Midjourney, Sora   │
 └────────────────────────────────────────────────────┘
                            │
@@ -83,35 +83,35 @@ Everything the skill produces lands as a file in `../export/` before any respons
 Point any capable model at `../AGENTS.md` and ask:
 
 ```text
-$improve tighten this onboarding email prompt
-$refine push this API prompt toward CLEAR 45+
-$short shorten this support-macro prompt without losing meaning
-$deep a multi-stakeholder governance prompt
-$vibe design a fintech dashboard concept
-$vibe a magicpath onboarding journey flow
-$image a midjourney portrait with rim lighting
-$video a runway motion clip of rain on a windshield
-$json give me an api-ready version of this prompt
-$raw just clean up the grammar, nothing else
+tighten this onboarding email prompt
+refine this API prompt toward CLEAR 45+
+make this support-macro prompt shorter without losing meaning
+go deep on this multi-stakeholder governance prompt
+a UI concept for a fintech dashboard
+a magicpath onboarding journey flow
+write me a Midjourney prompt for a misty forest cabin at dawn
+a runway clip of rain on a windshield
+give me an api-ready version of this prompt as JSON
+just clean up the grammar, nothing else
 ```
 
-Exact commands win over wording. Natural language routes through keyword-weighted intent scoring, so "make this ui design more evocative" reaches Visual mode without a command. Only your own words route: a prompt you paste, in quotes, in a code fence or after a lead-in such as `this prompt:`, is set aside first, so a pasted image prompt does not pull a text request into Image mode. The highest keyword score wins. A pasted prompt with no keyword hit routes to Improve mode, and a request with no keyword and no pasted prompt falls back to Interactive mode with one comprehensive question.
+A plainly stated wish wins over general prompt work, so "make this ui design more evocative" reaches Visual mode. Only your own words route: a prompt you paste, in quotes, in a code fence or after a lead-in such as `this prompt:`, is set aside first, so a pasted image prompt does not pull a text request into Image mode. Wishes resolve before questions about the system, which resolve before general prompt work. A pasted prompt with no other signal routes to Improve mode, and a request with no wish, no question and no pasted prompt falls back to Interactive mode with one comprehensive question in plain words.
 
 ### Precedence, By Example
 
 | Request | Routes to |
 |---|---|
-| "$vibe a magicpath onboarding flow" | Visual mode, VIBE-MP calibration |
-| "$vibe design a fintech dashboard concept" | Visual mode, standard VIBE |
-| "a midjourney portrait, moody lighting" | Image mode, Midjourney platform |
+| "a magicpath onboarding journey flow" | MagicPath, VIBE-MP calibration |
+| "design a fintech dashboard concept" | Visual mode, standard VIBE |
+| "a midjourney prompt for a moody portrait" | Image mode, Midjourney platform |
 | "a runway clip of rain on a windshield" | Video mode, Runway platform |
 | "shorten this without losing meaning" | Short mode, Quick energy |
-| "$deep this is a complex, multi-stakeholder prompt" | Deep mode, Deep energy |
-| "$raw just fix the grammar" | Raw mode, no DEPTH, no scoring |
-| "give me this as yaml" | Interactive mode, Markdown, since only `$yaml` locks YAML |
-| "improve this" with no other signal | Interactive mode, depth-choice question |
+| "go deep on this complex, multi-stakeholder prompt" | Deep mode, Deep energy |
+| "just fix the grammar" | Raw mode, no DEPTH, no scoring |
+| "give me this as yaml" | Interactive mode with YAML locked, one question about the work |
+| "improve this" with no other signal | Improve mode, Standard energy |
 
-Mode confidence at 80% or higher auto-selects and explains briefly. Confidence between 50% and 79% suggests a mode and asks for confirmation. Below 50% the model asks one clarifying question, up to three attempts, then falls back to smart defaults with the assumptions flagged in the deliverable. A separate set of document-routing confidence bands (0.85 high, 0.60 medium, 0.40 low) is advisory phrasing for how confidently the assistant speaks about a keyword-based route. Neither set of bands changes which files load.
+Mode confidence at 80% or higher auto-selects and explains briefly. Confidence between 50% and 79% proceeds with the likeliest mode and names it as an open item you can change. Below 50% the model asks one clarifying question, up to three attempts, then falls back to smart defaults with the assumptions flagged in the deliverable. A separate set of document-routing confidence bands (0.85 high, 0.60 medium, 0.40 low) is advisory phrasing for how confidently the assistant speaks about a semantic route. Neither set of bands changes which files load.
 
 The response carries the saved path, the routed score when the mode requires one, gate status and a two-to-three sentence summary. The full enhanced prompt never appears in chat once export succeeds.
 
@@ -121,13 +121,13 @@ The response carries the saved path, the routed score when the mode requires one
 
 ### Text-Family Modes
 
-| Mode | What it does |
-|---|---|
-| `$text` / `$t` | Standard energy, RCAF or COSTAR auto-selected, CLEAR scoring |
-| `$improve` / `$i` | Standard energy, automatic framework selection, CLEAR scoring |
-| `$refine` / `$r` | Standard energy, refinement-focused question when needed, CLEAR scoring |
-| `$short` / `$s` | Quick energy, concise enhancement, CLEAR scoring |
-| `$deep` / `$d` | Deep energy, complexity-matched framework, CLEAR scoring, all five perspectives |
+| Mode | Reached by | What it does |
+|---|---|---|
+| Text | any request that asks for a prompt | Standard energy, RCAF or COSTAR auto-selected, CLEAR scoring |
+| Improve | "improve this prompt", "make this better" | Standard energy, automatic framework selection, CLEAR scoring |
+| Refine | "refine this" | Standard energy, refinement-focused question when needed, CLEAR scoring |
+| Short | "keep it short" | Quick energy, concise enhancement, CLEAR scoring |
+| Deep | "go deep" | Deep energy, complexity-matched framework, CLEAR scoring, all five perspectives |
 
 RCAF (Role, Context, Action, Format) is the ordinary default and fits roughly 80% of requests. The library holds ten more frameworks selected by fit, never by complexity for its own sake.
 
@@ -147,11 +147,11 @@ RCAF (Role, Context, Action, Format) is the ordinary default and fits roughly 80
 | **FRAME** | Image-generation prompts, 90% success |
 | **MOTION** | Video-generation prompts, 90% success |
 
-### Raw Mode (`$raw`)
+### Raw Mode
 
 No framework, no DEPTH, no scoring and no questions. Passthrough cleanup only, for a request that wants the text as-is with light grammar work and nothing structural changed.
 
-### Visual Mode (`$vibe`, `$v`)
+### Visual Mode
 
 Creative energy, grounding-first VIBE framework (VIBE-MP under MagicPath context), EVOKE scoring.
 
@@ -185,7 +185,7 @@ Eight category defaults exist to name and then deliberately deviate from. They a
 | **Bolt** | Rapid prototyping, 50-150 words |
 | **v0.dev** | UI components, 100-300 words |
 
-### Image Mode (`$image`, `$img`)
+### Image Mode
 
 Creative energy, FRAME framework, VISUAL image scoring (60 points, 48+ threshold).
 
@@ -199,7 +199,7 @@ Creative energy, FRAME framework, VISUAL image scoring (60 points, 48+ threshold
 
 Platform detection covers Flux 2 Pro, Imagen 4, Nano Banana Pro, Midjourney, DALL-E, Stable Diffusion, Seedream, Leonardo and Ideogram, each carrying its own negative-prompt support and key strength in `image-mode.md`.
 
-### Video Mode (`$video`, `$vid`)
+### Video Mode
 
 Creative energy, MOTION framework, VISUAL video scoring (70 points, 56+ threshold, camera or subject motion mandatory).
 
@@ -214,19 +214,19 @@ Creative energy, MOTION framework, VISUAL video scoring (70 points, 56+ threshol
 
 A static description is a hard blocker, never a style choice. Platform detection covers Runway, Sora, Kling, Veo, Pika, Luma, Minimax, Hailuo, Seedance, OmniHuman and Wan.
 
-### Interactive Mode (fallback, no command)
+### Interactive Mode (the fallback)
 
-Runs when intent is genuinely unclear. It asks one consolidated question rather than an interview. For an ambiguous request with no command, the question leads with a depth choice, quick versus think longer, defaulting to Standard, before asking for the prompt itself. The model never answers its own question and never proceeds without a response, except under `$raw`.
+Runs when intent is genuinely unclear. It asks one consolidated question in plain words rather than an interview: what should the prompt do. The model never answers its own question and never proceeds without a response, except for a raw cleanup.
 
 ### Energy Levels
 
 | Energy | What runs |
 |---|---|
 | **Raw** | No DEPTH, passthrough cleanup only |
-| **Quick** (`$short`, `$s`) | D → P → H, 1-2 perspectives, one technique |
+| **Quick** ("keep it short") | D → P → H, 1-2 perspectives, one technique |
 | **Standard** (default) | D → E → P → T → H, 3+ perspectives |
-| **Deep** (`$deep`, `$d`) | D (extended) → E → P → T → H, all 5 perspectives |
-| **Creative** (`$vibe`, `$image`, `$video`) | Abbreviated D → E → P → T → H, mode-specific perspectives |
+| **Deep** ("go deep") | D (extended) → E → P → T → H, all 5 perspectives |
+| **Creative** (an image, video or UI wish) | Abbreviated D → E → P → T → H, mode-specific perspectives |
 
 ### The DEPTH Phases
 
@@ -244,18 +244,20 @@ DEPTH runs on a two-layer transparency model. Internally, the full rigor applies
 
 ## 4. OUTPUT FORMAT
 
-Default format is Markdown. `$json` and `$yaml` lock the output to that syntax and load the matching format guide, `$markdown` / `$md` / `$m` locks back to Markdown. A locked file contains nothing but a single-line header, a `---` divider and the enhanced prompt body. Scoring breakdowns, processing notes and explanations stay in chat and never enter the file.
+Default format is Markdown. Asking for the output "as JSON" or "in YAML" locks the output to that syntax and loads the matching format guide. "as markdown" locks back to Markdown. A locked file contains nothing but a single-line header, a `---` divider and the enhanced prompt body. Scoring breakdowns, processing notes and explanations stay in chat and never enter the file.
 
 | Format | Header line |
 |---|---|
-| Markdown | `Mode: $[mode] \| Complexity: [level] \| Framework: [RCAF/CRAFT]` |
-| JSON | `Mode: $json \| Complexity: [level] \| Framework: [RCAF/CRAFT]` |
-| YAML | `Mode: $yaml \| Complexity: [level] \| Framework: [RCAF/CRAFT]` |
+| Markdown | `Mode: [Mode] \| Complexity: [level] \| Framework: [RCAF/CRAFT]` |
+| JSON | the same shape, saved as `.json` |
+| YAML | the same shape, saved as `.yaml` |
+
+The mode name is in plain words, such as `Mode: Improve`. The format lives in the file extension, not in the header.
 
 The correct shape, header, divider and body and nothing else:
 
 ```markdown
-Mode: $improve | Complexity: Medium | Framework: RCAF
+Mode: Improve | Complexity: Medium | Framework: RCAF
 
 ---
 
@@ -345,7 +347,7 @@ The chat response carries:
 - Gate status and any flagged assumptions
 - A two-to-three sentence summary, never the full prompt text
 
-Creative modes (`$vibe`, `$image`, `$video`) close with an invitation to share the generated result back for one more refinement pass. The loop is not considered finished at export for these three modes the way it is for the text-family modes.
+Creative modes (Visual, Image, Video) close with an invitation to share the generated result back for one more refinement pass. The loop is not considered finished at export for these three modes the way it is for the text-family modes.
 
 In a claude.ai Project, where no filesystem exists, `claude project/Custom Instructions.md` replaces file export with a Deliverable Block carrying the same header and content rules.
 
@@ -415,10 +417,10 @@ Related skills: `sk-prompt` for general prompt craft and `sk-doc` for documentat
 **What does Prompt Improver actually deliver?**
 A scored, exported prompt file. It never performs the work that prompt describes. It writes the instructions another AI or tool should follow to do that work.
 
-**What happens if I give it no command and an unclear request?**
-Interactive mode asks one consolidated question, leading with a depth choice between quick and think longer, and waits. It never answers its own question.
+**What happens if I give it an unclear request?**
+Interactive mode asks one consolidated question in plain words and waits. It never answers its own question.
 
-**Can `$short` or Quick energy skip the scoring gate?**
+**Can a quick pass skip the scoring gate?**
 No. Quick energy shortens the DEPTH flow and the perspective count. It never skips CLEAR, EVOKE or VISUAL, and it never skips the export step.
 
 **Why did my Visual Mode brief score 0 even though it reads well?**
@@ -439,9 +441,9 @@ No. The CLI packaging is complete on its own. The Project exists for people who 
 | No path or score in the response | Export did not verify. Treat the prompt as undelivered and rerun the request |
 | Visual brief scores 0 despite strong writing | A grounding check failed. Name the concrete subject, the specific audience, the single job and the deviation from the category default |
 | Video prompt fails scoring | No camera or subject motion was described. Add explicit movement, since a static description cannot pass VISUAL video scoring |
-| A JSON or YAML file contains markdown syntax | The wrong format guide ran. Re-request with the explicit `$json` or `$yaml` command |
+| A JSON or YAML file contains markdown syntax | The wrong format guide ran. Re-request with the format named in plain words, such as "as JSON" |
 | The model answers the underlying request instead of improving the prompt | Reframe once as "write me a prompt that asks an AI to do X" and refuse further scope creep if it recurs |
-| Two commands conflict, like `$image` and `$video` in one request | Resend with one command, or wait for the consolidated clarification question |
+| Two wishes name really different deliverables, like an image prompt and a video prompt in one request | Say which one you want, or wait for the one clarifying question |
 
 ---
 

@@ -4,7 +4,7 @@ description: "Reusable FRAME banks, platform structures, examples, refinement te
 contextType: general
 importance_tier: normal
 trigger_phrases:
-  - "$image assets"
+  - "image prompt assets"
   - "FRAME vocabulary banks"
   - "image platform structures"
   - "image prompt examples"
@@ -26,7 +26,7 @@ Provides copyable image-generation vocabulary, platform prompt structures, examp
 
 ### Usage
 
-Load this with `references/image-mode.md` for `$image` or `$img` work. Copy, adapt or consult the relevant section after the reference workflow identifies the target platform and FRAME needs.
+Load this with `references/image-mode.md` for image prompt work. Copy, adapt or consult the relevant section after the reference workflow identifies the target platform and FRAME needs.
 
 ---
 

@@ -4,7 +4,7 @@ description: "YAML output structure and hierarchy rules for prompt deliverables.
 contextType: general
 importance_tier: important
 trigger_phrases:
-  - "$yaml format"
+  - "YAML format"
   - "YAML prompt output"
   - "config-ready prompt"
   - "valid YAML delivery"
@@ -26,7 +26,7 @@ Reusable YAML format rules for exported Prompt Improver deliverables. Defines YA
 ### Usage
 
 - **Loading Condition:** ON-DEMAND.
-- Load for the routed `$yaml` command or when the final prompt must be valid YAML.
+- Load when the user asks for the output as YAML or when the final prompt must be valid YAML.
 
 ---
 
@@ -125,7 +125,7 @@ output:
 
 **Single-line header at TOP of every YAML file, then a divider before the prompt:**
 ```
-Mode: $yaml | Complexity: [level] | Framework: [RCAF/CRAFT]
+Mode: [Mode] | Complexity: [level] | Framework: [RCAF/CRAFT]
 
 ---
 
@@ -140,7 +140,7 @@ Mode: $yaml | Complexity: [level] | Framework: [RCAF/CRAFT]
 
 | Allowed                            | Forbidden                               |
 | ---------------------------------- | --------------------------------------- |
-| Single-line header (with $ prefix) | Format Options section                  |
+| Single-line header with the mode name in plain words | Format Options section                  |
 | `---` divider below the header     | CLEAR Evaluation breakdown              |
 | YAML prompt content                | Processing Applied section              |
 |                                    | Explanations (go in CHAT)               |
@@ -151,7 +151,7 @@ Mode: $yaml | Complexity: [level] | Framework: [RCAF/CRAFT]
 ### Format Lock Protocol
 
 ```
-DETECTION: $yaml command identified
+DETECTION: YAML format wish identified
     ↓
 LOCK: YAML-only output mode engaged
     ↓
@@ -167,7 +167,7 @@ If YES → DELIVER as file
 
 **✅ CORRECT:**
 ```
-Mode: $yaml | Complexity: Medium | Framework: RCAF
+Mode: Improve | Complexity: Medium | Framework: RCAF
 
 ---
 
@@ -215,7 +215,7 @@ format:
 ### Example: Analysis Task
 
 ```
-Mode: $yaml | Complexity: Medium | Framework: RCAF
+Mode: Improve | Complexity: Medium | Framework: RCAF
 
 ---
 
@@ -276,7 +276,7 @@ target:
 ### Example: Complex Analysis
 
 ```
-Mode: $yaml | Complexity: High | Framework: CRAFT
+Mode: Improve | Complexity: High | Framework: CRAFT
 
 ---
 
@@ -464,7 +464,7 @@ format:
 | No tab characters              | Yes      | Replace with spaces      |
 | No markdown formatting         | Yes      | Remove \*\*, ###, \`\`\` |
 | All RCAF/CRAFT fields present  | Yes      | Add missing fields       |
-| `$yaml` header, then `---`     | Yes      | Add header and divider   |
+| Header with the mode name in plain words, then `---` | Yes      | Add header and divider   |
 | Delivered as file              | Yes      | Create file              |
 
 ### Common Issues & Fixes
@@ -503,7 +503,7 @@ format:
 | **Lists**       | Use dash-space prefix       | Forget list syntax                    |
 | **Multi-line**  | Use \| or > for text blocks | Use flow style for complex data       |
 | **Delivery**    | Create downloadable file    | Deliver in chat                       |
-| **Header**      | Include `$yaml` mode        | Add verbose sections                  |
+| **Header**      | Name the mode in plain words        | Add verbose sections                  |
 | **Content**     | Header, divider, YAML       | Include explanations in file          |
 | **Validation**  | Validate before delivery    | Skip validation                       |
 
@@ -556,9 +556,8 @@ task_1:
 | CLEAR with DEPTH   | >45/50 | 47/50   |
 | Human Readability  | High   | 9/10    |
 
-### Command Activation
+### Format Activation
 
 To use YAML format (per Interactive Mode):
-- `$yaml` command for automatic YAML formatting
-- `$y` as shorthand
-- Combine with modes: `$improve $yaml` or `$refine $yaml`
+- Ask for the output "as YAML" and the prompt is written as YAML
+- Combine it with any wish, such as "improve this prompt and give it to me as YAML"

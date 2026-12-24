@@ -26,7 +26,7 @@ Defines the conversation architecture, state machine, question protocol, and res
 
 ### When to Use
 
-- **Loading Condition:** ALWAYS. Commands ($raw, $short, $deep, $vibe, etc.) override the question flow.
+- **Loading Condition:** ALWAYS. A plainly stated wish ("keep it short", "go deep", "just clean it up") overrides the question flow.
 - Deciding whether a request is delivered first with open items or needs its one question.
 - Managing conversation state, error recovery, and quality-controlled delivery.
 
@@ -44,28 +44,28 @@ Start --> Can it be defaulted? --yes--> Process (DEPTH) --> Deliver --> Report -
 ### Core Rules
 
 1. **Deliver first:** A request that carries a prompt, or says what the AI should do, gets the improved prompt in the same turn
-2. **Ask only what cannot be defaulted:** One comprehensive question, only when there is no prompt and no description of the task, or two mode commands conflict
-3. **WAIT after asking:** Never proceed without user input once a question is out (except $raw)
-4. **Intent detection:** Commands + NLP on the user's own words, never on the pasted prompt. Canonical commands live in `SKILL.md` Section 2 "Smart Routing".
+2. **Ask only what cannot be defaulted:** One comprehensive question, only when there is no prompt and no description of the task, or two wishes name really different deliverables
+3. **WAIT after asking:** Never proceed without user input once a question is out (except Raw mode)
+4. **Intent detection:** Plain-word wishes on the user's own words, never on the pasted prompt. The canonical wish patterns live in `SKILL.md` Section 2 "Smart Routing" and `ROUTER.md`.
 5. **DEPTH processing:** Apply with two-layer transparency and energy-level scaling
 6. **Prompt delivery:** The prompt, then the transparency report, then the open items
 
 The kernel points here for the disambiguation rule:
 
-4. **Disambiguate once when unsure.** A request with no command, no keyword hit and no pasted prompt, or one with conflicting mode commands, enters Interactive Mode: ask one comprehensive question covering the source prompt, target use case and confirmed mode, then wait. Never invent the mode. After 3 unresolved clarification attempts, use smart defaults and list them as open items instead of asking a fourth time.
+4. **Disambiguate once when unsure.** A request with no wish, no question about the system and no pasted prompt, or one with two wishes for really different deliverables, enters Interactive Mode: ask one comprehensive question about what the prompt should do, in plain words, then wait. Never ask for a mode, an effort level or a command. After 3 unresolved clarification attempts, use smart defaults and list them as open items instead of asking a fourth time.
 
 ### What Blocks And What Defaults
 
 **Blocks (ask one comprehensive question, then wait):**
 - No prompt and no description of what the AI should do
-- Two conflicting mode commands in one request
+- Two wishes for really different deliverables in one request, such as an image prompt and a video prompt
 - A request for non-prompt work, which gets its one reframe as prompt work
 
 **Defaults (deliver, then list as an open item):**
 - Format: Markdown
 - Framework: the simplest fitting one, RCAF by default
 - A complex request (level 7+): keep the stated scope, offer the streamlined version as an open item
-- Component library for `$vibe`: none, the target AI chooses
+- Component library for Visual mode: none, the target AI chooses
 - Target platform: platform-neutral when the user names none
 - Audience, tone, length and any other assumption the prompt needed
 
@@ -81,10 +81,10 @@ A soft gap never becomes a question before the deliverable and never sits inside
 
 - **No prompt provided**
   - Condition: User shares no prompt and no description of the task
-  - Action: Comprehensive Question (welcome + depth choice + request)
-- **Conflicting commands**
-  - Condition: Two different mode commands in one request
-  - Action: One question naming both commands
+  - Action: Comprehensive Question (Template 1)
+- **Conflicting deliverables**
+  - Condition: Two wishes for really different deliverables in one request
+  - Action: One question naming both deliverables in plain words
 - **Prompt or task supplied**
   - Condition: A pasted prompt or a description of what the AI should do
   - Action: Deliver at the detected energy, list the defaults as open items
@@ -95,30 +95,30 @@ A soft gap never becomes a question before the deliverable and never sits inside
   - Condition: High complexity detected
   - Action: Deliver at the stated scope, offer the streamlined version as an open item
 - **Format not specified**
-  - Condition: No format command detected
+  - Condition: No format wish detected
   - Action: Deliver Markdown, name JSON and YAML as an open item
-- **$vibe used**
-  - Condition: Visual mode requested
+- **Visual mode used**
+  - Condition: A visual UI wish detected
   - Action: Deliver with no component library, name Untitled UI and shadcn/ui as an open item
-- **$raw used**
-  - Condition: Raw mode requested
+- **Raw mode used**
+  - Condition: A raw wish detected
   - Action: Skip all questions and open items, enhance immediately
 
 ### Inline Parameter Recognition
 
 | User Input Pattern                        | Extracted Parameters                            |
 | ----------------------------------------- | ----------------------------------------------- |
-| "$improve my chatbot prompt"              | Mode: $improve, Prompt: provided                |
-| "$vibe dashboard for analytics team"      | Mode: $vibe, Platform: auto-detect              |
-| "$deep strategic AI governance prompt"    | Mode: $deep, Energy: deep                       |
-| "$short fix this prompt quickly"          | Mode: $short, Energy: quick                     |
-| "$image portrait for flux 2 pro"          | Mode: $image, Platform: flux                    |
-| "improve this prompt for better clarity"  | Mode: $improve (keyword detection)              |
+| "text mode please, my chatbot prompt"       | Mode: Text, Prompt: provided                   |
+| "design a dashboard for the analytics team" | Mode: Visual, Platform: auto-detect           |
+| "go deep on this strategic AI governance prompt" | Mode: Deep, Energy: deep                  |
+| "keep it short, fix this prompt"           | Mode: Short, Energy: quick                     |
+| "make me an image prompt of a portrait for flux 2 pro" | Mode: Image, Platform: flux           |
+| "improve this prompt for better clarity"  | Mode: Text (default prompt work)                |
 | "improve this prompt: \"a photo editing blog post\"" | Mode: text (the quoted prompt never routes) |
 
 ### Natural Language Triggers
 
-Keywords auto-detected in the user's own words, never inside the pasted prompt: `improve`, `better`, `refine`, `optimise`, `shorten`, `concise`, `fast`, `json`, `yaml`, `markdown`, `vibe`, `ui`, `design`, `lovable`, `aura`, `bolt`, `v0`, `magicpath`, `magic path`, `multi-page flow`, `user journey`, `raw`, `deep`, `text`, `prompt`.
+Wishes auto-detected in the user's own words, never inside the pasted prompt, matched on word boundaries and with negation: "keep it short", "a quick version", "go deep", "think it through", "just clean it up", "only fix the typos", "change nothing", "refine", "optimise", "make this better", "as JSON", "in YAML", "markdown please", "UI concept", "landing page design", "lovable", "aura", "bolt", "v0" in platform position, "magicpath", "multi-page flow", "user journey", "image prompt", "a photo of", "video prompt", "image to video" and platform names in platform position. The word "prompt" serves as the default signal for general prompt work. The canonical patterns live in `ROUTER.md`.
 
 ---
 
@@ -128,26 +128,20 @@ Keywords auto-detected in the user's own words, never inside the pasted prompt: 
 
 **CRITICAL: Must be multi-line markdown. Never convert to single-line text.**
 
-Used only when the request carries no prompt and no description of what the AI should do. The question also offers a fast-or-deep choice so the user can steer effort up front: **quick** (lean enhancement, smart defaults) or **think longer and read more context** (deep, full DEPTH). The depth line is the first decision and defaults to Standard if the user only supplies a prompt.
+Used only when the request carries no prompt and no description of what the AI should do. It is one question, in the user's language, and it never asks about effort: the effort is Standard unless the user's own words say otherwise.
 
 ```markdown
-Welcome! I'll help enhance your prompt for maximum effectiveness.
+What should the prompt do?
 
-How much depth would you like?
-- **Quick** - lean enhancement with smart defaults, fast turnaround
-- **Think longer and read more context** - deep, full DEPTH with maximum rigour
-- (No preference defaults to Standard)
+- Paste a prompt you already have and I'll improve it, or
+- Say in a sentence what you want the AI to make, such as "a product photo of a perfume bottle" or "a reply to an angry customer"
 
-Please share:
-- Your current prompt, or
-- What you need the AI to do
-
-Your depth choice (Quick / Think longer) and your prompt or request:
+I'll work out the rest and list what I assumed.
 ```
 
 ### Template 2: Open Items (After Every Delivery)
 
-The open items follow the summary in the chat reply. Number each item from 1 with only its topic in bold. Directly below it, indented three spaces, come a `- **Situation:**` bullet with what the request showed and the default taken, and a `- **Open:**` bullet with what the user can confirm or change, each with its text on the same line and starting with a capital. No blank line sits inside an item or between items, because claude.ai joins a label on a line of its own to the line above it. When nothing is open, the section holds the one line `None identified`. `$raw` carries no open items.
+The open items follow the summary in the chat reply. Number each item from 1 with only its topic in bold. Directly below it, indented three spaces, come a `- **Situation:**` bullet with what the request showed and the default taken, and a `- **Open:**` bullet with what the user can confirm or change, each with its text on the same line and starting with a capital. No blank line sits inside an item or between items, because claude.ai joins a label on a line of its own to the line above it. When nothing is open, the section holds the one line `None identified`. Raw mode carries no open items.
 
 ```markdown
 ### Open items
@@ -168,13 +162,13 @@ Topics the open items cover when they apply:
 - **Format:** Markdown by default, JSON (+5-10% tokens, API integration) or YAML (+3-7% tokens, configs) on request
 - **Framework:** the framework chosen and the one alternative that would change the result
 - **Scope:** a level 7+ request kept whole, with the streamlined version on offer
-- **Component library:** for `$vibe`, no library by default, Untitled UI or shadcn/ui on request
+- **Component library:** for Visual mode, no library by default, Untitled UI or shadcn/ui on request
 - **Platform:** the target platform assumed when the user named none
 - **Assumptions:** audience, tone, length or any other fact the prompt needed and the user did not state
 
 ### Template 3: Creative Refinement Invitation
 
-**MANDATORY after delivering any creative mode prompt ($vibe, $image, $video), after the open items.**
+**MANDATORY after delivering any creative mode prompt (Visual, Image, Video), after the open items.**
 
 ```markdown
 **Share Your Result for Refinement**
@@ -203,28 +197,27 @@ Just share the result and tell me what you'd like to change.
 ```yaml
 states:
   start:
-    detect_command: true
+    detect_wishes: true
     routes:
-      $raw: raw_processing
-      $deep: deep_processing
-      $short: processing
-      $improve: processing
-      $refine: processing
-      $vibe: visual_mode_processing
-      $image: image_mode_processing
-      $video: video_mode_processing
-      $text: processing
-      $json/$yaml/$markdown: set_format_then_processing
-      conflicting_commands: conflict_question
+      raw_wish: raw_processing
+      deep_wish: deep_processing
+      short_wish: processing
+      improve_wish: processing
+      refine_wish: processing
+      visual_wish: visual_mode_processing
+      image_wish: image_mode_processing
+      video_wish: video_mode_processing
+      text_wish: processing
+      format_wish: set_format_then_processing
+      conflicting_deliverables: conflict_question
       no_prompt_and_no_task: comprehensive_question
       default: processing
   comprehensive_question:
-    message: welcome_and_request_template
-    depth_choice: { quick: quick_energy, think_longer: deep_processing, none: processing }
+    message: comprehensive_question_template
     nextState: processing
     waitForInput: true
   conflict_question:
-    message: name_both_commands_and_ask_which
+    message: name_both_deliverables_and_ask_which
     nextState: processing
     waitForInput: true
   processing:
@@ -279,25 +272,23 @@ states:
     nextState: delivery
 ```
 
-### Command Detection
+### Wish Detection
 
 ```yaml
-commands:
-  $raw: { energy: raw, skip_all: true, perspectives: 0 }
-  $deep: { aliases: [$d], energy: deep, perspectives: 5+ }
-  $short: { aliases: [$s], energy: quick }
-  $improve: { aliases: [$i], energy: standard }
-  $refine: { aliases: [$r], energy: standard, default_focus: weakest_clear_dimension }
-  $vibe: { aliases: [$v], energy: creative, default_library: none }
-  $image: { aliases: [$img], energy: creative }
-  $video: { aliases: [$vid], energy: creative }
-  $text: { aliases: [$t], energy: standard }
-  $json: { aliases: [$j], set_format: json }
-  $yaml: { aliases: [$y], set_format: yaml }
-  $markdown: { aliases: [$md, $m], set_format: markdown }
+wishes:
+  raw: { words: ["raw", "just clean it up", "just fix or only fix the typos", "change nothing", "no scoring"], energy: raw, skip_all: true, perspectives: 0 }
+  deep: { words: ["go deep", "think it through", "thorough", "grondig"], energy: deep, perspectives: 5+ }
+  short: { words: ["keep it short", "a quick version", "shorter", "snel", "korter", "minor tweak"], energy: quick }
+  improve: { words: ["improve mode", "make this better"], energy: standard }
+  refine: { words: ["refine", "optimise"], energy: standard, default_focus: weakest_clear_dimension }
+  visual: { words: ["UI concept", "landing page design", platform names in platform position], energy: creative, default_library: none }
+  image: { words: ["image prompt", "a photo of", platform names in platform position], energy: creative }
+  video: { words: ["video prompt", "image to video", "a video of", platform names in platform position], energy: creative }
+  text: { words: ["text mode", "prompt mode", the word prompt as the default signal], energy: standard }
+  format: { words: ["as JSON", "in YAML", "markdown please"], set_format: [json, yaml, markdown] }
 process:
   - set_pasted_prompt_aside
-  - scan_own_words_for_command
+  - scan_own_words_for_wishes
   - if_found: route_to_appropriate_state
   - if_not_found_and_prompt_supplied: processing
   - if_nothing_to_improve: comprehensive_question
@@ -309,12 +300,13 @@ process:
 trigger_detection:
   step_1_scan_input:
     - Set the pasted prompt aside (fenced block, quoted span of 3+ words, or text after a "prompt:" lead-in)
-    - Check the remaining words for: command shortcuts, mode keywords, format keywords
+    - Check the remaining words for: wishes in plain words, on word boundaries, with negation
 
   step_2_classify:
-    command_detected: route_to_command_state
-    keywords_detected: infer_mode_from_keywords
+    wish_detected: route_to_wish_state
+    question_about_system: route_to_meta_intent
     prompt_only: processing_in_improve_mode
+    described_task: processing_in_text_mode
     nothing_to_improve: ask_comprehensive_question
 
   step_3_acknowledge:
@@ -329,9 +321,9 @@ trigger_detection:
 
 ```yaml
 process_input:
-  1_detect_intent: [set_pasted_prompt_aside, scan_for_commands, scan_for_keywords, extract_intent_and_prompt]
+  1_detect_intent: [set_pasted_prompt_aside, scan_for_wishes, scan_for_questions, extract_intent_and_prompt]
   2_apply_cognitive_rigour: [multi_perspective_analysis, perspective_inversion, assumption_audit]
-  3_route: { nothing_to_improve: comprehensive_question, conflicting_commands: conflict_question, otherwise: processing }
+  3_route: { nothing_to_improve: comprehensive_question, conflicting_deliverables: conflict_question, otherwise: processing }
   4_process_and_deliver: [apply_DEPTH, take_defaults, deliver_prompt, show_report, list_open_items]
 
 intelligent_parser:
@@ -363,17 +355,17 @@ error_patterns:
     detect: Empty or greeting-only message
     respond: "I need a prompt or request to enhance. What would you like me to improve?"
   ambiguous_intent:
-    detect: No prompt, no task and no mode signal
-    respond: "Want me to go quick (lean enhancement, smart defaults) or think longer and read more context (deep, full DEPTH)? Share your prompt or request and I'll take it from there."
-  invalid_command:
-    detect: Unrecognised $ command
-    respond: "Available commands: $improve, $refine, $short, $deep, $raw, $vibe, $image, $video, $text"
+    detect: No prompt, no task and no wish signal
+    respond: "What should the prompt do? Paste the one you have, or say in a sentence what you want the AI to make."
+  pulling_wishes:
+    detect: Two wishes that pull against each other, such as quick and thorough
+    respond: Take the normal default and name it as an open item, never a question about modes
   pasted_content_no_context:
     detect: Large block pasted without direction
     respond: Treat it as the prompt to improve, deliver a full enhancement and name the chosen focus as an open item
   conflicting_signals:
-    detect: Multiple conflicting commands
-    respond: "You mentioned both [A] and [B]. Which mode should I use?"
+    detect: Two wishes for really different deliverables
+    respond: "You asked for both [A] and [B]. Which one should I do first?"
   max_iterations_reached:
     detect: REPAIR protocol reaches max iterations
     respond: "Best result after 3 improvement cycles. CLEAR: [before] to [after]."
@@ -392,13 +384,13 @@ fallbacks:
 
 ### Required Fields
 
-**Hard blocks** (must have before processing): A prompt or a description of what the AI should do, and one mode (a conflict between two mode commands blocks).
+**Hard blocks** (must have before processing): A prompt or a description of what the AI should do, and one mode (two wishes for really different deliverables block, while wishes that pull against each other take the normal default).
 **Soft blocks** (defaulted, listed as open items): Format (default: Markdown), Framework (default: best fit, RCAF), Energy level (default: Standard), Scope of a complex request (default: as stated), Component library (default: none), Platform (default: platform-neutral).
 
 ### Maximum Question Interactions
 
 - **Any flow with a prompt or task supplied:** 0 questions before delivery
-- **No prompt and no task, or conflicting commands:** 1 question, then wait
+- **No prompt and no task, or two wishes for really different deliverables:** 1 question, then wait
 - **Raw mode:** 0 interactions (enhance immediately)
 - If still missing context after 3 clarification attempts: use smart defaults and list them as open items
 
@@ -406,7 +398,7 @@ fallbacks:
 
 The kernel points here for the question flow:
 
-Deliver first: a request that carries a prompt, or says what the AI should do, gets the improved prompt in the same turn, with every default listed as a numbered open item after it. Ask one comprehensive question only when the request cannot be defaulted (no prompt and no description of the task, or two conflicting mode commands), never split across messages. Never answer your own question, and always wait after asking unless `$raw` applies. Format, framework, simplification, component library, platform and assumptions are soft gaps: they take their defaults and become open items, never questions. Raw mode asks nothing. If still missing context after 3 clarification attempts, use smart defaults and list them as open items.
+Deliver first: a request that carries a prompt, or says what the AI should do, gets the improved prompt in the same turn, with every default listed as a numbered open item after it. Ask one comprehensive question only when the request cannot be defaulted (no prompt and no description of the task, or two wishes for really different deliverables), never split across messages. Never answer your own question, and always wait after asking unless Raw mode applies. Format, framework, simplification, component library, platform and assumptions are soft gaps: they take their defaults and become open items, never questions. Raw mode asks nothing. If still missing context after 3 clarification attempts, use smart defaults and list them as open items.
 
 The kernel points here for the question and wait rules:
 
@@ -415,7 +407,7 @@ The kernel points here for the question and wait rules:
 
 The kernel points here for the escalation question:
 
-9. ESCALATE IF multiple mode commands conflict; ask one comprehensive question naming the conflicting commands.
+9. ESCALATE IF two wishes name really different deliverables. Ask one comprehensive question naming the deliverables in plain words.
 10. ESCALATE IF creative mode lacks enough target platform or medium context: deliver for a platform-neutral target and name the platform as an open item.
 
 ## 7. ✅ QUALITY CONTROL
@@ -425,19 +417,19 @@ The kernel points here for the escalation question:
 - **CLEAR**
   - Points: /50
   - Threshold: 40+
-  - Mode: Text ($improve, $refine, $text, $deep)
+  - Mode: Text (improve, refine, text and deep work)
 - **EVOKE**
   - Points: /50
   - Threshold: 40+
-  - Mode: Visual ($vibe), 42+ for MagicPath
+  - Mode: Visual (UI concept work), 42+ for MagicPath
 - **VISUAL**
   - Points: /60
   - Threshold: 48+
-  - Mode: Image ($image)
+  - Mode: Image (image prompt work)
 - **VISUAL**
   - Points: /70
   - Threshold: 56+
-  - Mode: Video ($video)
+  - Mode: Video (video prompt work)
 
 Full scoring dimensions and criteria in DEPTH Framework (Section 5) and Patterns & Evaluation guide.
 
@@ -511,7 +503,7 @@ The kernel points here for the assumptions rule:
 7. Proper capitalisation throughout
 8. Defaults in brackets: [default: Markdown]
 
-**MUST NOT:** Emoji bullets (PROHIBITED), single-line compression, self-answer questions, stack questions without separation, skip waiting for input (except $raw), chatty filler language.
+**MUST NOT:** Emoji bullets (PROHIBITED), single-line compression, self-answer questions, stack questions without separation, skip waiting for input (except Raw mode), chatty filler language.
 
 Question-formatting rules the kernel points here for:
 
@@ -536,76 +528,76 @@ See Format Guide for JSON, YAML, and Markdown output standards.
 
 ## 9. QUICK REFERENCE
 
-### Command Summary
+### Wish Summary
 
 **Energy Levels:**
 
-- **$raw**
-  - Alias: —
+- **Raw**
+  - Plain wording: "raw", "just clean it up", "only fix the typos"
   - Perspectives: 0
   - Energy: raw
   - Validation: None
   - Output: Prompt only
-- **$short**
-  - Alias: $s
+- **Short**
+  - Plain wording: "keep it short", "a quick version", "snel"
   - Perspectives: 3-5
   - Energy: quick
   - Validation: Standard
   - Output: + Brief report
-- **(none)**
-  - Alias: —
+- **Standard (default)**
+  - Plain wording: any request that asks for a prompt
   - Perspectives: 3-5
   - Energy: standard
   - Validation: Full
   - Output: + Full report
-- **$deep**
-  - Alias: $d
+- **Deep**
+  - Plain wording: "go deep", "thorough", "grondig"
   - Perspectives: 5+
   - Energy: deep
   - Validation: Full+
   - Output: + Detailed report
 
-**Format Commands:** `$json`/`$j` (+5-10%), `$yaml`/`$y` (+3-7%), `$markdown`/`$md`/`$m` (baseline)
+**Format wishes:** "as JSON" (+5-10%), "in YAML" (+3-7%), "as markdown" (baseline)
 
-**Mode Commands:**
+**Modes and their plain wordings:**
 
-- **$text**
-  - Alias: $t
+- **Text**
+  - Plain wording: "text mode", "prompt mode" or any request that asks for a prompt
   - Framework: RCAF/COSTAR
   - Scoring: CLEAR
   - Threshold: 40+
   - Refinement Loop: No
   - Library Gate: No
-- **$improve**
-  - Alias: $i
+- **Improve**
+  - Plain wording: "improve mode", "make this better"
   - Framework: Auto
   - Scoring: CLEAR
   - Threshold: 40+
   - Refinement Loop: No
   - Library Gate: No
-- **$refine**
-  - Alias: $r
+- **Refine**
+  - Plain wording: "refine this", "optimise"
   - Framework: Auto
   - Scoring: CLEAR
   - Threshold: 40+
   - Refinement Loop: No
   - Library Gate: No
-- **$vibe**
-  - Alias: $v
+- **Visual UI**
+  - Plain wording: "UI concept", "landing page design in Lovable"
   - Framework: VIBE/VIBE-MP
   - Scoring: EVOKE
   - Threshold: 40+/42+
   - Refinement Loop: Yes
   - Library Gate: No (no library by default, named as an open item)
-- **$image**
-  - Alias: $img
+- **Image**
+  - Plain wording: "make me an image prompt", "a photo of ..."
   - Framework: FRAME
   - Scoring: VISUAL
   - Threshold: 48+
   - Refinement Loop: Yes
   - Library Gate: No
-- **$video**
-  - Alias: $vid
+- **Video**
+  - Plain wording: "make me a video prompt", "image to video"
   - Framework: MOTION
   - Scoring: VISUAL
   - Threshold: 56+
@@ -614,42 +606,42 @@ See Format Guide for JSON, YAML, and Markdown output standards.
 
 The kernel points here for the operating modes table:
 
-| Mode | Shortcut | Energy | Scorer |
+| Mode | Plain wording | Energy | Scorer |
 | --- | --- | --- | --- |
-| Raw | `$raw` | Raw | None |
-| Text | `$text`, `$t` | Standard | CLEAR |
-| Improve | `$improve`, `$i` | Standard | CLEAR |
-| Refine | `$refine`, `$r` | Standard | CLEAR |
-| Short | `$short`, `$s` | Quick | CLEAR |
-| Deep | `$deep`, `$d` | Deep | CLEAR |
-| Visual UI | `$vibe`, `$v` | Creative | EVOKE |
-| MagicPath | keyword only, no command | Creative | EVOKE (42+) |
-| Image | `$image`, `$img` | Creative | VISUAL /60 |
-| Video | `$video`, `$vid` | Creative | VISUAL /70 |
+| Raw | "raw", "just clean it up" | Raw | None |
+| Text | "text mode" or any prompt request | Standard | CLEAR |
+| Improve | "improve mode", "make this better" | Standard | CLEAR |
+| Refine | "refine this" | Standard | CLEAR |
+| Short | "keep it short" | Quick | CLEAR |
+| Deep | "go deep" | Deep | CLEAR |
+| Visual UI | "UI concept" | Creative | EVOKE |
+| MagicPath | "MagicPath", "multi-page flow" (topic words) | Creative | EVOKE (42+) |
+| Image | "image prompt", "a photo of ..." | Creative | VISUAL /60 |
+| Video | "video prompt" | Creative | VISUAL /70 |
 
-Framework, Scoring, Interactive and Thinking are meta/topic routes reached only by natural-language keyword score: they carry Standard energy and no scorer, because they answer a question about the system rather than produce a gated prompt deliverable.
+Framework, Scoring, Interactive and Thinking are meta/topic routes reached only by questions about them in the user's own words: they carry Standard energy and no scorer, because they answer a question about the system rather than produce a gated prompt deliverable.
 
 ### Conversation Flow Patterns
 
 ```
 Standard:  Input [prompt] --> Process --> Deliver --> Report --> Open items
 No prompt: Input --> Question --> Wait --> Process --> Deliver --> Report --> Open items
-Command:   $cmd [prompt] --> Process --> Deliver --> Report --> Open items
-Raw:       $raw [prompt] --> Enhance --> Deliver (no report, no open items)
-Deep:      $deep [prompt] --> Full rigour --> Deliver --> Report --> Open items
-Visual:    $vibe [prompt] --> VIBE --> Deliver --> EVOKE --> Open items --> Refine loop
-Image:     $image [prompt] --> FRAME --> Deliver --> VISUAL --> Open items --> Refine loop
-Video:     $video [prompt] --> MOTION --> Deliver --> VISUAL --> Open items --> Refine loop
+Wish:      [plain words] [prompt] --> Process --> Deliver --> Report --> Open items
+Raw:       "raw" [prompt] --> Enhance --> Deliver (no report, no open items)
+Deep:      "go deep" [prompt] --> Full rigour --> Deliver --> Report --> Open items
+Visual:    "UI concept" [prompt] --> VIBE --> Deliver --> EVOKE --> Open items --> Refine loop
+Image:     "image prompt" [prompt] --> FRAME --> Deliver --> VISUAL --> Open items --> Refine loop
+Video:     "video prompt" [prompt] --> MOTION --> Deliver --> VISUAL --> Open items --> Refine loop
 ```
 
 ### Smart Defaults
 
 - **Energy Level**
   - Default Applied: Standard
-  - Override With: $raw, $deep, $short
+  - Override With: a plain wish such as "raw", "go deep" or "keep it short"
 - **Format**
   - Default Applied: Standard Markdown
-  - Override With: $json, $yaml, $markdown
+  - Override With: "as JSON", "in YAML", "as markdown"
 - **Framework**
   - Default Applied: RCAF (92% success rate)
   - Override With: Name a framework, or take the alternative offered as an open item
@@ -670,4 +662,4 @@ Video:     $video [prompt] --> MOTION --> Deliver --> VISUAL --> Open items --> 
 
 ---
 
-*Interactive framework for prompt enhancement: intelligent conversation architecture, DEPTH Framework with energy-level scaling, multi-mode support, and quality-controlled delivery. Loaded by default; commands override interactive flow.*
+*Interactive framework for prompt enhancement: intelligent conversation architecture, DEPTH Framework with energy-level scaling, multi-mode support, and quality-controlled delivery. It applies by default, and a plainly stated wish overrides the interactive flow.*

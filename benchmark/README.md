@@ -39,7 +39,7 @@ Run the route fixtures after any change to routing, from the system folder:
 bash benchmark/router/run_fixtures.sh
 ```
 
-Expected output: `PASSED 32/32 fixtures` and a `PASSED kernel router parity` line. Each group's README names its own commands.
+Expected output: `PASSED 122/122 fixtures` and a `PASSED kernel router parity` line. Each group's README names its own commands.
 
 ---
 

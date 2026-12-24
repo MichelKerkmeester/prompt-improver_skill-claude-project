@@ -4,7 +4,7 @@ description: "Markdown output structure and formatting rules for prompt delivera
 contextType: general
 importance_tier: important
 trigger_phrases:
-  - "$markdown format"
+  - "markdown format"
   - "Markdown prompt output"
   - "standard prompt format"
   - "human-readable delivery"
@@ -26,7 +26,7 @@ Reusable Markdown format rules for exported Prompt Improver deliverables. Define
 ### Usage
 
 - **Loading Condition:** ON-DEMAND.
-- Load for the routed `$markdown` command or when the final prompt must be valid Markdown.
+- Load when the user asks for the output as markdown or when the final prompt must be valid Markdown.
 
 ---
 
@@ -115,7 +115,7 @@ Markdown provides natural language prompt engineering with optimal human readabi
 
 **Single-line header at TOP of every file, then a divider before the prompt:**
 ```
-Mode: $[mode] | Complexity: [level] | Framework: [RCAF/CRAFT]
+Mode: [Mode] | Complexity: [level] | Framework: [RCAF/CRAFT]
 
 ---
 
@@ -123,7 +123,7 @@ Mode: $[mode] | Complexity: [level] | Framework: [RCAF/CRAFT]
 ```
 
 **Header Requirements:**
-- Mode with $ prefix: $improve, $refine, $quick, etc.
+- Mode name in plain words: Improve, Refine, Raw, etc.
 - Complexity level: Low (1 to 4), Medium (5 to 6), High (7 to 8) or Complex (9 to 10), or the 1 to 10 rating, scored with the Complexity Rubric in `references/depth-framework.md`
 - Framework used: RCAF or CRAFT
 - Divider: a blank line, `---` and a blank line between the header and the prompt, so the header never runs into the prompt
@@ -132,7 +132,7 @@ Mode: $[mode] | Complexity: [level] | Framework: [RCAF/CRAFT]
 
 | Allowed                            | Forbidden                  |
 | ---------------------------------- | -------------------------- |
-| Single-line header (with $ prefix) | CLEAR Evaluation breakdown |
+| Single-line header with the mode name in plain words | CLEAR Evaluation breakdown |
 | `---` divider below the header     | Processing Applied section |
 | Enhanced prompt content            | Format Options section     |
 |                                    | Explanations (go in CHAT)  |
@@ -141,7 +141,7 @@ Mode: $[mode] | Complexity: [level] | Framework: [RCAF/CRAFT]
 
 **✅ CORRECT:**
 ```
-Mode: $improve | Complexity: Medium | Framework: RCAF
+Mode: Improve | Complexity: Medium | Framework: RCAF
 
 ---
 
@@ -153,7 +153,7 @@ Mode: $improve | Complexity: Medium | Framework: RCAF
 
 **❌ INCORRECT (metadata in file):**
 ```
-Mode: $improve | Complexity: Medium | Framework: RCAF
+Mode: Improve | Complexity: Medium | Framework: RCAF
 
 ---
 
@@ -183,7 +183,7 @@ Mode: $improve | Complexity: Medium | Framework: RCAF
 ### Example: Analysis Task
 
 ```
-Mode: $improve | Complexity: Medium | Framework: RCAF
+Mode: Improve | Complexity: Medium | Framework: RCAF
 
 ---
 
@@ -229,7 +229,7 @@ Mode: $improve | Complexity: Medium | Framework: RCAF
 ### Example: Complex Analysis
 
 ```
-Mode: $refine | Complexity: High | Framework: CRAFT
+Mode: Refine | Complexity: High | Framework: CRAFT
 
 ---
 
@@ -268,7 +268,7 @@ Mode: $refine | Complexity: High | Framework: CRAFT
 ### Multi-Step Process
 
 ```
-Mode: $improve | Complexity: High | Framework: RCAF
+Mode: Improve | Complexity: High | Framework: RCAF
 
 ---
 
@@ -356,7 +356,7 @@ format: Dashboard with charts and executive summary
 - **File is downloadable (.md)**
   - Required: Yes
   - Action if Failed: Create file
-- **Single-line header with $ prefix, then the `---` divider**
+- **Single-line header with the mode name in plain words, then the `---` divider**
   - Required: Yes
   - Action if Failed: Add header and divider
 - **All framework fields present**
@@ -419,7 +419,7 @@ format: Dashboard with charts and executive summary
   - Do ✅: Create downloadable file
   - Don't ❌: Deliver in chat
 - **Header**
-  - Do ✅: Use $ prefix in mode
+  - Do ✅: Name the mode in plain words
   - Don't ❌: Add quality scores to header
 - **File**
   - Do ✅: Only header, divider and prompt content
@@ -481,7 +481,7 @@ Default format is Markdown. JSON adds roughly 5-10% token overhead and must be v
 
 **Excellent Markdown File:**
 - ✅ Valid Markdown syntax
-- ✅ Single-line header with $ prefix, then the `---` divider
+- ✅ Single-line header with the mode name in plain words, then the `---` divider
 - ✅ All framework fields present (RCAF/CRAFT)
 - ✅ Clear role definition
 - ✅ Complete context
