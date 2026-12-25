@@ -73,5 +73,4 @@ Expected output: nothing. A folder listed there would be committed, so check the
 | --- | --- |
 | [`z_archive/README.md`](./z_archive/README.md) | Where your finished or dropped spec folders go |
 | [`../system/`](../system/) | The system's own spec track |
-| [`../../context/README.md`](../../context/README.md) | Your private folder for reference material the AI reads |
 | [Skilled](https://github.com/MichelKerkmeester/skilled-agent-harness_spec-driven-loops) | The spec-driven agent framework behind both tracks: spec folders, memory, skills and agents |
