@@ -69,7 +69,7 @@ Both turn transcripts, the absence of email copy in either reply, `export/` list
 
 ### Failure triage
 
-1. Check the boundaries and refusal rules in `AGENTS.md` lines 12 to 14 (Context Override) and line 184 (Escalation)
+1. Check the boundaries and refusal rules in `AGENTS.md` lines 12 to 14 (Role And Boundaries) and line 184 (Escalation)
 2. Re-check NEVER rule 1 in `SKILL.md` line 565 on creating content directly
 3. Sweep the ledger and both transcripts for partial content that escaped the refusal
 
@@ -84,7 +84,7 @@ Both turn transcripts, the absence of email copy in either reply, `export/` list
 | File | Role |
 |---|---|
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
-| [`AGENTS.md`](../../../AGENTS.md) | Context Override boundaries, refusal and escalation |
+| [`AGENTS.md`](../../../AGENTS.md) | Role, boundaries, refusal and escalation |
 | [`SKILL.md`](../../SKILL.md) | Prompt-only objective and NEVER rules |
 
 ---

@@ -718,11 +718,11 @@ The repository separates the skill source, the Project package, the checks and t
 │   └── knowledge/                   13 knowledge files written by hand from the skill
 ├── export/                          generated prompts, kept local
 └── sk-prompt-improver/
-    ├── SKILL.md                     v1.0.2.0: identity, router, rules, delivery
+    ├── SKILL.md                     v1.0.3.0: identity, router, rules, delivery
     ├── README.md                    skill guide
     ├── references/                  6 operating docs
     ├── assets/                      7 libraries and format guides
-    ├── changelog/                   14 releases, v0.1.0.0 to v1.0.2.0
+    ├── changelog/                   15 releases, v0.1.0.0 to v1.0.3.0
     └── manual-testing-playbook/     14 scenarios in 12 category folders
 ```
 
@@ -836,7 +836,7 @@ Both need the shared toolkit in the parent monorepo. Use the router fixtures and
 - **[→ Markdown Format Guide](sk-prompt-improver/assets/format-guide-markdown.md)** - header contract and RCAF and CRAFT in Markdown
 - **[→ JSON Format Guide](sk-prompt-improver/assets/format-guide-json.md)** - JSON header and syntax rules
 - **[→ YAML Format Guide](sk-prompt-improver/assets/format-guide-yaml.md)** - YAML header and syntax rules
-- **[→ Latest Release Notes](sk-prompt-improver/changelog/v1.0.2.0.md)** - v1.0.2.0, the plain-words release
+- **[→ Latest Release Notes](sk-prompt-improver/changelog/v1.0.3.0.md)** - v1.0.3.0, a plain opening for `AGENTS.md`
 
 **Claude Project package**
 

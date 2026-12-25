@@ -7,7 +7,7 @@ trigger_phrases:
   - "UI concept prompt"
   - "image prompt"
   - "video prompt"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # sk-prompt-improver
@@ -452,7 +452,7 @@ No. The CLI packaging is complete on its own. The Project exists for people who 
 | Document | Purpose |
 |---|---|
 | [`SKILL.md`](./SKILL.md) | Executable router, DEPTH methodology, rules and export protocol |
-| [`../AGENTS.md`](../AGENTS.md) | CLI bootstrap, context override and manual-load handoff for a cold model |
+| [`../AGENTS.md`](../AGENTS.md) | CLI bootstrap, role and boundaries and manual-load handoff for a cold model |
 | [`../SYNC.md`](../SYNC.md) | Hand-authored parity note and manual parity method for the Claude Project package |
 | [`references/depth-framework.md`](./references/depth-framework.md) | DEPTH phases, energy levels and cognitive rigor |
 | [`references/interactive-mode.md`](./references/interactive-mode.md) | One-question flow, state machine and response templates |

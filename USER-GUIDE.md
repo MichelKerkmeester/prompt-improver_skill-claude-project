@@ -114,7 +114,7 @@ The model-free check covers the router only. It does not prove a model follows t
 
 1. In the repository folder, run `git pull`.
 2. Run the router check from section 5 again.
-3. Read the newest file in `sk-prompt-improver/changelog/` to see what changed. The latest is `v1.0.2.0.md`.
+3. Read the newest file in `sk-prompt-improver/changelog/` to see what changed. The latest is `v1.0.3.0.md`.
 4. If you use a claude.ai Project, replace the custom instructions with the new `claude project/Custom Instructions.md` and re-upload every changed file in `claude project/knowledge/` under the same filename. Never keep an old and a new filename together.
 
 ---
