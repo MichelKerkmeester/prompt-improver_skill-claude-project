@@ -22,3 +22,11 @@ export/*
 /specs/personal/z_archive/*
 !/specs/personal/z_archive/.gitkeep
 !/specs/personal/z_archive/README.md
+
+# Local links to the Skilled agent tooling on this machine, never part of the repository
+/.claude
+/.codex
+/.opencode
+/.pi
+/.skilled
+/.vibe
